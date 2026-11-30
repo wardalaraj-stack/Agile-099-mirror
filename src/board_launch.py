@@ -1,55 +1,28 @@
 import pygame
-import random
 
-
+from src.draw_game import DrawGame
+from src.update_cycle import UpdateCycle
 from src.key_input import KeyInput
-from src.snake import Snake
-from src.board import Board
-from src.board_view import BoardView
 from src.Food import Food
-from src.Food_drawing import Food_drawing
-from src.collision import random_position, find_free_spot, food_collision, hits_border
-
-SNAKE_HEAD_INSET = 6
-MARKER_COLOR = (36, 91, 149)
-MARKER_INSET = 6
-
-def draw_snake_head(surface, board_view, head_position, head_color):
-    head_rect = board_view.cell_rect(head_position).inflate(
-        -2 * SNAKE_HEAD_INSET,
-        -2 * SNAKE_HEAD_INSET
-    )
-    pygame.draw.ellipse(surface, head_color, head_rect)
-
-
-def draw_body(surface, view, position):
-    rect = view.cell_rect(position).inflate(-2 * MARKER_INSET, -2 * MARKER_INSET)
-    pygame.draw.ellipse(surface, MARKER_COLOR, rect)
+from src.food_drawing import FoodDrawing
+from src.collision import find_free_spot, food_collision, hits_border, snake_hits_itself
     
-
 def main():
     pygame.init()
-    score = 0
-    board = Board(width=40, height=20, cell_size=32)
-
-    board_view = BoardView(board, offset=(20, 20))
-    screen = pygame.display.set_mode((
-        board_view.pixel_size[0] + 40,
-        board_view.pixel_size[1] + 40,
-    ))
+    score = 0    
 
     pygame.display.set_caption("Snake - Board demo")
     clock = pygame.time.Clock()
-    font = pygame.font.Font(None, 28)
 
     key_input = KeyInput()
-    randomspot = random_position(board)
-    snake = Snake(randomspot[0], randomspot[1])
+    update = UpdateCycle()
+    draw = DrawGame()
     
     #Food Logic
-    freeSpot = find_free_spot(board, snake.get_head(), snake.get_body())
-    food = Food(freeSpot[0], freeSpot[1])
-    
+    free_spot = find_free_spot(draw.get_board(), draw.snake.get_head(), draw.snake.get_body())
+    food = Food(free_spot[0], free_spot[1])
+    update.update(update.get_interval())
+
     running = True
     while running:
         for event in pygame.event.get():
@@ -60,66 +33,28 @@ def main():
                     running = False
 
             key_input.set_direction(event)
-        snake.set_direction(*key_input.get_direction())
-
-        screen.fill((15, 15, 18))
-        board_view.draw(screen)
-        
-
-        #speed of snake
-        snake.snakeUpdate(snake.get_snake_speed()) 
-        
-        # Stop the game if the snake hits the map border
-        if hits_border(snake.get_head(), board):
-         break
-
-        # Render the snake's head
-        draw_snake_head(screen, board_view, snake.get_head(), snake.get_color())
-       
-        #Food spawining Logic
-        #position = snake.get_head()     
-        Food_drawing.Draw_food(screen, board_view, food)
-
-
-        #draw_marker(screen, board_view, position) #draw for test marker
-        for i in range(len(snake.get_body())):
-            draw_body(screen, board_view, (snake.get_body()[i]))
-        
-        # logic for adding score 
-        headPos = snake.get_head()
-        foodPos = food.getFood()
-
-        if headPos == foodPos:
-            score += 5
-
-        # score display
-        score_display = font.render(
-            f"Score: {score}",
-            True, (255, 255, 255)
-        )
-     
-        screen.blit(score_display, (20, board_view.pixel_size[1] - 640))
-
-        quit_message = font.render(
-            "ESC: quit",
-            True, (235, 235, 235)
-        )
-        screen.blit(quit_message, (20, board_view.pixel_size[1] + 27))
-
-        pygame.display.flip()
+        draw.snake.set_direction(*key_input.get_direction())
+        draw.initialize_screen()
         clock.tick(60)
-
-
-        if(snake.ouroboros()):
-            running = False
-        if(food_collision(food.getFood(), snake.get_head())): #this is really bad, fix this
-            snake.increase_food_eaten()
-            freeSpot = find_free_spot(board, snake.get_head(), snake.get_body())
-            food.newFood(freeSpot[0], freeSpot[1])
-
-
-
-       
+        
+        if(update.update(10)):   
+         
+            draw.snake.snake_update()
+            #Food spawining Logic   
+            FoodDrawing.draw_food(draw.screen, draw.board_view, food)
+            draw.draw_all_but_food(score)                  
+            pygame.display.flip()
+            
+            """all collision calls"""
+            if hits_border(draw.snake.get_head(), draw.get_board()):# Stop the game if the snake hits the map border
+                break
+            if(snake_hits_itself(draw.snake.get_head(),draw.snake.get_body())):
+                running = False
+            if(food_collision(food.getFood(), draw.snake.get_head())):
+                draw.snake.increase_food_eaten()
+                free_spot = find_free_spot(draw.get_board(), draw.snake.get_head(), draw.snake.get_body())
+                food.newFood(free_spot[0], free_spot[1])
+                score += 5
 
     pygame.quit()
 

@@ -75,7 +75,3 @@ class BoardView:
                 (offset_x + width, pixel_y)
             )
 
-        # Every rule controls its own visual cells and color.
-        for rule in self.board.rules:
-            for cell in rule.cells():
-                self.draw_cell(surface, cell, rule.color)

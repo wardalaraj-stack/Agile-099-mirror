@@ -3,7 +3,7 @@ from tests.test_snake import create_snake, draw_snake
 from tests.test_movement import move_snake
 from src.key_input import KeyInput
 from src.Food import Food
-from src.Food_drawing import Food_drawing
+from src.Food_drawing import FoodDrawing
 from src.collision import find_free_spot, food_collision
 
 
@@ -14,7 +14,7 @@ def create_food(board, snake):
 
 
 def draw_food(screen, view, food):
-    Food_drawing.Draw_food(screen, view, food)
+    FoodDrawing.Draw_food(screen, view, food)
 
 
 def update_food(board, snake, food):

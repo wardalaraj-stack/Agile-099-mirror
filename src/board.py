@@ -17,8 +17,6 @@ class Board:
         self.width = width
         self.height = height
         self.cell_size = cell_size
-        self._rules = list(rules)
-        self._rng = rng if rng is not None else random.Random()
 
     @property
     def rules(self):
@@ -53,34 +51,3 @@ class Board:
     def contains(self, position):
         """Return whether position belongs to the grid, including its corners."""
         return not self.outside_edges(position)
-
-"""
-    def free_cell(self, occupied=()):
-        
-        # Return a randomly chosen available position, or None if there is none.
-        # A position is available when it is on the board, is not in occupied,
-        # and is not blocked by any registered rule.
-    
-        occupied = {tuple(cell) for cell in occupied}
-        available = [
-            cell for cell in self.cells()
-            if cell not in occupied and not self.is_blocked(cell)
-        ]
-        if not available:
-            return None
-        return self._rng.choice(available)
-"""
-
-"""
-To be implemented :
-
-   def add_rule(self, rule):
-        # Add a rule that has a blocks(position) method to check a cell.
-        if not callable(getattr(rule, "blocks", None)):
-            raise TypeError("A board rule must provide blocks(position).")
-        self._rules.append(rule)
-
-    def is_blocked(self, position):
-        # Return True if any registered rule blocks the given position.
-        return any(rule.blocks(position) for rule in self._rules)
-"""

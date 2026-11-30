@@ -1,20 +1,18 @@
 import random
 
-
 def position_is_occupied(position, occupied_positions):
     #is the position opcubied by snake/obstical/enemy/otherplayer 
     return position in occupied_positions
 
 
-def snake_hits_itself(next_head, body, growing=False):
-    #cheak for the snake hitting itself if growing agenst all body
-    #if not growing agent all body -tail
-    #occupied_body = body if growing else body[:-1]
-    # return position_is_occupied(next_head, occupied_body)
-    if(next_head == body):
-        return True
-    else:
-        return False
+def snake_hits_itself(head, body):
+    collided = False
+    for i in range(len(body)-1):
+        if i is not 0:
+            if(head == body[i]):
+                collided = True
+                break
+    return collided
         
 def food_collision(foodPos, snakeHead):
     if(foodPos == snakeHead):
