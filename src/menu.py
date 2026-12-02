@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
-from src import board_launch, scoreboardfile
+from src import board_launch, scoreboard_file
 
 
 def main():

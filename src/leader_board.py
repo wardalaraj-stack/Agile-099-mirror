@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
-from src import scoreboardfile, menu
+from src import scoreboard_file, menu
 
 class Leaders:
     """Leader table that connects scoreboardfile and menu"""
