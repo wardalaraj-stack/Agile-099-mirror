@@ -6,7 +6,7 @@ from src.key_input import KeyInput
 from src.food import Food
 from src.food_drawing import FoodDrawing
 from src.collision import find_free_spot, food_collision, hits_border, snake_hits_itself
-from src.scoreboardfile import score_storage, leaderboard
+from src.scoreboard_file import score_storage, leader_board
 
 
 def main():

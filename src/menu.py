@@ -23,6 +23,8 @@ def main():
     def show_frame(target_frame):
         for frame in (settings_frame, main_menu_frame, start_game_frame, scoreboard_frame):
             frame.place_forget()
+        if target_frame is scoreboard_frame:
+            refresh_scores()
         target_frame.place(relx=0.5, rely=0.5, anchor="center")
 
     def start_game():
@@ -129,26 +131,23 @@ def main():
 #scoreboard
     scoreboard_frame = tk.Frame(root, bg="Yellow")
 
-#     score_table = ttk.Treeview(
-#         scoreboard_frame,
-#         columns=("place", "player", "score"),
-#         show="headings",
-#         height=5,
-#     )
-#     score_table.heading('place', text = 'Place')
-#     score_table.heading('player', text = 'Player')
-#     score_table.heading('score', text = 'Score')
+    """Leader table that connects scoreboardfile and menu"""
 
-#     score_table.column("place", width=80, anchor="center")
-#     score_table.column("player", width=100)
-#     score_table.column("score", width=80, anchor="e")
+    score_table = ttk.Treeview(
+        scoreboard_frame,
+        columns=("place", "player", "score"),
+        show="headings",
+        height=5,
+    )
+    score_table.heading('place', text = 'Place')
+    score_table.heading('player', text = 'Player')
+    score_table.heading('score', text = 'Score')
 
-#    # for place in scoreboard_frame:
-#     #    score_table.insert('')
-
+    score_table.column("place", width=80, anchor="center")
+    score_table.column("player", width=100)
+    score_table.column("score", width=80, anchor="e")
 
     score_table.pack(padx=12, pady=12)
-
 
     back_button = tk.Button(
         scoreboard_frame,
@@ -158,4 +157,14 @@ def main():
         height=2
     )
     back_button.pack(pady=5, padx=5)
+
+    def refresh_scores():
+        results = scoreboard_file.leader_board()
+
+        for row in score_table.get_children():
+            score_table.delete(row)
+
+        for i, (playerName, score) in enumerate(results, start=1):
+            score_table.insert("", "end", values=(i, playerName, score))
+
     root.mainloop()
