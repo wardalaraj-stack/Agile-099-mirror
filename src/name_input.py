@@ -1,3 +1,4 @@
+import pygame
 class NameInput:
     def __init__(self, max_length=20):
         self.text = ""
@@ -20,3 +21,15 @@ class NameInput:
 
         self.submitted = True
         return name
+    def handle_event(self, event):
+        if event.type == pygame.TEXTINPUT:
+            self.add_text(event.text)
+
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_BACKSPACE:
+                self.backspace()
+
+            elif event.key == pygame.K_RETURN:
+                return self.submit()
+
+        return None

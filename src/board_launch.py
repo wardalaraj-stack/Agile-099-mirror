@@ -49,21 +49,20 @@ def main():
             pygame.display.flip()
             
             """all collision calls"""
-            if hits_border(draw.snake.get_head(), draw.get_board()):# Stop the game if the snake hits the map border
-                if not gameOver:
-                    playerName = str(input('Enter your name > '))
-                    score_storage(playerName, score)
-                    #leaderboard()
-                    gameOver = True
-                    UpdateCycle(1)
+            if hits_border(draw.snake.get_head(), draw.get_board()):
+                gameOver = True
+                break
 
-            if(snake_hits_itself(draw.snake.get_head(),draw.snake.get_body())):
-                UpdateCycle(1)
+            if snake_hits_itself(draw.snake.get_head(), draw.snake.get_body()):
+                gameOver = True
+                break
             if(food_collision(food.getFood(), draw.snake.get_head())):
                 draw.snake.increase_food_eaten()
                 free_spot = find_free_spot(draw.get_board(), draw.snake.get_head(), draw.snake.get_body())
                 food.newFood(free_spot[0], free_spot[1])
                 score += 5
+    if gameOver:
+        print("Game over! Final score:", score)
 
     pygame.quit()
 
