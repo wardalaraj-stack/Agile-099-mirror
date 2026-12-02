@@ -2,7 +2,7 @@ import json
 
 filename = 'leaderboard.json'
 
-def loadscore():
+def load_score():
     """Reads the file and checks if it exists, saves data as a list"""
     open(filename, 'a', encoding="utf-8").close()
 
@@ -14,7 +14,7 @@ def loadscore():
 
 def score_storage (playerName, score):
     """Stores name and score as a lists in value of the dictionary in JSON file"""
-    scores = loadscore()
+    scores = load_score()
     scores.append([playerName, score])
     topScores = sorted(scores, key=lambda sort: sort[1], reverse=True)[:7]
     
@@ -25,6 +25,6 @@ def score_storage (playerName, score):
     with open(filename, 'w', encoding="utf-8") as file:
         json.dump(ranked, file)
 
-def leaderboard():
+def leader_board():
     """"Main of the scoreboard"""
-    return loadscore()
+    return load_score()
