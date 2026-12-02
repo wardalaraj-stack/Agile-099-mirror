@@ -7,7 +7,8 @@ from src.food import Food
 from src.food_drawing import FoodDrawing
 from src.collision import find_free_spot, food_collision, hits_border, snake_hits_itself
 from src.scoreboard_file import score_storage, leader_board
-
+from src.end_screen import end_screen
+from src.name_input import get_player_name
 
 def main():
     pygame.init()
@@ -26,6 +27,7 @@ def main():
     update.update(update.get_interval())
 
     running = True
+    # track whether the player lost or exited the game
     gameOver = False
     while running:
         for event in pygame.event.get():
@@ -61,9 +63,18 @@ def main():
                 free_spot = find_free_spot(draw.get_board(), draw.snake.get_head(), draw.snake.get_body())
                 food.newFood(free_spot[0], free_spot[1])
                 score += 5
+    # Show the end screen when the player loses
     if gameOver:
-        print("Game over! Final score:", score)
+        end_screen(draw.screen, score, "Game Over")
 
+        # Get the player name from the input interface
+        name = get_player_name(draw.screen, clock)
+
+        # Save the score only if the player confirms a name
+        if name is not None:
+            score_storage(name, score)
+
+    # Close the game window and return the final score
     pygame.quit()
 
     return score
