@@ -1,34 +1,30 @@
-import random
 import json
 
-#global variables
-playerName = str(input('Enter your name > '))
-score = random.randint(0,2000)
 filename = 'leaderboard.json'
 
+def load_score():
+    """Reads the file and checks if it exists, saves data as a list"""
+    open(filename, 'a', encoding="utf-8").close()
 
-
-def score_storage(playerName, score):
-    with open(filename, 'a', encoding="utf-8") as file:
-        file.write(f'{playerName} > {str(score)}; \n')
-
-def leaderboard():
-    scores = []
     with open(filename, 'r', encoding="utf-8") as file:
-        for line in file:
-            playerName, playerScore = line.strip().removesuffix(";").rsplit(" > ", 1)
-            scores.append([playerName, int(playerScore)])
+        text = file.read()
+    data = json.loads(text) if text else {}
+    return list(data.values())
+
+
+def score_storage (playerName, score):
+    """Stores name and score as a lists in value of the dictionary in JSON file"""
+    scores = load_score()
+    scores.append([playerName, score])
+    topScores = sorted(scores, key=lambda sort: sort[1], reverse=True)[:7]
     
-    topScores = sorted(scores, key=lambda sort:sort[1], reverse = True)[:5]
+    ranked = {}
+    for index, sort in enumerate(topScores, start=1):
+        ranked[index] = sort
+        
+    with open(filename, 'w', encoding="utf-8") as file:
+        json.dump(ranked, file)
 
-    with open('leaderboard.json', 'w', encoding="utf-8") as output_file:
-        json.dump(topScores, output_file)
-
-    print('--Leaderboard--')
-    place = 1
-    for score in topScores:
-        place = place + 1
-    return topScores
-
-score_storage(playerName, score)
-leaderboard()
+def leader_board():
+    """"Main of the scoreboard"""
+    return load_score()

@@ -3,10 +3,12 @@ import pygame
 from src.draw_game import DrawGame
 from src.update_cycle import UpdateCycle
 from src.key_input import KeyInput
-from src.Food import Food
+from src.food import Food
 from src.food_drawing import FoodDrawing
 from src.collision import find_free_spot, food_collision, hits_border, snake_hits_itself
-    
+from src.scoreboardfile import score_storage, leaderboard
+
+
 def main():
     pygame.init()
     score = 0    
@@ -24,6 +26,7 @@ def main():
     update.update(update.get_interval())
 
     running = True
+    gameOver = False
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -47,9 +50,15 @@ def main():
             
             """all collision calls"""
             if hits_border(draw.snake.get_head(), draw.get_board()):# Stop the game if the snake hits the map border
-                break
+                if not gameOver:
+                    playerName = str(input('Enter your name > '))
+                    score_storage(playerName, score)
+                    #leaderboard()
+                    gameOver = True
+                    UpdateCycle(1)
+
             if(snake_hits_itself(draw.snake.get_head(),draw.snake.get_body())):
-                running = False
+                UpdateCycle(1)
             if(food_collision(food.getFood(), draw.snake.get_head())):
                 draw.snake.increase_food_eaten()
                 free_spot = find_free_spot(draw.get_board(), draw.snake.get_head(), draw.snake.get_body())
