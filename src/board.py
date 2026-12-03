@@ -17,6 +17,8 @@ class Board:
         self.width = width
         self.height = height
         self.cell_size = cell_size
+        # Initialize the board rules
+        self._rules = list(rules)
 
     @property
     def rules(self):
