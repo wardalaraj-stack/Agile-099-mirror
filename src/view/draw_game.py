@@ -1,10 +1,10 @@
 import pygame
-from src.snake import Snake
-from src.board import Board
-from src.board_view import BoardView
-from src.draw_element import DrawElement
-from src.collision import random_position
-from src.ui_style import Colors, Layout
+from src.model.snake import Snake
+from src.model.board import Board
+from src.view.board_view import BoardView
+from src.view.draw_element import DrawElement
+from src.model.collision import random_position
+from src.view.ui_style import Colors, Layout
 
 class DrawGame:
 

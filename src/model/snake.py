@@ -1,4 +1,4 @@
-from src.ui_style import Colors
+from src.view.ui_style import Colors
 
 
 class Snake:

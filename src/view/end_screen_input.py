@@ -1,7 +1,7 @@
 import pygame
 
-from src.menu_view import draw_menu_grid
-from src.ui_style import Colors, Fonts, Layout
+from src.view.menu_view import draw_menu_grid
+from src.view.ui_style import Colors, Fonts, Layout
 
 
 class NameInput:

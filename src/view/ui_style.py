@@ -61,7 +61,7 @@ class Fonts:
         """Return a Pygame font object for one text size."""
         if size not in cls._cached_fonts:
             font_path = (
-                Path(__file__).resolve().parents[1]             # The font directory is located one level above this file
+                Path(__file__).resolve().parents[2]
                 / "assets"
                 / "fonts"
                 / cls.FONT_FILENAME

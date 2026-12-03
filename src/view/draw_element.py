@@ -1,7 +1,7 @@
 """Ownership of gameplay visuals"""
 import pygame
 
-from src.ui_style import Colors, Fonts, Layout
+from src.view.ui_style import Colors, Fonts, Layout
 
 
 class DrawElement:

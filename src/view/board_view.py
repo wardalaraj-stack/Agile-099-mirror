@@ -1,5 +1,5 @@
 import pygame
-from src.ui_style import Colors
+from src.view.ui_style import Colors
 
 BACKGROUND_COLOR = Colors.BACKGROUND
 GRID_COLOR = Colors.GRID_LINE

@@ -1,13 +1,13 @@
 import pygame
 
-from src.draw_game import DrawGame
-from src.draw_element import DrawElement
-from src.update_cycle import UpdateCycle
-from src.key_input import KeyInput
-from src.food import Food
-from src.collision import find_free_spot, food_collision, hits_border, snake_hits_itself
-from src.scoreboard_file import score_storage
-from src.end_screen_input import end_input_screen
+from src.view.draw_game import DrawGame
+from src.view.draw_element import DrawElement
+from src.model.update_cycle import UpdateCycle
+from src.controller.key_input import KeyInput
+from src.model.food import Food
+from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_itself
+from src.model.scoreboard_file import score_storage
+from src.view.end_screen_input import end_input_screen
 
 
 def draw_snake_head(

@@ -2,13 +2,13 @@
 
 import pygame
 
-import src.ui_style as ui_style
-from src.board import Board
-from src.board_view import BoardView
-from src.draw_element import DrawElement
-from src.food import Food
-from src.snake import Snake
-from src.ui_widgets import Button, Slider
+import src.view.ui_style as ui_style
+from src.model.board import Board
+from src.view.board_view import BoardView
+from src.view.draw_element import DrawElement
+from src.model.food import Food
+from src.model.snake import Snake
+from src.view.ui_widgets import Button, Slider
 
 
 

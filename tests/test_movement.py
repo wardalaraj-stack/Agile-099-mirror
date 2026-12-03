@@ -1,6 +1,6 @@
 from tests.setup import setup, run
 from tests.test_snake import create_snake, draw_snake
-from src.key_input import KeyInput
+from src.controller.key_input import KeyInput
 
 
 def move_snake(snake, key_input, speed=None):

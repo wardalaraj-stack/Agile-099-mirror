@@ -1,8 +1,8 @@
 import pygame
 
-from src import scoreboard_file
-from src import board_launch
-from src.menu_view import (
+from src.model import scoreboard_file
+from src.controller import board_launch
+from src.view.menu_view import (
     create_settings_sliders,
     draw_menu,
     draw_scoreboard,
