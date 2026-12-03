@@ -6,21 +6,27 @@ from src.collision import random_position
 
 class DrawGame:
 
-    def __init__(self):
+    def __init__(self, screen=None):
         self.SNAKE_HEAD_INSET = 6
         self.MARKER_COLOR = (36, 91, 149)
         self.MARKER_INSET = 6
 
         self.font = pygame.font.Font(None, 28)
-        self.board = Board(width=40, height=20, cell_size=32)
+
+        self.board = Board(width=20, height=20, cell_size=32)
+
         self.board_view = BoardView(self.board, offset=(20, 20))
         self.random_spot = random_position(self.board)
         self.snake = Snake(self.random_spot[0], self.random_spot[1])
 
-        self.screen = pygame.display.set_mode((
-            self.board_view.pixel_size[0] + 40,
-            self.board_view.pixel_size[1] + 40,
-        ))
+        # use existing window instead of creating its own
+        if screen is None:
+            self.screen = pygame.display.set_mode((
+                self.board_view.pixel_size[0] + 40,
+                self.board_view.pixel_size[1] + 40,
+            ))
+        else:
+            self.screen = screen
 
     def get_board(self):
         return self.board
@@ -36,7 +42,7 @@ class DrawGame:
         """draws the entire snake"""
         for i in range(len(self.snake.get_body())):
             self.draw_body(self.screen, self.board_view, (self.snake.get_body()[i]))
-    
+
             # Render the snake's head
         self.draw_snake_head(self.screen, self.board_view, self.snake.get_head(), self.snake.get_color())
 
