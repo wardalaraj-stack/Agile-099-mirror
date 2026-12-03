@@ -77,6 +77,7 @@ def get_player_name(screen, clock):
 
             # Allow the player to close the window
             if event.type == pygame.QUIT:
+                pygame.event.post(pygame.event.Event(pygame.QUIT))
                 waiting = False
                 break
 
