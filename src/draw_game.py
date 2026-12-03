@@ -2,20 +2,24 @@ import pygame
 from src.snake import Snake
 from src.board import Board
 from src.board_view import BoardView
+from src.draw_element import DrawElement
 from src.collision import random_position
+from src.ui_style import Colors, Layout
 
 class DrawGame:
 
     def __init__(self, screen=None):
-        self.SNAKE_HEAD_INSET = 6
-        self.MARKER_COLOR = (36, 91, 149)
-        self.MARKER_INSET = 6
-
-        self.font = pygame.font.Font(None, 28)
-
-        self.board = Board(width=20, height=20, cell_size=32)
-
-        self.board_view = BoardView(self.board, offset=(20, 20))
+        self.board = Board(
+            width=Layout.BOARD_COLUMNS,
+            height=Layout.BOARD_ROWS,
+            cell_size=Layout.GRID_SIZE,
+        )
+        self.board_view = BoardView(
+            self.board,
+            offset=(Layout.BOARD_OFFSET_X, Layout.BOARD_OFFSET_Y),
+            background=Colors.BACKGROUND,
+            grid_color=Colors.GRID_LINE,
+        )
         self.random_spot = random_position(self.board)
         self.snake = Snake(self.random_spot[0], self.random_spot[1])
 
@@ -27,6 +31,7 @@ class DrawGame:
             ))
         else:
             self.screen = screen
+        self.elements = DrawElement(self.screen)
 
     def get_board(self):
         return self.board
@@ -35,45 +40,57 @@ class DrawGame:
         return self.snake
 
     def initialize_screen(self):
-        self.screen.fill((15, 15, 18))
-        self.board_view.draw(self.screen)
+        self.screen.fill(Colors.BACKGROUND)
+        self.elements.draw_board(self.board_view)
 
     def draw_snake(self):
-        """draws the entire snake"""
-        for i in range(len(self.snake.get_body())):
-            self.draw_body(self.screen, self.board_view, (self.snake.get_body()[i]))
+        """Draw the entire snake."""
+        self.elements.draw_snake(self.board_view, self.snake)
 
-            # Render the snake's head
-        self.draw_snake_head(self.screen, self.board_view, self.snake.get_head(), self.snake.get_color())
-
-    def draw_snake_head(self, surface, board_view, head_position, head_color):
-        """draws the snake head"""
-        head_rect = board_view.cell_rect(head_position).inflate(
-            -2 * self.SNAKE_HEAD_INSET,
-            -2 * self.SNAKE_HEAD_INSET
+    def draw_snake_head(
+        self,
+        surface,
+        board_view,
+        head_position,
+        head_color,
+        direction=(1, 0),
+    ):
+        """Preserve the existing helper through DrawElement."""
+        if surface is not self.screen:
+            DrawElement(surface).draw_snake_head(
+                board_view,
+                head_position,
+                head_color,
+                direction,
+            )
+            return
+        self.elements.draw_snake_head(
+            board_view,
+            head_position,
+            head_color,
+            direction,
         )
-        pygame.draw.ellipse(surface, head_color, head_rect)
 
     def draw_body(self, surface, view, position):
-        """draws the snake body"""
-        rect = view.cell_rect(position).inflate(-2 * self.MARKER_INSET, -2 * self.MARKER_INSET)
-        pygame.draw.ellipse(surface, self.MARKER_COLOR, rect)
+        """Preserve the existing helper through DrawElement."""
+        if surface is not self.screen:
+            DrawElement(surface).draw_body(view, position)
+            return
+        self.elements.draw_body(view, position)
+
+    def draw_food(self, food):
+        self.elements.draw_food(self.board_view, food)
 
     def draw_score_display(self, score):
-        """displays score"""
-        score_display = self.font.render(
-            f"Score: {score}",
-            True, (255, 255, 255)
+        self.elements.draw_score(
+            score,
+            (20, self.board_view.pixel_size[1] - 640),
         )
-        self.screen.blit(score_display, (20, self.board_view.pixel_size[1] - 640))
 
     def draw_quit_message(self):
-        """displays the quit message"""
-        quit_message = self.font.render(
-            "ESC: quit",
-            True, (235, 235, 235)
+        self.elements.draw_quit_message(
+            (20, self.board_view.pixel_size[1] + 27),
         )
-        self.screen.blit(quit_message, (20, self.board_view.pixel_size[1] + 27))
 
     def draw_all_but_food(self, score):
         """calls all draw functions that need to be updated when the snake moves"""

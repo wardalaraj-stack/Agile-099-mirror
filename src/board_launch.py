@@ -1,14 +1,32 @@
 import pygame
 
 from src.draw_game import DrawGame
+from src.draw_element import DrawElement
 from src.update_cycle import UpdateCycle
 from src.key_input import KeyInput
 from src.food import Food
-from src.food_drawing import FoodDrawing
 from src.collision import find_free_spot, food_collision, hits_border, snake_hits_itself
-from src.scoreboard_file import score_storage, leader_board
-from src.end_screen import end_screen
-from src.name_input import get_player_name
+from src.scoreboard_file import score_storage
+from src.end_screen_input import end_input_screen
+
+
+def draw_snake_head(
+    surface,
+    board_view,
+    head_position,
+    head_color,
+    direction=(1, 0),
+):
+    DrawElement(surface).draw_snake_head(
+        board_view,
+        head_position,
+        head_color,
+        direction,
+    )
+
+
+def draw_body(surface, board_view, position):
+    DrawElement(surface).draw_body(board_view, position)
 
 
 def main(screen=None):
@@ -23,17 +41,14 @@ def main(screen=None):
     key_input = KeyInput()
     update = UpdateCycle()
     draw = DrawGame(screen)
-
-    # Food Logic
+    
+    #Food Logic
     free_spot = find_free_spot(draw.get_board(), draw.snake.get_head(), draw.snake.get_body())
     food = Food(free_spot[0], free_spot[1])
     update.update(update.get_interval())
 
     running = True
-
-    # Track whether the player lost or exited the game
-    gameOver = False
-
+    game_over = False
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -41,7 +56,6 @@ def main(screen=None):
                     pygame.event.post(pygame.event.Event(pygame.QUIT))
                 running = False
                 break
-
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
                     running = False
@@ -55,23 +69,22 @@ def main(screen=None):
         draw.snake.set_direction(*key_input.get_direction())
         draw.initialize_screen()
         clock.tick(60)
-
+        
         if update.update(10):
-
+         
             draw.snake.snake_update()
-
-            # Food spawning logic
-            FoodDrawing.draw_food(draw.screen, draw.board_view, food)
-            draw.draw_all_but_food(score)
+            #Food spawining Logic   
+            draw.draw_food(food)
+            draw.draw_all_but_food(score)                  
             pygame.display.flip()
-
-            # Check collisions
+            
+            """all collision calls"""
             if hits_border(draw.snake.get_head(), draw.get_board()):
-                gameOver = True
+                game_over = True
                 break
 
             if snake_hits_itself(draw.snake.get_head(), draw.snake.get_body()):
-                gameOver = True
+                game_over = True
                 break
 
             if food_collision(food.getFood(), draw.snake.get_head()):
@@ -80,23 +93,15 @@ def main(screen=None):
                 food.newFood(free_spot[0], free_spot[1])
                 score += 5
 
-    # Show the end screen when the player loses
-    if gameOver:
-        end_screen(draw.screen, score, "Game Over")
-
-        # Get the player name from the input interface
-        name = get_player_name(draw.screen, clock)
-
-        # Save the score only if the player confirms a name
+    if game_over:
+        name = end_input_screen(draw.screen, clock, score)
         if name is not None:
             score_storage(name, score)
 
-    # Close pygame only when running without the shared window
     if screen is None:
         pygame.quit()
 
     return score
-
-
+    
 if __name__ == "__main__":
     main()
