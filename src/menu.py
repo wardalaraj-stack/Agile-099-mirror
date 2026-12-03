@@ -1,170 +1,72 @@
-import tkinter as tk
-from tkinter import ttk
+import pygame
+from src.menu_view import draw_menu, draw_settings, draw_scoreboard
 from src import board_launch, scoreboard_file
 
 
+CAPTION = "SNAKE - BY THE PYTHONS"
+
+
 def main():
-    root = tk.Tk()
+    pygame.init()
 
-    width = 640
-    height = 400
+    # based on the game board
+    width = 680
+    height = 680
 
-    x = (root.winfo_screenwidth() - width) // 2
-    y = (root.winfo_screenheight() - height) // 2
+    screen = pygame.display.set_mode((width, height))
 
-    root.geometry(f"{width}x{height}+{x}+{y}")
+    pygame.display.set_caption(CAPTION)
 
-    root.title("Main menu")
-    root.resizable(False, False)
-    root.columnconfigure(0, weight=1)
-    root.rowconfigure(0, weight=1)
-    root.rowconfigure(1, weight=1)
+    running = True
+    clock = pygame.time.Clock()
 
-    def show_frame(target_frame):
-        for frame in (settings_frame, main_menu_frame, start_game_frame, scoreboard_frame):
-            frame.place_forget()
-        if target_frame is scoreboard_frame:
-            refresh_scores()
-        target_frame.place(relx=0.5, rely=0.5, anchor="center")
+    # initialise menu
+    current_menu = "main"
+    scores = []
 
-    def start_game():
-        board_launch.main()
+    while running is True:
+        if current_menu == "main":
+            play, settings, scoreboard, quit_button = draw_menu(screen)
+        elif current_menu == "settings":
+            audio, skins, back = draw_settings(screen)
+        elif current_menu == "scoreboard":
+            back = draw_scoreboard(screen, scores)
 
-    main_menu_frame = tk.Frame(root, bg="Green")
-    main_menu_frame.place(relx=0.5, rely=0.5, anchor="center")
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
 
-    # Main Menu
-    start_button = tk.Button(
-        main_menu_frame,
-        text="Start the game",
-        command=lambda: show_frame(start_game_frame),
-        width=15,
-        height=2
-    )
-    start_button.pack(pady=5, padx=5)
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                if current_menu == "main":
+                    if quit_button.collidepoint(event.pos):
+                        running = False
 
-    settings_button = tk.Button(
-        main_menu_frame,
-        text="Settings",
-        command=lambda: show_frame(settings_frame),
-        width=15,
-        height=2
-    )
-    settings_button.pack(pady=5, padx=5)
+                    elif play.collidepoint(event.pos):
+                        board_launch.main(screen)
+                        pygame.display.set_caption(CAPTION)
 
-    scoreboard_button = tk.Button(
-        main_menu_frame,
-        text="Scoreboard",
-        command=lambda: show_frame(scoreboard_frame),
-        width=15,
-        height=2
-    )
-    scoreboard_button.pack(pady=5, padx=5)
+                    elif settings.collidepoint(event.pos):
+                        current_menu = "settings"
+                        break
 
-    quit_button = tk.Button(
-        main_menu_frame,
-        text="Close the game",
-        command=root.destroy,
-        width=15,
-        height=2
-    )
-    quit_button.pack(pady=5, padx=5)
+                    elif scoreboard.collidepoint(event.pos):
+                        scores = scoreboard_file.leader_board()
+                        current_menu = "scoreboard"
+                        break
 
-    # Start the game
-    start_game_frame = tk.Frame(root, bg="Lightblue")
+                elif current_menu == "settings":
+                    if back.collidepoint(event.pos):
+                        current_menu = "main"
+                        break
 
-    play_button = tk.Button(
-        start_game_frame,
-        text="Play",
-        command=lambda: start_game(),
-        width=15,
-        height=2
-    )
-    play_button.pack(pady=5, padx=5)
+                elif current_menu == "scoreboard":
+                    if back.collidepoint(event.pos):
+                        current_menu = "main"
+                        break
 
-    difficulty_button = tk.Button(
-        start_game_frame,
-        text="Difficulty level",
-        width=15,
-        height=2
-    )
-    difficulty_button.pack(pady=5, padx=5)
+        pygame.display.flip()
 
-    skin_button = tk.Button(
-        start_game_frame,
-        text="Change skin",
-        width=15,
-        height=2
-    )
-    skin_button.pack(pady=5, padx=5)
+        # refresh rate
+        clock.tick(60)
 
-    back_button = tk.Button(
-        start_game_frame,
-        text="Back to Main menu",
-        command=lambda: show_frame(main_menu_frame),
-        width=15,
-        height=2
-    )
-    back_button.pack(pady=5, padx=5)
-
-    # Settings
-    settings_frame = tk.Frame(root, bg="Gray")
-
-    audio_button = tk.Button(
-        settings_frame,
-        text="Audio",
-        width=15,
-        height=2
-    )
-    audio_button.pack(pady=5, padx=5)
-
-
-    back_button = tk.Button(
-        settings_frame,
-        text="Back to Main menu",
-        command=lambda: show_frame(main_menu_frame),
-        width=15,
-        height=2
-    )
-    back_button.pack(pady=5, padx=5)
-
-#scoreboard
-    scoreboard_frame = tk.Frame(root, bg="Yellow")
-
-    """Leader table that connects scoreboardfile and menu"""
-
-    score_table = ttk.Treeview(
-        scoreboard_frame,
-        columns=("place", "player", "score"),
-        show="headings",
-        height=5,
-    )
-    score_table.heading('place', text = 'Place')
-    score_table.heading('player', text = 'Player')
-    score_table.heading('score', text = 'Score')
-
-    score_table.column("place", width=80, anchor="center")
-    score_table.column("player", width=100)
-    score_table.column("score", width=80, anchor="e")
-
-    score_table.pack(padx=12, pady=12)
-
-    back_button = tk.Button(
-        scoreboard_frame,
-        text="Back to Main menu",
-        command=lambda: show_frame(main_menu_frame),
-        width=15,
-        height=2
-    )
-    back_button.pack(pady=5, padx=5)
-
-    def refresh_scores():
-        results = scoreboard_file.leader_board()
-
-        for row in score_table.get_children():
-            score_table.delete(row)
-
-        for i, (playerName, score) in enumerate(results, start=1):
-            score_table.insert("", "end", values=(i, playerName, score))
-
-    root.mainloop()
+    pygame.quit()
