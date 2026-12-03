@@ -1,0 +1,160 @@
+"""Shared names for the colors, font, and layout used by the Pygame UI."""
+
+from pathlib import Path
+
+import pygame
+
+
+class Colors:
+    """One named home for every color used by the game UI."""
+
+    BACKGROUND = "#1F2440"
+    MIDNIGHT_BLUE = "#2E3560"
+    GRID_LINE = "#3A4373"
+    MUTED_PANEL = "#6B7194"
+    BODY_TEXT = "#FFF6E0"
+
+    GOLD = "#F4D58D"
+    GOLD_ACCENT = "#E0B35A"
+    BUTTON = "#8EC5E8"
+    BUTTON_BORDER = "#5B9BD5"
+    FOOD = "#F5B5CF"
+    DANGER = "#F28B9B"
+    SNAKE_BODY = "#A8E0B5"
+    SNAKE_BODY_SHADOW = "#72B889"
+    SNAKE_EYE = "#0F0F12"
+    GAME_TEXT = "#FFFFFF"
+    QUIT_TEXT = "#EBEBEB"
+    GAME_BACKGROUND = "#0F0F12"
+    SCOREBOARD_TITLE = BUTTON_BORDER
+
+    SKIN_DEFAULT = SNAKE_BODY
+    SKIN_GOLD = GOLD
+    SKIN_BLUE = BUTTON
+    SKIN_PINK = FOOD
+    CREDIT_COLOR = GOLD
+    SCOREBOARD_HEADER = GOLD_ACCENT
+
+class Fonts:
+    """Creates and reuses the exact Google font used by the reference."""
+
+    FONT_FILENAME = "PressStart2P-Regular.ttf"
+    SYSTEM_FAMILY = None
+    MENU_BUTTON_FONT_SIZE = 8
+    MENU_HIGH_SCORE_LABEL_SIZE = 10
+    MENU_HIGH_SCORE_VALUE_SIZE = 18
+    MENU_TITLE_SIZE = 32
+    MENU_CREDIT_SIZE = 16
+    MENU_SECTION_TITLE_SIZE = 20
+    
+    SCOREBOARD_TITLE_FONT_SIZE = 24
+    SCOREBOARD_HEADER_FONT_SIZE = 10
+    SCOREBOARD_CELL_FONT_SIZE = 10
+    END_SCREEN_TITLE_SIZE = 48
+    END_SCREEN_SCORE_SIZE = 24
+    END_SCREEN_INPUT_SIZE = 20
+    GAME_HUD_SIZE = 28
+    _cached_fonts = {}
+
+    @classmethod
+    def get(cls, size):
+        """Return a Pygame font object for one text size."""
+        if size not in cls._cached_fonts:
+            font_path = (
+                Path(__file__).resolve().parents[2]
+                / "assets"
+                / "fonts"
+                / cls.FONT_FILENAME
+            )
+            if not font_path.is_file():
+                raise FileNotFoundError(f"Font file not found: {font_path}")
+            cls._cached_fonts[size] = pygame.font.Font(str(font_path), size)
+        return cls._cached_fonts[size]
+
+
+class Layout:
+    """Shared measurements so every screen uses the same spacing."""
+
+    GRID_SIZE = 32
+    BOARD_COLUMNS = 20
+    BOARD_ROWS = 20
+    BOARD_OFFSET_X = 20
+    BOARD_OFFSET_Y = 20
+    
+    FOOD_INSET = 6
+
+    # Snake layout measurements
+    SNAKE_HEAD_INSET = 6
+    SNAKE_BODY_INSET = 6
+    SNAKE_CELL_SHADOW_WIDTH = 2
+    SNAKE_EYE_SIZE = 3
+    SNAKE_EYE_EDGE_OFFSET = 3
+    SNAKE_EYE_SIDE_OFFSET = 4
+
+    # General layout measurements
+    BORDER_WIDTH = 2
+    PANEL_SPACING = 12
+
+    # Menu layout measurements
+    MENU_BUTTON_WIDTH = 200
+    MENU_BUTTON_HEIGHT = 40
+    MENU_BUTTON_GAP = 16
+    MENU_BUTTON_START_Y = 390
+    MENU_BOTTOM_BUTTON_Y = (
+        MENU_BUTTON_START_Y
+        + 3 * (MENU_BUTTON_HEIGHT + MENU_BUTTON_GAP)
+    )
+    
+    MENU_TITLE_Y = 90
+    MENU_CREDIT_Y = 136
+    MENU_SNAKE_PREVIEW_X = 160
+    MENU_SNAKE_PREVIEW_Y = 170
+    MENU_SNAKE_PREVIEW_COLUMNS = 7
+    MENU_SNAKE_PREVIEW_ROWS = 2
+    MENU_PREVIEW_FOOD_X = 8.5
+    MENU_PREVIEW_FOOD_Y = 0
+    MENU_HIGH_SCORE_LABEL_X = 36
+    MENU_HIGH_SCORE_LABEL_Y = 36
+    MENU_HIGH_SCORE_VALUE_Y = 56
+
+    
+    # Settings layout measurements
+    MENU_SETTINGS_AUDIO_Y = 262
+    MENU_SETTINGS_MUSIC_Y = 326
+    MENU_SETTINGS_SOUND_Y = 378
+    MENU_SETTINGS_SKINS_Y = 428
+    MENU_SETTINGS_SWATCH_Y = 478
+    MENU_SETTINGS_BACK_BUTTON_Y = MENU_BOTTOM_BUTTON_Y
+
+    # Slider layout measurements
+    MENU_SLIDER_WIDTH = 140
+    MENU_SLIDER_HEIGHT = 32
+    MENU_SLIDER_X_OFFSET = 30
+    MENU_SLIDER_START_VALUE = 0.55
+    MENU_SLIDER_TEXT_SIZE = 8
+    MENU_SLIDER_TEXT_GAP = 12
+
+    # Skin swatch layout measurements
+    MENU_SKIN_SWATCH_SIZE = 40
+    MENU_SKIN_SWATCH_GAP = 14
+
+    # Scoreboard layout measurements
+    MENU_SCOREBOARD_PLACE_X = 140
+    MENU_SCOREBOARD_PLAYER_X = 340
+    MENU_SCOREBOARD_SCORE_X = 540
+    MENU_SCOREBOARD_TITLE_Y = 278
+    MENU_SCOREBOARD_HEADER_Y = 330
+    MENU_SCOREBOARD_FIRST_ROW_Y = 372
+    MENU_SCOREBOARD_ROW_SPACING = 32
+    MENU_SCOREBOARD_ROW_LIMIT = 5
+    MENU_SCOREBOARD_BACK_BUTTON_Y = MENU_BOTTOM_BUTTON_Y
+
+    # End screen layout measurements
+    END_SCREEN_TITLE_Y = 150
+    END_SCREEN_SCORE_Y = 250
+    END_SCREEN_INPUT_PROMPT_Y = 330
+    END_SCREEN_INPUT_Y = 400
+    END_SCREEN_INPUT_INSTRUCTIONS_Y = 470
+    END_SCREEN_INPUT_WIDTH = 500
+    END_SCREEN_INPUT_HEIGHT = 50
+

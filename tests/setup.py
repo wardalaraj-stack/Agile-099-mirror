@@ -1,7 +1,7 @@
 import pygame
 
-from src.board import Board
-from src.board_view import BoardView
+from src.model.board import Board
+from src.view.board_view import BoardView
 
 def setup():
     pygame.init()

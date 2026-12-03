@@ -1,10 +1,10 @@
 from tests.setup import setup, run
 from tests.test_snake import create_snake, draw_snake
 from tests.test_movement import move_snake
-from src.key_input import KeyInput
+from src.controller.key_input import KeyInput
 from src.Food import Food
 from src.Food_drawing import FoodDrawing
-from src.collision import find_free_spot, food_collision
+from src.model.collision import find_free_spot, food_collision
 
 
 def create_food(board, snake):
