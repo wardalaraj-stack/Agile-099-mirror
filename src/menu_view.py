@@ -1,105 +1,310 @@
+"""Pygame menu drawing helpers."""
+
 import pygame
 
-# use values from figma
-BACKGROUND_COLOR = (31, 36, 64)
-FONT_FAMILY = None
-
-BUTTON_FONT_SIZE = 24
-BUTTON_WIDTH = 240
-BUTTON_HEIGHT = 48
-BUTTON_GAP = 16
-
-BUTTON_PRIMARY_BACKGROUND_COLOR = (142, 197, 232)
-BUTTON_PRIMARY_FONT_COLOR = (31, 36, 64)
-
-BUTTON_SECONDARY_BORDER_COLOR = (142, 197, 232)
-BUTTON_SECONDARY_FONT_COLOR = (142, 197, 232)
-BUTTON_SECONDARY_BORDER_WIDTH = 2
-
-SCOREBOARD_TITLE_FONT_SIZE = 24
-SCOREBOARD_TITLE_FONT_COLOR = (244, 213, 141)
-
-SCOREBOARD_CELL_FONT_SIZE = 16
-SCOREBOARD_CELL_FONT_COLOR = (142, 197, 232)
-
-# hard coded values rn
-SCOREBOARD_PLACE = 140
-SCOREBOARD_PLAYER = 340
-SCOREBOARD_SCORE = 540
-
-SCOREBOARD_HEADER = 120
-SCOREBOARD_FIRST_ROW = 160
-SCOREBOARD_ROW_SPACING = 40
-SCOREBOARD_BACK_BUTTON = 560
+import src.ui_style as ui_style
+from src.board import Board
+from src.board_view import BoardView
+from src.draw_element import DrawElement
+from src.food import Food
+from src.snake import Snake
+from src.ui_widgets import Button, Slider
 
 
-def draw_button(screen, text, y, button_type):
-    # change button rendering layout
-    width = BUTTON_WIDTH
-    height = BUTTON_HEIGHT
 
-    x = (screen.get_width() - width) // 2
+def draw_menu_grid(screen):
+    """Draw the gameplay grid behind the menu."""
+    board = Board(
+        width=ui_style.Layout.BOARD_COLUMNS,
+        height=ui_style.Layout.BOARD_ROWS,
+        cell_size=ui_style.Layout.GRID_SIZE,
+    )
+    board_view = BoardView(
+        board,
+        offset=(
+            ui_style.Layout.BOARD_OFFSET_X,
+            ui_style.Layout.BOARD_OFFSET_Y,
+        ),
+        background=ui_style.Colors.BACKGROUND,
+        grid_color=ui_style.Colors.GRID_LINE,
+    )
+    DrawElement(screen).draw_board(board_view)
+    return board_view
 
-    button = pygame.Rect(x, y, width, height)
 
-    # styling primary button
-    if button_type == "primary":
-        pygame.draw.rect(screen, BUTTON_PRIMARY_BACKGROUND_COLOR, button)
-        text_color = BUTTON_PRIMARY_FONT_COLOR
+def draw_high_score(screen, high_score):
+    """Draw the saved high score in the menu's top-left corner."""
+    label_font = ui_style.Fonts.get(
+        ui_style.Fonts.MENU_HIGH_SCORE_LABEL_SIZE
+    )
+    score_font = ui_style.Fonts.get(
+        ui_style.Fonts.MENU_HIGH_SCORE_VALUE_SIZE
+    )
 
-    # styling secondary button
-    elif button_type == "secondary":
+    label = label_font.render("HIGH SCORE", True, ui_style.Colors.BUTTON)             # color label for the high score section 
+    score = score_font.render(str(high_score), True, ui_style.Colors.GOLD)     # color for the high score value
+
+    screen.blit(
+        label,
+        (
+            ui_style.Layout.MENU_HIGH_SCORE_LABEL_X,
+            ui_style.Layout.MENU_HIGH_SCORE_LABEL_Y,
+        ),
+    )
+    screen.blit(
+        score,
+        (
+            ui_style.Layout.MENU_HIGH_SCORE_LABEL_X,
+            ui_style.Layout.MENU_HIGH_SCORE_VALUE_Y,
+        ),
+    )
+
+
+def draw_game_title(screen):
+    """Draw the game name and creator credit over the grid."""
+    title_font_size = ui_style.Fonts.get(ui_style.Fonts.MENU_TITLE_SIZE)
+    credit_font_size = ui_style.Fonts.get(ui_style.Fonts.MENU_CREDIT_SIZE)
+    center_x = screen.get_width() // 2
+
+    title = title_font_size.render("SNAKE", True, ui_style.Colors.CREDIT_COLOR)
+    credit = credit_font_size.render(
+        "BY THE PYTHONS",
+        True,
+        ui_style.Colors.SKIN_PINK,
+    )
+    screen.blit(
+        title,
+        title.get_rect(center=(center_x, ui_style.Layout.MENU_TITLE_Y)),
+    )
+    screen.blit(
+        credit,
+        credit.get_rect(center=(center_x, ui_style.Layout.MENU_CREDIT_Y)),
+    )
+
+
+def draw_snake_preview(screen):
+    """Draw a small reference-style snake using the gameplay renderer."""
+    board = Board(
+        width=ui_style.Layout.MENU_SNAKE_PREVIEW_COLUMNS,
+        height=ui_style.Layout.MENU_SNAKE_PREVIEW_ROWS,
+        cell_size=ui_style.Layout.GRID_SIZE,
+    )
+    board_view = BoardView(
+        board,
+        offset=(
+            ui_style.Layout.MENU_SNAKE_PREVIEW_X,
+            ui_style.Layout.MENU_SNAKE_PREVIEW_Y,
+        ),
+        background=ui_style.Colors.BACKGROUND,
+        grid_color=ui_style.Colors.GRID_LINE,
+    )
+    head_column = ui_style.Layout.MENU_SNAKE_PREVIEW_COLUMNS - 1
+    turn_column = head_column - 2
+    body_positions = [
+        (head_column - 1, 0),
+        (turn_column, 0),
+    ]
+    body_positions.extend(
+        (turn_column, row)
+        for row in range(
+            1,
+            ui_style.Layout.MENU_SNAKE_PREVIEW_ROWS,
+        )
+    )
+    body_positions.extend(
+        (
+            column,
+            ui_style.Layout.MENU_SNAKE_PREVIEW_ROWS - 1,
+        )
+        for column in range(turn_column - 1, 0, -1)
+    )
+
+    snake = Snake(head_column, 0)
+    for index, position in enumerate(body_positions):
+        snake.set_body(index, *position)
+
+    elements = DrawElement(screen)
+    elements.draw_snake(board_view, snake)
+    elements.draw_food(
+        board_view,
+        Food(
+            ui_style.Layout.MENU_PREVIEW_FOOD_X,
+            ui_style.Layout.MENU_PREVIEW_FOOD_Y,
+        ),
+    )
+    return board_view, snake
+
+
+def draw_branded_background(screen):
+    """Draw the shared grid and branding."""
+    screen.fill(ui_style.Colors.BACKGROUND)
+    board_view = draw_menu_grid(screen)
+    draw_game_title(screen)
+    return board_view
+
+
+def draw_section_heading(
+    screen,
+    text,
+    y,
+    font_size=ui_style.Fonts.MENU_SECTION_TITLE_SIZE,
+    color=ui_style.Colors.GOLD,
+):
+    """Draw centered gold text used to introduce a menu section."""
+    font = ui_style.Fonts.get(font_size)
+    heading = font.render(text, True, color)
+    screen.blit(
+        heading,
+        heading.get_rect(center=(screen.get_width() // 2, y)),
+    )
+
+
+def draw_menu(screen, high_score=0):
+    """Draw the main menu and return its four clickable targets."""
+    draw_branded_background(screen)
+    draw_high_score(screen, high_score)
+    y = ui_style.Layout.MENU_BUTTON_START_Y
+    step = ui_style.Layout.MENU_BUTTON_HEIGHT + ui_style.Layout.MENU_BUTTON_GAP
+
+    x = (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 2
+    buttons = (
+        Button("PLAY", (x, y, ui_style.Layout.MENU_BUTTON_WIDTH, ui_style.Layout.MENU_BUTTON_HEIGHT),
+               font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE),
+        Button("SETTINGS", (x, y + step, ui_style.Layout.MENU_BUTTON_WIDTH, ui_style.Layout.MENU_BUTTON_HEIGHT),
+               font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE),
+        Button("SCOREBOARD", (x, y + step * 2, ui_style.Layout.MENU_BUTTON_WIDTH, ui_style.Layout.MENU_BUTTON_HEIGHT),
+               font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE),
+        Button("QUIT", (x, ui_style.Layout.MENU_BOTTOM_BUTTON_Y, ui_style.Layout.MENU_BUTTON_WIDTH, ui_style.Layout.MENU_BUTTON_HEIGHT),
+               font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE),
+    )
+    for button in buttons:
+        button.draw(screen)
+    draw_snake_preview(screen)
+    return buttons
+
+
+
+def draw_settings_menu(screen, sliders=None):
+    """Draw the branded settings layout and return the section/back targets."""
+    draw_branded_background(screen)
+    center_x = screen.get_width() // 2
+    section_width = ui_style.Layout.MENU_BUTTON_WIDTH
+    section_height = ui_style.Layout.MENU_BUTTON_HEIGHT
+    x = center_x - section_width // 2
+
+    if sliders is None:
+        sliders = create_settings_sliders(screen)
+    music, sounds = sliders
+
+    buttons = (
+        Button(
+            "AUDIO",
+            (
+                x,
+                ui_style.Layout.MENU_SETTINGS_AUDIO_Y,
+                section_width,
+                section_height,
+            ),
+            font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+            hover_enabled=False,
+        ),
+        Button(
+            "SKINS",
+            (
+                x,
+                ui_style.Layout.MENU_SETTINGS_SKINS_Y,
+                section_width,
+                section_height,
+            ),
+            font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+            hover_enabled=False,
+        ),
+        Button(
+            "BACK TO MAIN MENU",
+            (
+                center_x - ui_style.Layout.MENU_BUTTON_WIDTH // 2,
+                ui_style.Layout.MENU_SETTINGS_BACK_BUTTON_Y,
+                ui_style.Layout.MENU_BUTTON_WIDTH,
+                ui_style.Layout.MENU_BUTTON_HEIGHT,
+            ),
+            font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+        ),
+    )
+    for button in buttons:
+        button.draw(screen)
+
+    music.draw(screen)
+    sounds.draw(screen)
+
+    skin_colors = (
+        ui_style.Colors.SKIN_DEFAULT,
+        ui_style.Colors.SKIN_GOLD,
+        ui_style.Colors.SKIN_PINK,
+        ui_style.Colors.SKIN_BLUE,
+    )
+    swatch_size = ui_style.Layout.MENU_SKIN_SWATCH_SIZE
+    swatch_gap = ui_style.Layout.MENU_SKIN_SWATCH_GAP
+    swatches_width = (
+        len(skin_colors) * swatch_size
+        + (len(skin_colors) - 1) * swatch_gap
+    )
+    swatch_x = center_x - swatches_width // 2
+    for index, color in enumerate(skin_colors):
+        swatch = pygame.Rect(
+            swatch_x + index * (swatch_size + swatch_gap),
+            ui_style.Layout.MENU_SETTINGS_SWATCH_Y,
+            swatch_size,
+            swatch_size,
+        )
+        pygame.draw.rect(screen, color, swatch)
         pygame.draw.rect(
             screen,
-            BUTTON_SECONDARY_BORDER_COLOR,
-            button,
-            BUTTON_SECONDARY_BORDER_WIDTH
+            ui_style.Colors.BUTTON_BORDER,
+            swatch,
+            ui_style.Layout.BORDER_WIDTH,
         )
-        text_color = BUTTON_SECONDARY_FONT_COLOR
+    draw_snake_preview(screen)
+    return buttons
 
-    font = pygame.font.Font(FONT_FAMILY, BUTTON_FONT_SIZE)
-
-    text_surface = font.render(text, True, text_color)
-    text_rect = text_surface.get_rect(center=button.center)
-
-    screen.blit(text_surface, text_rect)
-
-    return button
-
-
-def draw_menu(screen):
-    screen.fill(BACKGROUND_COLOR)
-
-    button_count = 4
-
-    group_height = button_count * BUTTON_HEIGHT + (button_count - 1) * BUTTON_GAP
-
-    y = (screen.get_height() - group_height) // 2
-    step = BUTTON_HEIGHT + BUTTON_GAP
-
-    play = draw_button(screen, "PLAY", y, "primary")
-    settings = draw_button(screen, "SETTINGS", y + step, "secondary")
-    scoreboard = draw_button(screen, "SCOREBOARD", y + step * 2, "secondary")
-    quit_button = draw_button(screen, "QUIT", y + step * 3, "secondary")
-
-    return play, settings, scoreboard, quit_button
-
-
-def draw_settings(screen):
-    screen.fill(BACKGROUND_COLOR)
-
-    button_count = 3
-
-    group_height = button_count * BUTTON_HEIGHT + (button_count - 1) * BUTTON_GAP
-
-    y = (screen.get_height() - group_height) // 2
-    step = BUTTON_HEIGHT + BUTTON_GAP
-
-    audio = draw_button(screen, "AUDIO", y, "secondary")
-    skins = draw_button(screen, "SKINS", y + step, "secondary")
-    back = draw_button(screen, "BACK TO MAIN MENU", y + step * 2, "secondary")
-
-    return audio, skins, back
+def create_settings_sliders(
+    screen,
+    music_width=ui_style.Layout.MENU_SLIDER_WIDTH,
+    sounds_width=ui_style.Layout.MENU_SLIDER_WIDTH,
+):
+    """Create persistent slider controls sized for the supplied screen."""
+    center_x = screen.get_width() // 2
+    music_x = (
+        center_x
+        - music_width // 2
+        + ui_style.Layout.MENU_SLIDER_X_OFFSET
+    )
+    sounds_x = (
+        center_x
+        - sounds_width // 2
+        + ui_style.Layout.MENU_SLIDER_X_OFFSET
+    )
+    return (
+        Slider(
+            "MUSIC ",
+            (
+                music_x,
+                ui_style.Layout.MENU_SETTINGS_MUSIC_Y,
+                music_width,
+                ui_style.Layout.MENU_SLIDER_HEIGHT,
+            ),
+            value=ui_style.Layout.MENU_SLIDER_START_VALUE,
+        ),
+        Slider(
+            "SOUNDS",
+            (
+                sounds_x,
+                ui_style.Layout.MENU_SETTINGS_SOUND_Y,
+                sounds_width,
+                ui_style.Layout.MENU_SLIDER_HEIGHT,
+            ),
+            value=ui_style.Layout.MENU_SLIDER_START_VALUE,
+        ),
+    )
 
 
 def draw_cell(screen, font, color, text, x, y):
@@ -109,24 +314,81 @@ def draw_cell(screen, font, color, text, x, y):
 
 
 def draw_scoreboard(screen, scores):
-    screen.fill(BACKGROUND_COLOR)
+    """Draw the branded saved-score table and return its back button."""
+    draw_branded_background(screen)
+    header_font = ui_style.Fonts.get(ui_style.Fonts.SCOREBOARD_HEADER_FONT_SIZE)
+    cell_font = ui_style.Fonts.get(ui_style.Fonts.SCOREBOARD_CELL_FONT_SIZE)
 
-    title_font = pygame.font.Font(FONT_FAMILY, SCOREBOARD_TITLE_FONT_SIZE)
-    cell_font = pygame.font.Font(FONT_FAMILY, SCOREBOARD_CELL_FONT_SIZE)
+    draw_section_heading(
+        screen,
+        "HIGH SCORE",
+        ui_style.Layout.MENU_SCOREBOARD_TITLE_Y,
+        ui_style.Fonts.SCOREBOARD_TITLE_FONT_SIZE,
+        ui_style.Colors.SCOREBOARD_TITLE,
+    )
 
-    draw_cell(screen, title_font, SCOREBOARD_TITLE_FONT_COLOR, "PLACE", SCOREBOARD_PLACE, SCOREBOARD_HEADER)
-    draw_cell(screen, title_font, SCOREBOARD_TITLE_FONT_COLOR, "PLAYER", SCOREBOARD_PLAYER, SCOREBOARD_HEADER)
-    draw_cell(screen, title_font, SCOREBOARD_TITLE_FONT_COLOR, "SCORE", SCOREBOARD_SCORE, SCOREBOARD_HEADER)
+    draw_cell(
+        screen,
+        header_font,
+        ui_style.Colors.SCOREBOARD_HEADER,
+        "RANK",
+        ui_style.Layout.MENU_SCOREBOARD_PLACE_X,
+        ui_style.Layout.MENU_SCOREBOARD_HEADER_Y,
+    )
+    draw_cell(
+        screen,
+        header_font,
+        ui_style.Colors.SCOREBOARD_HEADER,
+        "NAME",
+        ui_style.Layout.MENU_SCOREBOARD_PLAYER_X,
+        ui_style.Layout.MENU_SCOREBOARD_HEADER_Y,
+    )
+    draw_cell(
+        screen,
+        header_font,
+        ui_style.Colors.SCOREBOARD_HEADER,
+        "SCORE",
+        ui_style.Layout.MENU_SCOREBOARD_SCORE_X,
+        ui_style.Layout.MENU_SCOREBOARD_HEADER_Y,
+    )
 
-    y = SCOREBOARD_FIRST_ROW
+    y = ui_style.Layout.MENU_SCOREBOARD_FIRST_ROW_Y
+    for rank, (name, score) in enumerate(
+        scores[:ui_style.Layout.MENU_SCOREBOARD_ROW_LIMIT],
+        start=1,
+    ):
+        draw_cell(
+            screen,
+            cell_font,
+            ui_style.Colors.GAME_TEXT,
+            rank,
+            ui_style.Layout.MENU_SCOREBOARD_PLACE_X,
+            y,
+        )
+        draw_cell(
+            screen,
+            cell_font,
+            ui_style.Colors.GAME_TEXT,
+            name,
+            ui_style.Layout.MENU_SCOREBOARD_PLAYER_X,
+            y,
+        )
+        draw_cell(
+            screen,
+            cell_font,
+            ui_style.Colors.GAME_TEXT,
+            score,
+            ui_style.Layout.MENU_SCOREBOARD_SCORE_X,
+            y,
+        )
+        y += ui_style.Layout.MENU_SCOREBOARD_ROW_SPACING
 
-    for rank, (name, score) in enumerate(scores, start=1):
-        draw_cell(screen, cell_font, SCOREBOARD_CELL_FONT_COLOR, rank, SCOREBOARD_PLACE, y)
-        draw_cell(screen, cell_font, SCOREBOARD_CELL_FONT_COLOR, name, SCOREBOARD_PLAYER, y)
-        draw_cell(screen, cell_font, SCOREBOARD_CELL_FONT_COLOR, score, SCOREBOARD_SCORE, y)
-
-        y += SCOREBOARD_ROW_SPACING
-
-    back = draw_button(screen, "BACK TO MAIN MENU", SCOREBOARD_BACK_BUTTON, "secondary")
-
+    x = (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 2
+    back = Button(
+        "BACK TO MAIN MENU",
+        (x, ui_style.Layout.MENU_SCOREBOARD_BACK_BUTTON_Y, ui_style.Layout.MENU_BUTTON_WIDTH, ui_style.Layout.MENU_BUTTON_HEIGHT),
+        font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+    )
+    back.draw(screen)
+    draw_snake_preview(screen)
     return back
