@@ -1,7 +1,7 @@
 from tests.setup import setup, run
-from src.snake import Snake
+from src.model.snake import Snake
 # This should probably be moved from board_launch
-from src.board_launch import draw_snake_head, draw_body
+from src.controller.board_launch import draw_snake_head, draw_body
 
 
 def create_snake(board):

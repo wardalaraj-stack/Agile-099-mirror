@@ -1,4 +1,5 @@
-from src import menu, board_launch
+from src.controller import board_launch
+from src.controller import menu
 
 
 def main():

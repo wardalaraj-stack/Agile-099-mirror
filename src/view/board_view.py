@@ -1,8 +1,8 @@
 import pygame
+from src.view.ui_style import Colors
 
-# Background and grid_color are red, green, and blue color values.
-BACKGROUND_COLOR = (15, 43, 92)
-GRID_COLOR = (255, 153, 235)
+BACKGROUND_COLOR = Colors.BACKGROUND
+GRID_COLOR = Colors.GRID_LINE
 
 
 class BoardView:
