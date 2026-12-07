@@ -41,6 +41,9 @@ class Snake:
     def set_head(self, x, y):
         self.__head = (x, y)
 
+    def set_colour(self, colour):
+        self.__color = colour
+
     def spawnBody(self):
         """creates the body for the snake"""
         for i in range(self.get_starting_lenght() + 1):
