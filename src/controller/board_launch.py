@@ -29,7 +29,7 @@ def draw_body(surface, board_view, position):
     DrawElement(surface).draw_body(board_view, position)
 
 
-def main(screen=None):
+def main(screen=None, selected_skin = None):
     if screen is None:
         pygame.init()
 
@@ -41,6 +41,8 @@ def main(screen=None):
     key_input = KeyInput()
     update = UpdateCycle()
     draw = DrawGame(screen)
+    if selected_skin is not None:
+        draw.snake.set_colour(selected_skin)
     
     #Food Logic
     free_spot = find_free_spot(draw.get_board(), draw.snake.get_head(), draw.snake.get_body())
