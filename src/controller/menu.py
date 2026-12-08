@@ -7,6 +7,7 @@ from src.view.menu_view import (
     draw_menu,
     draw_scoreboard,
     draw_settings_menu,
+    draw_snake_preview
 )
 
 
@@ -28,6 +29,7 @@ def main():
     current_screen = "menu"
     scores = scoreboard_file.leader_board()
     settings_sliders = create_settings_sliders(screen)
+    selected_skin = None
 
     while current_screen != "quit":
         if current_screen == "menu":
@@ -38,8 +40,9 @@ def main():
             )
             active_buttons = (play, settings, scoreboard, quit_button)
         elif current_screen == "settings":
-            audio, skins, back = draw_settings_menu(screen, settings_sliders)
-            active_buttons = (audio, skins, back)
+                buttons, swatches = draw_settings_menu(screen, settings_sliders, selected_skin)
+                audio, skins, back = buttons
+                active_buttons = buttons
         elif current_screen == "scoreboard":
             back = draw_scoreboard(screen, scores)
             active_buttons = (back,)
@@ -60,7 +63,7 @@ def main():
                         current_screen = "quit"
                     elif play.contains(event.pos):
                         current_screen = "playing"
-                        board_launch.main(screen)
+                        board_launch.main(screen, selected_skin)
                         scores = scoreboard_file.leader_board()
                         pygame.display.set_caption(CAPTION)
                         current_screen = "menu"
@@ -72,6 +75,11 @@ def main():
                 elif current_screen == "settings":
                     if back.contains(event.pos):
                         current_screen = "menu"
+                    elif event.button == 1:
+                        for swatch, color in swatches:
+                            if swatch.collidepoint(event.pos):
+                                selected_skin = color
+                                break
                 elif current_screen == "scoreboard":
                     if back.contains(event.pos):
                         current_screen = "menu"

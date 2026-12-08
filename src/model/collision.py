@@ -8,7 +8,7 @@ def position_is_occupied(position, occupied_positions):
 def snake_hits_itself(head, body):
     collided = False
     for i in range(len(body)-1):
-        if i is not 0:
+        if i != 0:
             if(head == body[i]):
                 collided = True
                 break

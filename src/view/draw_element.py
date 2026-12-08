@@ -17,13 +17,12 @@ class DrawElement:
         head = snake.get_head()
         body = snake.get_body()
         segments = [head] + body
+        body_color = snake.get_color()
 
         for current, following in zip(segments, segments[1:]):
-            self._draw_body_connection(board_view, current, following)
-
+            self._draw_body_connection(board_view, current, following, body_color)
         for position in body:
-            self.draw_body(board_view, position)
-
+            self.draw_body(board_view, position, body_color)
         self.draw_snake_head(
             board_view,
             head,
@@ -45,16 +44,18 @@ class DrawElement:
         pygame.draw.rect(self.screen, head_color, head_rect)
         self._draw_snake_eyes(head_rect, direction)
 
-    def draw_body(self, board_view, position):
+    def draw_body(self, board_view, position, body_color=Colors.SNAKE_BODY):
         rect = board_view.cell_rect(position).inflate(
             -2 * Layout.SNAKE_BODY_INSET,
             -2 * Layout.SNAKE_BODY_INSET,
         )
-        pygame.draw.rect(self.screen, Colors.SNAKE_BODY, rect)
+        body_color=Colors.SNAKE_BODY
+        pygame.draw.rect(self.screen, body_color, rect)
+        shadow_color = pygame.Color(body_color).lerp(pygame.Color("black"), 0.25)
         shadow_width = Layout.SNAKE_CELL_SHADOW_WIDTH
         pygame.draw.rect(
             self.screen,
-            Colors.SNAKE_BODY_SHADOW,
+            shadow_color,
             pygame.Rect(
                 rect.left,
                 rect.bottom - shadow_width,
@@ -64,7 +65,7 @@ class DrawElement:
         )
         pygame.draw.rect(
             self.screen,
-            Colors.SNAKE_BODY_SHADOW,
+            shadow_color,
             pygame.Rect(
                 rect.right - shadow_width,
                 rect.top,
@@ -73,7 +74,7 @@ class DrawElement:
             ),
         )
 
-    def _draw_body_connection(self, board_view, current, following):
+    def _draw_body_connection(self, board_view, current, following, body_color=Colors.SNAKE_BODY):
         if abs(current[0] - following[0]) + abs(
             current[1] - following[1]
         ) != 1:
@@ -98,7 +99,7 @@ class DrawElement:
                     right - left,
                     current_rect.height,
                 )
-                pygame.draw.rect(self.screen, Colors.SNAKE_BODY, connector)
+                pygame.draw.rect(self.screen, body_color, connector)
             return
 
         if current[0] == following[0]:
@@ -111,7 +112,7 @@ class DrawElement:
                     current_rect.width,
                     bottom - top,
                 )
-                pygame.draw.rect(self.screen, Colors.SNAKE_BODY, connector)
+                pygame.draw.rect(self.screen, body_color, connector)
 
     def _draw_snake_eyes(self, head_rect, direction):
         eye_size = Layout.SNAKE_EYE_SIZE
