@@ -195,7 +195,7 @@ def draw_settings_menu(screen, sliders=None):
     if sliders is None:
         sliders = create_settings_sliders(screen)
     music, sounds = sliders
-
+    
     buttons = (
         Button(
             "AUDIO",
@@ -209,7 +209,7 @@ def draw_settings_menu(screen, sliders=None):
             hover_enabled=False,
         ),
         Button(
-            "SKINS",
+            "SKIN COLORS",
             (
                 x,
                 ui_style.Layout.MENU_SETTINGS_SKINS_Y,
@@ -218,6 +218,7 @@ def draw_settings_menu(screen, sliders=None):
             ),
             font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
             hover_enabled=False,
+            
         ),
         Button(
             "BACK TO MAIN MENU",
@@ -237,10 +238,18 @@ def draw_settings_menu(screen, sliders=None):
     sounds.draw(screen)
 
     skin_colors = (
-        ui_style.Colors.SKIN_DEFAULT,
-        ui_style.Colors.SKIN_GOLD,
-        ui_style.Colors.SKIN_PINK,
-        ui_style.Colors.SKIN_BLUE,
+        Button(ui_style.Colors.SKIN_DEFAULT,
+               if True:
+                Snake.SNAKE_BODY = SKIN_DEFAULT)),
+        Button(ui_style.Colors.SKIN_GOLD
+               if True:
+                Snake.SNAKE_BODY = SKIN_GOLD)),
+        Button(ui_style.Colors.SKIN_PINK,
+               if True:
+                Snake.SNAKE_BODY = SKIN_PINK)),
+        Button(ui_style.Colors.SKIN_BLUE,
+               if True:
+                Snake.SNAKE_BODY = SKIN_BLUE)),
     )
     swatch_size = ui_style.Layout.MENU_SKIN_SWATCH_SIZE
     swatch_gap = ui_style.Layout.MENU_SKIN_SWATCH_GAP
