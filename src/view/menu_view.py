@@ -82,7 +82,7 @@ def draw_game_title(screen):
     )
 
 
-def draw_snake_preview(screen):
+def draw_snake_preview(screen, selected_skin = None):
     """Draw a small reference-style snake using the gameplay renderer."""
     board = Board(
         width=ui_style.Layout.MENU_SNAKE_PREVIEW_COLUMNS,
@@ -120,6 +120,8 @@ def draw_snake_preview(screen):
     )
 
     snake = Snake(head_column, 0)
+    if selected_skin is not None:
+        snake.set_colour(selected_skin)
     for index, position in enumerate(body_positions):
         snake.set_body(index, *position)
 
@@ -184,7 +186,7 @@ def draw_menu(screen, high_score=0):
 
 
 
-def draw_settings_menu(screen, sliders=None):
+def draw_settings_menu(screen, sliders=None, selected_skin = None):
     """Draw the branded settings layout and return the section/back targets."""
     draw_branded_background(screen)
     center_x = screen.get_width() // 2
@@ -195,6 +197,7 @@ def draw_settings_menu(screen, sliders=None):
     if sliders is None:
         sliders = create_settings_sliders(screen)
     music, sounds = sliders
+    
     
     buttons = (
         Button(
@@ -238,18 +241,10 @@ def draw_settings_menu(screen, sliders=None):
     sounds.draw(screen)
 
     skin_colors = (
-        Button(ui_style.Colors.SKIN_DEFAULT,
-               if True:
-                Snake.SNAKE_BODY = SKIN_DEFAULT)),
-        Button(ui_style.Colors.SKIN_GOLD
-               if True:
-                Snake.SNAKE_BODY = SKIN_GOLD)),
-        Button(ui_style.Colors.SKIN_PINK,
-               if True:
-                Snake.SNAKE_BODY = SKIN_PINK)),
-        Button(ui_style.Colors.SKIN_BLUE,
-               if True:
-                Snake.SNAKE_BODY = SKIN_BLUE)),
+        ui_style.Colors.SKIN_DEFAULT,
+        ui_style.Colors.SKIN_GOLD,
+        ui_style.Colors.SKIN_PINK,
+        ui_style.Colors.SKIN_BLUE,
     )
     swatch_size = ui_style.Layout.MENU_SKIN_SWATCH_SIZE
     swatch_gap = ui_style.Layout.MENU_SKIN_SWATCH_GAP
@@ -258,6 +253,7 @@ def draw_settings_menu(screen, sliders=None):
         + (len(skin_colors) - 1) * swatch_gap
     )
     swatch_x = center_x - swatches_width // 2
+    swatches = []        
     for index, color in enumerate(skin_colors):
         swatch = pygame.Rect(
             swatch_x + index * (swatch_size + swatch_gap),
@@ -265,6 +261,7 @@ def draw_settings_menu(screen, sliders=None):
             swatch_size,
             swatch_size,
         )
+        swatches.append((swatch, color))
         pygame.draw.rect(screen, color, swatch)
         pygame.draw.rect(
             screen,
@@ -272,8 +269,8 @@ def draw_settings_menu(screen, sliders=None):
             swatch,
             ui_style.Layout.BORDER_WIDTH,
         )
-    draw_snake_preview(screen)
-    return buttons
+    draw_snake_preview(screen, selected_skin)
+    return buttons, swatches
 
 def create_settings_sliders(
     screen,
