@@ -186,7 +186,7 @@ def draw_menu(screen, high_score=0):
 
 
 
-def draw_settings_menu(screen, sliders=None, selected_skin = None):
+def draw_settings_menu(screen, multisettings, sliders=None, selected_skin = None):
     """Draw the branded settings layout and return the section/back targets."""
     draw_branded_background(screen)
     center_x = screen.get_width() // 2
@@ -222,6 +222,18 @@ def draw_settings_menu(screen, sliders=None, selected_skin = None):
             font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
             hover_enabled=False,
             
+        ),
+        Button(
+            "MULTI SETTINGS",
+            (
+                center_x - ui_style.Layout.MENU_BUTTON_WIDTH // 2,
+                ui_style.Layout.MENU_SETTINGS_MULTI_Y,
+                ui_style.Layout.MENU_BUTTON_WIDTH,
+                ui_style.Layout.MENU_BUTTON_HEIGHT,
+            ),
+            font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+            hover_enabled=True,
+
         ),
         Button(
             "BACK TO MAIN MENU",
@@ -398,3 +410,36 @@ def draw_scoreboard(screen, scores):
     back.draw(screen)
     draw_snake_preview(screen)
     return back
+
+
+#Multiplayers settings
+def draw_multi_settings(screen):
+    draw_branded_background(screen)
+    back = Button(
+        "BACK TO MAIN MENU",
+        (
+            (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 2,
+            ui_style.Layout.MENU_SETTINGS_BACK_BUTTON_Y,
+            ui_style.Layout.MENU_BUTTON_WIDTH,
+            ui_style.Layout.MENU_BUTTON_HEIGHT,
+        ),
+        font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+    )
+    back.draw(screen)
+    return back
+
+
+
+
+def key_label(key):
+    if key is None:
+        return "....."
+    name = pygame.key.name(key)
+    if name in ("up", "down", "left", "right"):
+        return "Arrow " + name
+    return name.upper
+
+#def draw_keybox(screen);
+    
+
+#def draw_player_section();
