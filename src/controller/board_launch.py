@@ -43,7 +43,7 @@ def main(screen=None, selected_skin = None):
     update = UpdateCycle()
     draw = DrawGame(screen)
     if selected_skin is not None:
-        draw.snake.set_colour(selected_skin)
+        draw.player1.change_colour(selected_skin)
     
     #Food Logic
     free_spot = find_free_spot(draw.get_board(), draw.player1.get_snake().get_head(), draw.player1.get_snake().get_body())
