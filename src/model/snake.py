@@ -1,13 +1,13 @@
-from src.view.ui_style import Colors
+
 
 
 class Snake:
     """Stores the snake's position, body, direction, and color."""
-    def __init__(self, x, y):
+    def __init__(self, x, y, colour):
         self.__head = (x, y)
         self.__body = [(x, y)]
         self.__direction = (1, 0)
-        self.__color = Colors.SNAKE_BODY
+        self.__color = colour
         self.__snake_speed = 6
         self.__startingBodyLenght = 3
         self.__foodEaten = 0
