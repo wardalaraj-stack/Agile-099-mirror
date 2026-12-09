@@ -186,7 +186,7 @@ def draw_menu(screen, high_score=0):
 
 
 
-def draw_settings_menu(screen, multisettings, sliders=None, selected_skin = None):
+def draw_settings_menu(screen, sliders=None, selected_skin = None):
     """Draw the branded settings layout and return the section/back targets."""
     draw_branded_background(screen)
     center_x = screen.get_width() // 2
