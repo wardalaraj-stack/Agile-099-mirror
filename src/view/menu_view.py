@@ -186,7 +186,7 @@ def draw_menu(screen, high_score=0):
 
 
 
-def draw_settings_menu(screen, sliders=None, selected_skin = None):
+def draw_settings_menu(screen, sliders=None):
     """Draw the branded settings layout and return the section/back targets."""
     draw_branded_background(screen)
     center_x = screen.get_width() // 2
@@ -211,18 +211,7 @@ def draw_settings_menu(screen, sliders=None, selected_skin = None):
             font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
             hover_enabled=False,
         ),
-        Button(
-            "SKIN COLORS",
-            (
-                x,
-                ui_style.Layout.MENU_SETTINGS_SKINS_Y,
-                section_width,
-                section_height,
-            ),
-            font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
-            hover_enabled=False,
-            
-        ),
+        
         Button(
             "MULTI SETTINGS",
             (
@@ -251,6 +240,12 @@ def draw_settings_menu(screen, sliders=None, selected_skin = None):
 
     music.draw(screen)
     sounds.draw(screen)
+
+    return buttons
+
+def skin_swatches(screen):
+
+    center_x = screen.get_width() // 2
 
     skin_colors = (
         ui_style.Colors.SKIN_DEFAULT,
@@ -281,8 +276,8 @@ def draw_settings_menu(screen, sliders=None, selected_skin = None):
             swatch,
             ui_style.Layout.BORDER_WIDTH,
         )
-    draw_snake_preview(screen, selected_skin)
-    return buttons, swatches
+   
+    return  swatches
 
 def create_settings_sliders(
     screen,
@@ -413,10 +408,28 @@ def draw_scoreboard(screen, scores):
 
 
 #Multiplayers settings
-def draw_multi_settings(screen):
+def draw_multi_settings(screen, selected_skin=None):
     draw_branded_background(screen)
+    center_x = screen.get_width()  // 2
+
+    skin_heading = Button(
+                "SKIN COLORS",
+                (
+                    center_x - (ui_style.Layout.MENU_BUTTON_WIDTH // 2),
+                    ui_style.Layout.MENU_SETTINGS_SKINS_Y,
+                    ui_style.Layout.MENU_BUTTON_WIDTH,
+                    ui_style.Layout.MENU_BUTTON_HEIGHT,
+                ),
+                font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+                hover_enabled=False,
+            )
+
+    skin_heading.draw(screen)
+    #swatches = 
+    draw_snake_preview(screen, selected_skin)
+    
     back = Button(
-        "BACK TO MAIN MENU",
+        "BACK TO SETTINGS",
         (
             (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 2,
             ui_style.Layout.MENU_SETTINGS_BACK_BUTTON_Y,
@@ -425,8 +438,9 @@ def draw_multi_settings(screen):
         ),
         font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
     )
+
     back.draw(screen)
-    return back
+    return back , skin_swatches(screen)
 
 
 

@@ -41,14 +41,14 @@ def main():
             )
             active_buttons = (play, settings, scoreboard, quit_button)
         elif current_screen == "settings":
-                buttons, swatches = draw_settings_menu(screen, settings_sliders, selected_skin)
-                audio, skins, multi, back = buttons
+                buttons = draw_settings_menu(screen, settings_sliders)
+                multi, back = buttons[1:]
                 active_buttons = buttons
         elif current_screen == "scoreboard":
             back = draw_scoreboard(screen, scores)
             active_buttons = (back,)
         elif current_screen == "multi_settings":
-            back = draw_multi_settings(screen)
+            back, swatch = draw_multi_settings(screen, selected_skin)
             active_buttons = (back,)
 
         for event in pygame.event.get():
@@ -81,12 +81,13 @@ def main():
                         current_screen = "menu"
                     elif multi.contains(event.pos):
                         current_screen = "multi_settings" #multi settings
-                    elif event.button == 1:
-                        for swatch, color in swatches:
+                elif current_screen == "multi_settings":    
+                    if event.button == 1:
+                        for swatch, color in swatch:
                             if swatch.collidepoint(event.pos):
                                 selected_skin = color
                                 break
-                elif current_screen == "multi_settings":
+                
                     if back.contains(event.pos):
                         current_screen = "settings"
                 elif current_screen == "scoreboard":
