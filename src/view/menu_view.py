@@ -119,7 +119,7 @@ def draw_snake_preview(screen, selected_skin = None):
         for column in range(turn_column - 1, 0, -1)
     )
 
-    snake = Snake(head_column, 0)
+    snake = Snake(head_column, 0, ui_style.Colors.SNAKE_BODY)
     if selected_skin is not None:
         snake.set_colour(selected_skin)
     for index, position in enumerate(body_positions):
