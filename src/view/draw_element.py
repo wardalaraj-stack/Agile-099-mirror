@@ -49,7 +49,7 @@ class DrawElement:
             -2 * Layout.SNAKE_BODY_INSET,
             -2 * Layout.SNAKE_BODY_INSET,
         )
-        body_color=Colors.SNAKE_BODY
+        
         pygame.draw.rect(self.screen, body_color, rect)
         shadow_color = pygame.Color(body_color).lerp(pygame.Color("black"), 0.25)
         shadow_width = Layout.SNAKE_CELL_SHADOW_WIDTH
