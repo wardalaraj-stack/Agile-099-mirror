@@ -1,10 +1,10 @@
 import pygame
 
-from model.snake import Snake
+from src.model.snake import Snake
 
 class Player:
-    def __init__(self, key_imputs, colour):
-        self.__snake = Snake
+    def __init__(self, snakex, snakey, key_imputs, colour):
+        self.__snake = Snake(snakex, snakey)
         self.__key_imputs = key_imputs
         self.__snake.set_colour(colour)
 
