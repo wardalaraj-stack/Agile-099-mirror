@@ -1,5 +1,6 @@
 import pygame
 import copy
+import src.model.save_keybinds
 
 class key_bindings:
     Error = "You have an unbound key"
@@ -19,6 +20,9 @@ class key_bindings:
             "right": pygame.K_d,
            },      
         }
+        data, error = src.model.save_keybinds.read_keybinds()
+        if error is None:
+            self.__playersdirection = data
 
     def get_key(self, player, direction):
         return self.__playersdirection[player][direction]

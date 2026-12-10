@@ -2,6 +2,7 @@ import pygame
 
 from src.model import scoreboard_file
 from src.controller import board_launch
+from src.controller.key_bindings import key_bindings
 from src.view.menu_view import (
     create_settings_sliders,
     draw_menu,
@@ -32,7 +33,8 @@ def main():
     settings_sliders = create_settings_sliders(screen)
     selected_skin_p1 = None
     selected_skin_p2 = None
-
+    key_binding = key_bindings()
+    waiting = None
 
     while current_screen != "quit":
         if current_screen == "menu":
@@ -46,12 +48,14 @@ def main():
                 buttons = draw_settings_menu(screen, settings_sliders)
                 multi, back = buttons[1:]
                 active_buttons = buttons
+
         elif current_screen == "scoreboard":
             back = draw_scoreboard(screen, scores)
             active_buttons = (back,)
+
         elif current_screen == "multi_settings":
-            back, swatch1, swatch2 = draw_multi_settings(screen, selected_skin_p1, selected_skin_p2)
-            active_buttons = (back,)
+            save, back, p1_boxes, p2_boxes, swatch1, swatch2 = draw_multi_settings(screen, key_binding, selected_skin_p1, selected_skin_p2)
+            active_buttons = (back, save)
 
         for event in pygame.event.get():
             for button in active_buttons:
@@ -63,6 +67,7 @@ def main():
 
             if event.type == pygame.QUIT:
                 current_screen = "quit"
+
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if current_screen == "menu":
                     if quit_button.contains(event.pos):
@@ -73,18 +78,25 @@ def main():
                         scores = scoreboard_file.leader_board()
                         pygame.display.set_caption(CAPTION)
                         current_screen = "menu"
+
                     elif settings.contains(event.pos):
                         current_screen = "settings"
+
                     elif scoreboard.contains(event.pos):
                         scores = scoreboard_file.leader_board()
                         current_screen = "scoreboard"
+
                 elif current_screen == "settings":
                     if back.contains(event.pos):
                         current_screen = "menu"
                     elif multi.contains(event.pos):
-                        current_screen = "multi_settings" #multi settings
-                elif current_screen == "multi_settings":    
-                    if event.button == 1:
+                        current_screen = "multi_settings" 
+                        
+                elif current_screen == "multi_settings":
+                    if back.contains(event.pos):
+                        waiting = None
+                        current_screen = "settings"
+                    elif event.button == 1:
                         for swatch, color in swatch1:
                             if swatch.collidepoint(event.pos):
                                 selected_skin_p1 = color
@@ -93,12 +105,18 @@ def main():
                             if swatch.collidepoint(event.pos):
                                 selected_skin_p2 = color
                                 break
-                
-                    if back.contains(event.pos):
-                        current_screen = "settings"
+                        for box, player, direction in p1_boxes + p2_boxes:
+                            if box.contains(event.pos):
+                                waiting = (player, direction)
+                                
+
                 elif current_screen == "scoreboard":
                     if back.contains(event.pos):
                         current_screen = "menu"
+            elif event.type == pygame.KEYDOWN and waiting != None:
+                player, direction = waiting
+                key_bindings.set_key(player, direction, event.key)
+                waiting = None
 
         pygame.display.flip()
 
