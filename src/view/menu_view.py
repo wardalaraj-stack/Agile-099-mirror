@@ -414,7 +414,7 @@ def draw_scoreboard(screen, scores):
 
 
 #Multiplayers settings
-def draw_multi_settings(screen, binding_keys, p1_skin=None, p2_skin=None):
+def draw_multi_settings(screen, binding_keys,error_message, p1_skin=None, p2_skin=None):
     draw_branded_background_multi(screen)
     center_x = screen.get_width()  // 2
 
@@ -454,7 +454,7 @@ def draw_multi_settings(screen, binding_keys, p1_skin=None, p2_skin=None):
     
     p1_switch = skin_swatches(screen, ui_style.Layout.MENU_MULTI_SKINS_P1_Y)
     p2_switch = skin_swatches(screen, ui_style.Layout.MENU_MULTI_SKINS_P2_Y)
-
+    unbound_error_message(screen, error_message)
     return save, back, p1_boxes, p2_boxes, p1_switch, p2_switch
 
 
@@ -546,3 +546,9 @@ def draw_keybinding_section(screen, binding, player, position):
         draw_keybinding_labels(screen, direction.upper() + ": ", boxes)
         key_boxes.append((box, player, direction))
     return key_boxes
+
+#show the unbound key error message
+def unbound_error_message(screen, text):
+   font =  ui_style.Fonts.get(ui_style.Fonts.SCOREBOARD_CELL_FONT_SIZE)
+   color = ui_style.Colors.DANGER
+   draw_cell(screen, font, color, text, 120,150)

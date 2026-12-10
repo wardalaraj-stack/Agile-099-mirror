@@ -35,6 +35,7 @@ def main():
     selected_skin_p2 = None
     key_binding = key_bindings()
     waiting = None
+    unbound_key_message = ""
 
     while current_screen != "quit":
         if current_screen == "menu":
@@ -54,7 +55,7 @@ def main():
             active_buttons = (back,)
 
         elif current_screen == "multi_settings":
-            save, back, p1_boxes, p2_boxes, swatch1, swatch2 = draw_multi_settings(screen, key_binding, selected_skin_p1, selected_skin_p2)
+            save, back, p1_boxes, p2_boxes, swatch1, swatch2 = draw_multi_settings(screen, key_binding, unbound_key_message, selected_skin_p1, selected_skin_p2)
             active_buttons = (back, save)
 
         for event in pygame.event.get():
@@ -74,7 +75,7 @@ def main():
                         current_screen = "quit"
                     elif play.contains(event.pos):
                         current_screen = "playing"
-                        board_launch.main(screen, selected_skin_p1)
+                        board_launch.main(screen, selected_skin_p1, key_binding)
                         scores = scoreboard_file.leader_board()
                         pygame.display.set_caption(CAPTION)
                         current_screen = "menu"
@@ -96,6 +97,9 @@ def main():
                     if back.contains(event.pos):
                         waiting = None
                         current_screen = "settings"
+                    elif save.contains(event.pos):
+                        if not key_binding.has_unbound_key():
+                            key_binding.save()
                     elif event.button == 1:
                         for swatch, color in swatch1:
                             if swatch.collidepoint(event.pos):
@@ -115,7 +119,13 @@ def main():
                         current_screen = "menu"
             elif event.type == pygame.KEYDOWN and waiting != None:
                 player, direction = waiting
-                key_bindings.set_key(player, direction, event.key)
+                free_key = key_binding.set_key(player, direction, event.key)
+                if free_key != None:
+                    free_player, free_direction = free_key
+                    unbound_key_message = f"Now {free_player.upper()} {free_direction.upper()} is unbound, \n \nHOW are you gonna play?"
+                    
+                else: 
+                    unbound_key_message = ""
                 waiting = None
 
         pygame.display.flip()

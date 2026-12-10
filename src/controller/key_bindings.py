@@ -30,21 +30,25 @@ class key_bindings:
     def get_keybinds(self):
         return copy.deepcopy(self.__playersdirection)
 
-    def is_thekey_taken(self, key, ignore_player, ignore_direction):
+    def find_owner(self, key, ignore_player, ignore_direction):
         for player, direction in self.__playersdirection.items():
             for direction_name, stored_key in direction.items():
                 if player == ignore_player and direction_name == ignore_direction:
                     continue
                 if stored_key == key:
-                    return True
-        return False
+                    return player, direction_name
+        return None
 
     def set_key(self, player, direction, key):
-        if self.is_thekey_taken(key, player, direction):
-            self.__playersdirection[player][direction] = None
-            return False
+        owner = self.find_owner(key, player, direction)
+        if owner != None:
+            owner_player, owner_direction = owner
+            self.__playersdirection[owner_player][owner_direction] = None
         self.__playersdirection[player][direction] = key
-        return True
+        return owner
 
     def has_unbound_key(self):
         return any(None in directions.values() for directions in self.__playersdirection.values())
+    
+    def save(self):
+        src.model.save_keybinds.write_keybinds(self.__playersdirection)
