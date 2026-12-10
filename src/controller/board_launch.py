@@ -8,7 +8,6 @@ from src.model.food import Food
 from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_itself
 from src.model.scoreboard_file import score_storage
 from src.view.end_screen_input import end_input_screen
-from src.controller.player import Player
 
 
 def draw_snake_head(
@@ -43,10 +42,10 @@ def main(screen=None, selected_skin = None):
     update = UpdateCycle()
     draw = DrawGame(screen)
     if selected_skin is not None:
-        draw.player1.change_colour(selected_skin)
+        draw.players.get_player1().change_colour(selected_skin)
     
     #Food Logic
-    free_spot = find_free_spot(draw.get_board(), draw.player1.get_snake().get_head(), draw.player1.get_snake().get_body())
+    free_spot = find_free_spot(draw.get_board(), draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body())
     food = Food(free_spot[0], free_spot[1])
     update.update(update.get_interval())
 
@@ -69,30 +68,30 @@ def main(screen=None, selected_skin = None):
         if not running:
             break
 
-        draw.player1.get_snake().set_direction(*key_input.get_direction())
+        draw.players.get_player1().get_snake().set_direction(*key_input.get_direction())
         draw.initialize_screen()
         clock.tick(60)
         
         if update.update(10):
          
-            draw.player1.get_snake().snake_update()
+            draw.players.get_player1().get_snake().snake_update()
             #Food spawining Logic   
             draw.draw_food(food)
             draw.draw_all_but_food(score)                  
             pygame.display.flip()
             
             """all collision calls"""
-            if hits_border(draw.player1.get_snake().get_head(), draw.get_board()):
+            if hits_border(draw.players.get_player1().get_snake().get_head(), draw.get_board()):
                 game_over = True
                 break
 
-            if snake_hits_itself(draw.player1.get_snake().get_head(), draw.player1.get_snake().get_body()):
+            if snake_hits_itself(draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body()):
                 game_over = True
                 break
 
-            if food_collision(food.getFood(), draw.player1.get_snake().get_head()):
-                draw.player1.get_snake().increase_food_eaten()
-                free_spot = find_free_spot(draw.get_board(), draw.player1.get_snake().get_head(), draw.player1.get_snake().get_body())
+            if food_collision(food.getFood(), draw.players.get_player1().get_snake().get_head()):
+                draw.players.get_player1().get_snake().increase_food_eaten()
+                free_spot = find_free_spot(draw.get_board(), draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body())
                 food.newFood(free_spot[0], free_spot[1])
                 score += 5
 

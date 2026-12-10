@@ -1,11 +1,10 @@
 import pygame
-from src.model.snake import Snake
 from src.model.board import Board
 from src.view.board_view import BoardView
 from src.view.draw_element import DrawElement
 from src.model.collision import random_position
 from src.view.ui_style import Colors, Layout
-from src.controller.player import Player
+from src.controller.player_house import PlayerHouse
 
 class DrawGame:
 
@@ -23,12 +22,13 @@ class DrawGame:
         )
         self.random_spot = random_position(self.board)
         #self.snake = Snake(self.random_spot[0], self.random_spot[1])
-        self.player1 = Player(self.random_spot[0], self.random_spot[1],{
+        self.players = PlayerHouse()
+        self.players.add_players(self.random_spot[0], self.random_spot[1],{
             pygame.K_UP: (0,-1),
             pygame.K_DOWN: (0,1),
             pygame.K_LEFT: (-1,0),
             pygame.K_RIGHT: (1,0),
-        }, Colors.SNAKE_BODY)
+        }, Colors.SKIN_DEFAULT)
 
         # use existing window instead of creating its own
         if screen is None:
@@ -43,16 +43,13 @@ class DrawGame:
     def get_board(self):
         return self.board
 
-    def get_snake(self):
-        return self.player1.get_snake()
-
     def initialize_screen(self):
         self.screen.fill(Colors.BACKGROUND)
         self.elements.draw_board(self.board_view)
 
     def draw_snake(self):
         """Draw the entire snake."""
-        self.elements.draw_snake(self.board_view, self.player1.get_snake())
+        self.elements.draw_snake(self.board_view, self.players.get_player1().get_snake())
 
     def draw_snake_head(
         self,
