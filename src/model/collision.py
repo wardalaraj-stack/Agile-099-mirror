@@ -29,6 +29,15 @@ def hits_snake(next_head, other_head, other_body):
     #future collision with another player
     return position_is_occupied(next_head, [other_head, *other_body])
 
+def snake_hits_other_snake(list_of_players):
+    if(len(list_of_players)>1):
+        for i in range(len(list_of_players)):
+            for j in range(len(list_of_players)):
+                if(i != j):
+                    if(list_of_players[i].get_snake().get_head() == list_of_players[j].get_snake().get_head()):
+                        return i
+
+
 
 def random_position(board):
     return (random.randrange(0, board.width), random.randrange(0, board.height))
