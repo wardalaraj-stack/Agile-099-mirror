@@ -29,7 +29,7 @@ def draw_body(surface, board_view, position):
     DrawElement(surface).draw_body(board_view, position)
 
 
-def main(screen=None, selected_skin = None):
+def main(screen=None, selected_skin = None, key_binding= None):
     if screen is None:
         pygame.init()
 
@@ -38,7 +38,7 @@ def main(screen=None, selected_skin = None):
     pygame.display.set_caption("Snake - Board demo")
     clock = pygame.time.Clock()
 
-    key_input = KeyInput()
+    key_input = KeyInput(key_binding, "p1")
     update = UpdateCycle()
     draw = DrawGame(screen)
     if selected_skin is not None:
