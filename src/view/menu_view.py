@@ -414,21 +414,32 @@ def draw_scoreboard(screen, scores):
 
 
 #Multiplayers settings
-def draw_multi_settings(screen, p1_skin=None, p2_skin=None):
+def draw_multi_settings(screen, binding_keys,error_message, p1_skin=None, p2_skin=None):
     draw_branded_background_multi(screen)
     center_x = screen.get_width()  // 2
-   
-    back = Button(
-        "BACK TO SETTINGS",
+
+    save = Button(
+        "SAVE",
         (
-            (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 2,
-            ui_style.Layout.MENU_SETTINGS_BACK_BUTTON_Y,
+            (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 2 + 200,
+            ui_style.Layout.MENU_SETTINGS_BACK_BUTTON_Y + 50,
             ui_style.Layout.MENU_BUTTON_WIDTH,
             ui_style.Layout.MENU_BUTTON_HEIGHT,
         ),
         font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
     )
 
+    back = Button(
+        "BACK TO SETTINGS",
+        (
+            (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3,
+            ui_style.Layout.MENU_SETTINGS_BACK_BUTTON_Y + 50,
+            ui_style.Layout.MENU_BUTTON_WIDTH,
+            ui_style.Layout.MENU_BUTTON_HEIGHT,
+        ),
+        font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+    )
+    save.draw(screen)
     back.draw(screen)
     
     #draw_snake_preview(screen, selected_skin)
@@ -436,24 +447,19 @@ def draw_multi_settings(screen, p1_skin=None, p2_skin=None):
     draw_player_snake(screen, p2_skin, ui_style.Layout.MENU_MULTI_SNAKE_X, ui_style.Layout.MENU_MULTI_SNAKE_P2_Y)
 
     draw_player_heading(screen, 1,  ui_style.Layout.MENU_MULTI_TITLE_P1_Y)
-
     draw_player_heading(screen, 2,  ui_style.Layout.MENU_MULTI_TITLE_P2_Y)
-
-    return back , skin_swatches(screen, ui_style.Layout.MENU_MULTI_SKINS_P1_Y), skin_swatches(screen, ui_style.Layout.MENU_MULTI_SKINS_P2_Y)
-
-
-
-
-def key_label(key):
-    if key is None:
-        return "....."
-    name = pygame.key.name(key)
-    if name in ("up", "down", "left", "right"):
-        return "Arrow " + name
-    return name.upper()
-
-#def draw_keybox(screen);
+        
+    p1_boxes = draw_keybinding_section(screen, binding_keys, "p1", ui_style.Layout.MENU_MULTI_KEYBINDING_P1_Y)
+    p2_boxes = draw_keybinding_section(screen, binding_keys, "p2", ui_style.Layout.MENU_MULTI_KEYBINDING_P2_Y)
     
+    p1_switch = skin_swatches(screen, ui_style.Layout.MENU_MULTI_SKINS_P1_Y)
+    p2_switch = skin_swatches(screen, ui_style.Layout.MENU_MULTI_SKINS_P2_Y)
+    unbound_error_message(screen, error_message)
+    return save, back, p1_boxes, p2_boxes, p1_switch, p2_switch
+
+
+
+
 # draw the heading for the players section (player number and a snake)
 def draw_player_heading(screen, player_number, position):
     Button(
@@ -490,3 +496,59 @@ def draw_player_snake(screen, color, x, y):
 
     DrawElement(screen).draw_snake(board_view, snake)
 
+def key_label(key):
+    if key is None:
+        return "....."
+    name = pygame.key.name(key)
+    if name in ("up", "down", "left", "right"):
+        return "Arrow " + name
+    return name.upper()
+
+#create the keybinding boxes for the 2 players
+def keybinding_box(screen, y):
+    center_x = screen.get_width() // 2
+    w = ui_style.Layout.MENU_SLIDER_WIDTH
+    h = ui_style.Layout.MENU_SLIDER_HEIGHT
+    step = ui_style.Layout.MENU_MULTI_KEYBINDING_ROW_STEP
+    side = ui_style.Layout.MENU_MULTI_KEYBINDING_SIDE_GAP
+    return {
+        "up": pygame.Rect(center_x - w // 2, y, w, h),
+        "left": pygame.Rect(center_x - side - w, y + step, w, h),
+        "right": pygame.Rect(center_x + side, y + step, w, h),
+        "down": pygame.Rect(center_x - w // 2, y + step * 2, w, h),
+    }
+
+#Draw the keybinding labels for the 2 players
+def draw_keybinding_labels(screen, text, box):
+    font = ui_style.Fonts.get(ui_style.Fonts.SCOREBOARD_CELL_FONT_SIZE)
+    label = font.render(text, True, ui_style.Colors.GOLD)
+    screen.blit(
+        label,
+        label.get_rect(
+            midright=(
+                box.left - ui_style.Layout.PANEL_SPACING,
+                box.centery,
+            )
+        ),
+    )
+
+#draw the key binding section merging the empty boxes with the labels
+def draw_keybinding_section(screen, binding, player, position):
+    key_boxes = [] 
+    for direction, boxes in keybinding_box(screen, position).items():
+        inbox_text = key_label(binding.get_key(player, direction))
+        box = Button(
+            inbox_text,
+            boxes,
+            font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+        )
+        box.draw(screen)
+        draw_keybinding_labels(screen, direction.upper() + ": ", boxes)
+        key_boxes.append((box, player, direction))
+    return key_boxes
+
+#show the unbound key error message
+def unbound_error_message(screen, text):
+   font =  ui_style.Fonts.get(ui_style.Fonts.SCOREBOARD_CELL_FONT_SIZE)
+   color = ui_style.Colors.DANGER
+   draw_cell(screen, font, color, text, 120,150)
