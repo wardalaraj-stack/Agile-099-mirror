@@ -144,6 +144,12 @@ def draw_branded_background(screen):
     draw_game_title(screen)
     return board_view
 
+def draw_branded_background_multi(screen):
+    """Draw the shared grid and branding without the title and snake for the multisetting window."""
+    screen.fill(ui_style.Colors.BACKGROUND)
+    board_view = draw_menu_grid(screen)
+    #draw_game_title(screen)
+    return board_view
 
 def draw_section_heading(
     screen,
@@ -243,7 +249,7 @@ def draw_settings_menu(screen, sliders=None):
 
     return buttons
 
-def skin_swatches(screen):
+def skin_swatches(screen, positionY):
 
     center_x = screen.get_width() // 2
 
@@ -264,7 +270,7 @@ def skin_swatches(screen):
     for index, color in enumerate(skin_colors):
         swatch = pygame.Rect(
             swatch_x + index * (swatch_size + swatch_gap),
-            ui_style.Layout.MENU_SETTINGS_SWATCH_Y,
+            positionY,
             swatch_size,
             swatch_size,
         )
@@ -408,26 +414,10 @@ def draw_scoreboard(screen, scores):
 
 
 #Multiplayers settings
-def draw_multi_settings(screen, selected_skin=None):
-    draw_branded_background(screen)
+def draw_multi_settings(screen, p1_skin=None, p2_skin=None):
+    draw_branded_background_multi(screen)
     center_x = screen.get_width()  // 2
-
-    skin_heading = Button(
-                "SKIN COLORS",
-                (
-                    center_x - (ui_style.Layout.MENU_BUTTON_WIDTH // 2),
-                    ui_style.Layout.MENU_SETTINGS_SKINS_Y,
-                    ui_style.Layout.MENU_BUTTON_WIDTH,
-                    ui_style.Layout.MENU_BUTTON_HEIGHT,
-                ),
-                font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
-                hover_enabled=False,
-            )
-
-    skin_heading.draw(screen)
-    #swatches = 
-    draw_snake_preview(screen, selected_skin)
-    
+   
     back = Button(
         "BACK TO SETTINGS",
         (
@@ -440,7 +430,16 @@ def draw_multi_settings(screen, selected_skin=None):
     )
 
     back.draw(screen)
-    return back , skin_swatches(screen)
+    
+    #draw_snake_preview(screen, selected_skin)
+    draw_player_snake(screen, p1_skin, ui_style.Layout.MENU_MULTI_SNAKE_X, ui_style.Layout.MENU_MULTI_SNAKE_P1_Y)
+    draw_player_snake(screen, p2_skin, ui_style.Layout.MENU_MULTI_SNAKE_X, ui_style.Layout.MENU_MULTI_SNAKE_P2_Y)
+
+    draw_player_heading(screen, 1,  ui_style.Layout.MENU_MULTI_TITLE_P1_Y)
+
+    draw_player_heading(screen, 2,  ui_style.Layout.MENU_MULTI_TITLE_P2_Y)
+
+    return back , skin_swatches(screen, ui_style.Layout.MENU_MULTI_SKINS_P1_Y), skin_swatches(screen, ui_style.Layout.MENU_MULTI_SKINS_P2_Y)
 
 
 
@@ -451,9 +450,43 @@ def key_label(key):
     name = pygame.key.name(key)
     if name in ("up", "down", "left", "right"):
         return "Arrow " + name
-    return name.upper
+    return name.upper()
 
 #def draw_keybox(screen);
     
+# draw the heading for the players section (player number and a snake)
+def draw_player_heading(screen, player_number, position):
+    Button(
+        "Player " + str(player_number),
+        (
+            ui_style.Layout.MENU_MULTI_TITLE_X,
+            position,
+            ui_style.Layout.MENU_BUTTON_WIDTH,
+            ui_style.Layout.MENU_BUTTON_HEIGHT,
+            ),
+            font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+            hover_enabled=False,
 
-#def draw_player_section();
+        ).draw(screen)
+
+def draw_player_snake(screen, color, x, y):
+    board = Board(
+            width=ui_style.Layout.MENU_SNAKE_PREVIEW_COLUMNS,
+            height=ui_style.Layout.MENU_SNAKE_PREVIEW_ROWS,
+            cell_size=ui_style.Layout.GRID_SIZE,
+        )
+    board_view = BoardView(
+            board,
+            offset=(x, y),
+            background=ui_style.Colors.BACKGROUND,
+            grid_color=ui_style.Colors.GRID_LINE,
+        )
+    head_column = ui_style.Layout.MENU_SNAKE_PREVIEW_COLUMNS - 1
+    snake = Snake(head_column, 0, ui_style.Colors.SNAKE_BODY)
+    if color is not None:
+        snake.set_colour(color)
+    for index in range(ui_style.Layout.MENU_MULTI_SNAKE_COLUMNS - 1):
+        snake.set_body(index, head_column - 1 - index, 0)
+
+    DrawElement(screen).draw_snake(board_view, snake)
+
