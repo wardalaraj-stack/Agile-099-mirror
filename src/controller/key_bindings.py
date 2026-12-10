@@ -1,4 +1,5 @@
 import pygame
+import copy
 
 class key_bindings:
     Error = "You have an unbound key"
@@ -21,6 +22,9 @@ class key_bindings:
 
     def get_key(self, player, direction):
         return self.__playersdirection[player][direction]
+    
+    def get_keybinds(self):
+        return copy.deepcopy(self.__playersdirection)
 
     def is_thekey_taken(self, key, ignore_player, ignore_direction):
         for player, direction in self.__playersdirection.items():
