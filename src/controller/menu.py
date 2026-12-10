@@ -30,7 +30,9 @@ def main():
     current_screen = "menu"
     scores = scoreboard_file.leader_board()
     settings_sliders = create_settings_sliders(screen)
-    selected_skin = None
+    selected_skin_p1 = None
+    selected_skin_p2 = None
+
 
     while current_screen != "quit":
         if current_screen == "menu":
@@ -48,7 +50,7 @@ def main():
             back = draw_scoreboard(screen, scores)
             active_buttons = (back,)
         elif current_screen == "multi_settings":
-            back, swatch = draw_multi_settings(screen, selected_skin)
+            back, swatch1, swatch2 = draw_multi_settings(screen, selected_skin_p1, selected_skin_p2)
             active_buttons = (back,)
 
         for event in pygame.event.get():
@@ -67,7 +69,7 @@ def main():
                         current_screen = "quit"
                     elif play.contains(event.pos):
                         current_screen = "playing"
-                        board_launch.main(screen, selected_skin)
+                        board_launch.main(screen, selected_skin_p1)
                         scores = scoreboard_file.leader_board()
                         pygame.display.set_caption(CAPTION)
                         current_screen = "menu"
@@ -83,9 +85,13 @@ def main():
                         current_screen = "multi_settings" #multi settings
                 elif current_screen == "multi_settings":    
                     if event.button == 1:
-                        for swatch, color in swatch:
+                        for swatch, color in swatch1:
                             if swatch.collidepoint(event.pos):
-                                selected_skin = color
+                                selected_skin_p1 = color
+                                break
+                        for swatch, color in swatch2:
+                            if swatch.collidepoint(event.pos):
+                                selected_skin_p2 = color
                                 break
                 
                     if back.contains(event.pos):
