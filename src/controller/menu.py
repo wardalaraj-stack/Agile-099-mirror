@@ -1,5 +1,6 @@
 import pygame
 
+from src.view.ui_style import Colors
 from src.model import scoreboard_file
 from src.controller import board_launch
 from src.controller.key_bindings import key_bindings
@@ -31,8 +32,9 @@ def main():
     current_screen = "menu"
     scores = scoreboard_file.leader_board()
     settings_sliders = create_settings_sliders(screen)
-    selected_skin_p1 = None
-    selected_skin_p2 = None
+    # Set different default colors for both players.
+    selected_skin_p1 = Colors.SKIN_DEFAULT
+    selected_skin_p2 = Colors.SKIN_BLUE
     key_binding = key_bindings()
     waiting = None
     unbound_key_message = ""
@@ -100,19 +102,27 @@ def main():
                     elif save.contains(event.pos):
                         if not key_binding.has_unbound_key():
                             key_binding.save()
+                    
                     elif event.button == 1:
+
+                        # Check the color for player 1.
                         for swatch, color in swatch1:
                             if swatch.collidepoint(event.pos):
-                                selected_skin_p1 = color
+                                if color != selected_skin_p2:
+                                    selected_skin_p1 = color
                                 break
+
+                        # Check the color for player 2.
                         for swatch, color in swatch2:
                             if swatch.collidepoint(event.pos):
-                                selected_skin_p2 = color
+                                if color != selected_skin_p1:
+                                    selected_skin_p2 = color
                                 break
+
+                        # Check the keybinding boxes.
                         for box, player, direction in p1_boxes + p2_boxes:
                             if box.contains(event.pos):
                                 waiting = (player, direction)
-                                
 
                 elif current_screen == "scoreboard":
                     if back.contains(event.pos):
