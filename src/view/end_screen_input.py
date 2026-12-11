@@ -140,3 +140,75 @@ def end_input_screen(screen, clock, score, message="Game Over"):
 
     pygame.key.stop_text_input()
     return name
+
+
+def multiplayer_end_screen(screen, clock, winner):
+
+    # Choose the result message.
+    if winner == 1:
+        message = "PLAYER 1 WINS!"
+
+    elif winner == 2:
+        message = "PLAYER 2 WINS!"
+
+    elif winner == 0:
+        message = "DRAW!"
+
+    else:
+        return
+
+    # Draw the background.
+    screen.fill(Colors.BACKGROUND)
+    draw_menu_grid(screen)
+
+    # Get the fonts.
+    title_font = Fonts.get(36)
+    font = Fonts.get(Fonts.END_SCREEN_SCORE_SIZE)
+
+    # Find the center of the screen.
+    center_x = screen.get_width() // 2
+
+    # Draw the result.
+    title = title_font.render(message, True, Colors.GOLD)
+
+    title_position = title.get_rect(
+        center=(center_x, Layout.END_SCREEN_TITLE_Y)
+    )
+
+    screen.blit(title, title_position)
+
+    # Draw the instructions.
+    instructions = font.render(
+        "ENTER OR ESC: BACK", True, Colors.BUTTON
+    )
+
+    instructions_position = instructions.get_rect(
+        center=(center_x, Layout.END_SCREEN_INPUT_INSTRUCTIONS_Y)
+    )
+
+    screen.blit(instructions, instructions_position)
+
+    # Show everything on the screen.
+    pygame.display.flip()
+
+    # Wait for the player.
+    while True:
+
+        for event in pygame.event.get():
+
+            # Close the game window.
+            if event.type == pygame.QUIT:
+                pygame.event.post(pygame.event.Event(pygame.QUIT))
+                return
+
+            # Check keyboard input.
+            if event.type == pygame.KEYDOWN:
+
+                if event.key == pygame.K_RETURN:
+                    return
+
+                if event.key == pygame.K_ESCAPE:
+                    return
+
+        clock.tick(60)
+
