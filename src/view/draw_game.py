@@ -32,9 +32,10 @@ class DrawGame:
 
         # use existing window instead of creating its own
         if screen is None:
+            #updated to match the full game layout instead of hard codded 
             self.screen = pygame.display.set_mode((
-                self.board_view.pixel_size[0] + 40,
-                self.board_view.pixel_size[1] + 40,
+                Layout.GAME_WINDOW_WIDTH,
+                Layout.GAME_WINDOW_HIGHT
             ))
         else:
             self.screen = screen
@@ -91,13 +92,9 @@ class DrawGame:
             (20, self.board_view.pixel_size[1] - 640),
         )
 
-    def draw_quit_message(self):
-        self.elements.draw_quit_message(
-            (20, self.board_view.pixel_size[1] + 27),
-        )
-
-    def draw_all_but_food(self, score):
+    
+    def draw_all_but_food(self, score, key_binding):
         """calls all draw functions that need to be updated when the snake moves"""
         self.draw_snake()
-        self.draw_quit_message()
-        self.draw_score_display(score)
+        #added the sidpanal and argumanet for keyinput
+        self.elements.draw_sidepannal(score, key_binding)

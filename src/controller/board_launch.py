@@ -8,6 +8,9 @@ from src.model.food import Food
 from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_itself
 from src.model.scoreboard_file import score_storage
 from src.view.end_screen_input import end_input_screen
+from src.view import ui_style
+from src.controller.key_bindings import key_bindings
+
 
 
 def draw_snake_head(
@@ -32,6 +35,12 @@ def draw_body(surface, board_view, position):
 def main(screen=None, selected_skin = None, key_binding= None):
     if screen is None:
         pygame.init()
+    #nned to add the ingame window size here 
+    elif screen.get_size() != ( ui_style.Layout.GAME_WINDOW_WIDTH , ui_style.Layout.GAME_WINDOW_HIGHT):
+        screen = pygame.display.set_mode((ui_style.Layout.GAME_WINDOW_WIDTH, ui_style.Layout.GAME_WINDOW_HIGHT))
+
+    #do i need to connect the key binidng too ?? will see
+    # if key_binding is None: key_binding = key_binding()    
 
     score = 0
 
@@ -77,7 +86,8 @@ def main(screen=None, selected_skin = None, key_binding= None):
             draw.players.get_player1().get_snake().snake_update()
             #Food spawining Logic   
             draw.draw_food(food)
-            draw.draw_all_but_food(score)                  
+            #updated the draw all to have the savedd keybindings too 
+            draw.draw_all_but_food(score, key_binding)                  
             pygame.display.flip()
             
             """all collision calls"""

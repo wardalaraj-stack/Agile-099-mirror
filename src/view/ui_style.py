@@ -80,7 +80,16 @@ class Layout:
     BOARD_ROWS = 20
     BOARD_OFFSET_X = 20
     BOARD_OFFSET_Y = 20
-    
+
+
+    #Sidepar Gemoetry 
+    GAME_SIDEBAR_WIDTH = 132
+    GAME_SIDEBAR_PADDING = 14
+    #GAME_BOARD_OFFSET_X =  BOARD_OFFSET_X #remove if not uncomented later
+    GAME_WINDOW_WIDTH = ( GAME_SIDEBAR_WIDTH + BOARD_COLUMNS * GRID_SIZE + (2 * BOARD_OFFSET_X))
+    GAME_WINDOW_HIGHT = BOARD_ROWS * GRID_SIZE + (2 * BOARD_OFFSET_Y)
+
+
     FOOD_INSET = 6
 
     # Snake layout measurements

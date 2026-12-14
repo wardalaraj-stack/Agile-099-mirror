@@ -153,20 +153,27 @@ class DrawElement:
         rect = board_view.cell_rect(food.getFood()).inflate(-inset, -inset)
         pygame.draw.ellipse(self.screen, Colors.FOOD, rect)
 
-    def draw_score(self, score, position):
-        font = pygame.font.Font(Fonts.SYSTEM_FAMILY, Fonts.GAME_HUD_SIZE)
-        score_display = font.render(
-            f"Score: {score}",
-            True,
-            Colors.GAME_TEXT,
-        )
-        self.screen.blit(score_display, position)
 
-    def draw_quit_message(self, position):
-        font = pygame.font.Font(Fonts.SYSTEM_FAMILY, Fonts.GAME_HUD_SIZE)
-        quit_message = font.render(
-            "ESC: quit",
-            True,
-            Colors.QUIT_TEXT,
-        )
-        self.screen.blit(quit_message, position)
+    def draw_sidepannal (self, score, key_binding):
+        pannal_width = Layout.GAME_SIDEBAR_WIDTH
+        pannal_x = Layout.GRID_SIZE * Layout.BOARD_OFFSET_X + (2 * Layout.GAME_SIDEBAR_PADDING)
+        #pygame.draw.rect(self.screen, Colors.GAME_BACKGROUND, 
+        #                 pygame.Rect(pannal_x,0, pannal_width, self.screen.get_height() ))
+        lines = [(f"SCORE: {score}", Colors.CREDIT_COLOR)]
+
+        if key_binding is not None:
+            for player, color in (("p1", Colors.SNAKE_BODY), ("p2", Colors.SKIN_BLUE)):
+                lines.append((player, color))
+                for diriction in ("up", "down", "left","right"):
+                    key = key_binding.get_key(player, diriction)
+                    name = "-" if key is None else pygame.key.name(key)
+                    lines.append((f"{diriction}: {name}", Colors.SNAKE_BODY))
+                lines.append(("", Colors.GOLD))
+        lines.append(("ESQ : QUIT", Colors.QUIT_TEXT))
+
+        font = Fonts.get(Fonts.MENU_BUTTON_FONT_SIZE)
+        for index, (text, color) in enumerate(lines):
+            self.screen.blit(font.render(text, True, color),
+                             (pannal_x + 4, 21 + (index * 16)))
+
+        
