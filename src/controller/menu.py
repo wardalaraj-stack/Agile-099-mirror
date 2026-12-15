@@ -10,7 +10,8 @@ from src.view.menu_view import (
     draw_scoreboard,
     draw_settings_menu,
     draw_snake_preview,
-    draw_multi_settings
+    draw_multi_settings,
+    draw_play_screen
 )
 
 
@@ -60,6 +61,12 @@ def main():
             save, back, p1_boxes, p2_boxes, swatch1, swatch2 = draw_multi_settings(screen, key_binding, unbound_key_message, selected_skin_p1, selected_skin_p2)
             active_buttons = (back, save)
 
+        #play screen
+        elif current_screen == "play screen":
+            buttons = draw_play_screen(screen)
+            single, easy, diff, p2, multisetting,back = buttons[0:]
+            active_buttons = buttons
+
         for event in pygame.event.get():
             for button in active_buttons:
                 button.handle_event(event)
@@ -75,12 +82,14 @@ def main():
                 if current_screen == "menu":
                     if quit_button.contains(event.pos):
                         current_screen = "quit"
+                    
                     elif play.contains(event.pos):
-                        current_screen = "playing"
-                        board_launch.main(screen, selected_skin_p1, key_binding)
-                        scores = scoreboard_file.leader_board()
-                        pygame.display.set_caption(CAPTION)
-                        current_screen = "menu"
+                        current_screen = "play screen"
+                        #current_screen = "playing"
+                        #board_launch.main(screen, selected_skin_p1, key_binding)
+                        #scores = scoreboard_file.leader_board()
+                        #pygame.display.set_caption(CAPTION)
+                        #current_screen = "menu"
 
                     elif settings.contains(event.pos):
                         current_screen = "settings"
@@ -127,6 +136,19 @@ def main():
                 elif current_screen == "scoreboard":
                     if back.contains(event.pos):
                         current_screen = "menu"
+
+                elif current_screen == "play screen":
+                    if back.contains(event.pos):
+                        current_screen = "menu"
+                    elif multisetting.contains(event.pos):
+                        current_screen = "multi_settings"
+                    elif easy.contains(event.pos):
+                        current_screen = "playing"
+                        board_launch.main(screen, selected_skin_p1, key_binding)
+                        scores = scoreboard_file.leader_board()
+                        pygame.display.set_caption(CAPTION)
+                        current_screen = "play screen"
+
             elif event.type == pygame.KEYDOWN and waiting != None:
                 player, direction = waiting
                 free_key = key_binding.set_key(player, direction, event.key)
