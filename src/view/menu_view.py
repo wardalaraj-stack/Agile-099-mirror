@@ -617,7 +617,7 @@ def draw_play_screen(screen):
                 
                 ),
             Button(
-                "BACK TO SETTINGS",
+                "BACK TO MAIN MENU",
                 (
                     (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 50,
                     ui_style.Layout.MENU_PLAY_SCREEN_BACK_Y,
