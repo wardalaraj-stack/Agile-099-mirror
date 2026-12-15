@@ -552,3 +552,82 @@ def unbound_error_message(screen, text):
    font =  ui_style.Fonts.get(ui_style.Fonts.SCOREBOARD_CELL_FONT_SIZE)
    color = ui_style.Colors.DANGER
    draw_cell(screen, font, color, text, 120,150)
+
+   #Create the play screen
+def draw_play_screen(screen):
+       draw_branded_background(screen)
+       draw_snake_preview(screen)
+
+       center_x = screen.get_width()  // 2
+       buttons= (
+           Button(
+               "SINGLE PLAYER",
+               (
+                   (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 50,
+                           ui_style.Layout.MENU_PLAY_SCREEN_SINGLE_Y,
+                           ui_style.Layout.MENU_PLAY_SCREEN_BUTTON_WIDTH,
+                           ui_style.Layout.MENU_BUTTON_HEIGHT,
+                       ),
+                       font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+                        hover_enabled=False,
+
+                  ),
+            Button(
+                "EASY",
+                (
+                    (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 60,
+                            ui_style.Layout.MENU_PLAY_SCREEN_EASY_Y,
+                            ui_style.Layout.SMALL_MENU_PLAY_SCREEN_WIDTH,
+                            ui_style.Layout.MENU_BUTTON_HEIGHT,
+                        ),
+                        font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+                
+                ),
+            Button(
+                "DIFFICULT",
+                (
+                    (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 185,
+                            ui_style.Layout.MENU_PLAY_SCREEN_EASY_Y,
+                            ui_style.Layout.SMALL_MENU_PLAY_SCREEN_WIDTH,
+                            ui_style.Layout.MENU_BUTTON_HEIGHT,
+                        ),
+                        font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+                
+                ),
+            Button(
+                "MULTI PLAYERS",
+                (
+                    (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 50,
+                            ui_style.Layout.MENU_PLAY_SCREEN_MULTIPLAYERS_Y,
+                            ui_style.Layout.MENU_PLAY_SCREEN_BUTTON_WIDTH,
+                            ui_style.Layout.MENU_BUTTON_HEIGHT,
+                        ),
+                        font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+                
+                ),
+            Button(
+                "MULTI SETTINGS",
+                (
+                    (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 50,
+                            ui_style.Layout.MENU_PLAY_SCREEN_MULTISETTINGS_Y,
+                            ui_style.Layout.MENU_PLAY_SCREEN_BUTTON_WIDTH,
+                            ui_style.Layout.MENU_BUTTON_HEIGHT,
+                        ),
+                        font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+                
+                ),
+            Button(
+                "BACK TO SETTINGS",
+                (
+                    (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 50,
+                    ui_style.Layout.MENU_PLAY_SCREEN_BACK_Y,
+                    ui_style.Layout.MENU_PLAY_SCREEN_BUTTON_WIDTH,
+                    ui_style.Layout.MENU_BUTTON_HEIGHT,
+                ),
+                font_size=ui_style.Fonts.MENU_BUTTON_FONT_SIZE,
+            )
+       )
+       for button in buttons:
+           button.draw(screen)
+
+       return buttons
