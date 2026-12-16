@@ -145,6 +145,8 @@ def main(screen=None, selected_skin = None, key_binding= None):
                 powers.activePower(True)
             if (powers.getGoldenApple()):
                 score += 50
+            if powers.activePower == powers.powerIndex[0]:
+                score +=50
     if game_over:
         screen = pygame.display.set_mode(( ui_style.Layout.NORMAL_GAME_WINDOW_WIDTH , ui_style.Layout.GAME_WINDOW_HIGHT))
         name = end_input_screen(draw.screen, clock, score)

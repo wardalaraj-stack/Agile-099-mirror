@@ -61,7 +61,8 @@ class Powerups:
         }
         if hitpowers:
             powerUps[self.powerIndex][0] = True
-        self.powerIndex = random.randrange(5)
+        if not hitpowers:
+            self.powerIndex = random.randrange(5)
         self.__color = powerUps[self.powerIndex][1]
-        
-        # return powerUps
+
+        print(hitpowers)
