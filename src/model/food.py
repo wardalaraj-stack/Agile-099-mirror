@@ -3,7 +3,7 @@ import random
 from src.view.ui_style import Colors
 
 class Food:
-    def __init__(self, x, y):
+    def __init__(self, x = -101, y = -101):
         self.__color = Colors.FOOD
         self.__currentPosition = (x, y)
         self.__score = 1  # added score as an attribute

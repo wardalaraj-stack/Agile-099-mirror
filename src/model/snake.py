@@ -9,7 +9,7 @@ class Snake:
         self.__direction = (1, 0)
         self.__color = colour
         self.__snake_speed = 6
-        self.__startingBodyLenght = 3
+        self.__startingBodyLenght = 2
         self.__foodEaten = 0
         self.spawnBody()
 
