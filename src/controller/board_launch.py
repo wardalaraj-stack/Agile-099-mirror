@@ -150,11 +150,9 @@ def main(screen=None, selected_skin = None, key_binding= None):
             if powers.consumedMinusScore():
                 score -=10
             if powers.consumedMinusLen():
-                for i in range(len(draw.players.get_player1().get_snake().get_body()),len(draw.players.get_player1().get_snake().get_body())/2,-1):
-                    draw.players.get_player1().get_snake().removeLastTail()
-            if powers.consumedDoubleLen():
-                for i in range(len(draw.players.get_player1().get_snake().get_body())):
-                    draw.players.get_player1().get_snake().increase_food_eaten()          
+                draw.players.get_player1().get_snake().cut_snake_in_half()
+            if powers.consumedDoubleLen():                
+                draw.players.get_player1().get_snake().double_lenght()          
 
                 
                 
