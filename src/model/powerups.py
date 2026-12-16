@@ -58,18 +58,24 @@ class Powerups:
     def getMinusScore(self):
         return self.minusScore
 
+    def consumedGoldenApple(self):
+        if not self.goldenApple:
+            return False
+        self.goldenApple = False
+        return True
+    
     def activePower(self, hitpowers):
         powerUps= {
-            0: [self.goldenApple, Colors.APPLE],
-            1: [self.ghostMode, Colors.GHOST],
-            2: [self.minusScore, Colors.MINSCR],
-            3: [self.minusLength, Colors.MINLEN],
-            4: [self.doubleLength, Colors.DOUBLE]
+            0: ["goldenApple", Colors.APPLE],
+            1: ["ghostMode", Colors.GHOST],
+            2: ["minusScore", Colors.MINSCR],
+            3: ["minusLength", Colors.MINLEN],
+            4: ["doubleLength", Colors.DOUBLE]
         }
         if hitpowers:
-            powerUps[self.powerIndex][0] = True
-        if not hitpowers:
-            self.powerIndex = random.randrange()
+            setattr(self, powerUps[self.powerIndex][0], True)
+        else:
+            self.powerIndex= random.randint(0,4)
         self.__color = powerUps[self.powerIndex][1]
 
-        return powerUps
+        

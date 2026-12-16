@@ -142,10 +142,9 @@ def main(screen=None, selected_skin = None, key_binding= None):
                 food.newFood(free_spot[0], free_spot[1])
 
             if power_collision(powers.getPowerups(), draw.players.get_player1().get_snake().get_head()):
-                powers.newPowerups(-100,-100)
                 powers.activePower(True)
-
-            if (powers.getGoldenApple()):
+                powers.newPowerups(-100,-100)
+            if powers.consumedGoldenApple():
                 score += 50
                 
     if game_over:
