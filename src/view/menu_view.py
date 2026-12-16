@@ -141,6 +141,8 @@ def draw_snake_preview(screen, selected_skin = None):
             ui_style.Layout.MENU_PREVIEW_FOOD_X,
             ui_style.Layout.MENU_PREVIEW_FOOD_Y,
         ),
+        # using legacy default for preview
+        ui_style.Colors.FOOD
     )
     return board_view, snake
 

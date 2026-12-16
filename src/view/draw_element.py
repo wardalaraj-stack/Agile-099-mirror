@@ -147,11 +147,13 @@ class DrawElement:
                 Colors.SNAKE_EYE,
                 pygame.Rect(position, (eye_size, eye_size)),
             )
-
-    def draw_food(self, board_view, food):
+    
+    # added food_color as a parameter here
+    def draw_food(self, board_view, food, food_color):
         inset = 2 * Layout.FOOD_INSET
         rect = board_view.cell_rect(food.getFood()).inflate(-inset, -inset)
-        pygame.draw.ellipse(self.screen, Colors.FOOD, rect)
+        # added argument for food color here
+        pygame.draw.ellipse(self.screen, food_color, rect)
 
     def draw_powers(self, board_view, powers):
         inset = 2 * Layout.POWER_BASIC

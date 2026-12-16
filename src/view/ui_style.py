@@ -18,7 +18,15 @@ class Colors:
     GOLD_ACCENT = "#E0B35A"
     BUTTON = "#8EC5E8"
     BUTTON_BORDER = "#5B9BD5"
-    FOOD = "#F5B5CF"
+
+    # additional food colours
+    SCORE_1_FOOD = "#F5B5CF"
+    SCORE_3_FOOD = "#E64D63"
+    SCORE_5_FOOD = "#A02235"
+    
+    # aliasing for the menu parts so it doesnt break
+    FOOD = SCORE_1_FOOD
+
     POWERS = "#E9F1F8"
     DANGER = "#F28B9B"
     SNAKE_BODY = "#A8E0B5"
