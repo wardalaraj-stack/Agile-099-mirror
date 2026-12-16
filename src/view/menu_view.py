@@ -558,12 +558,12 @@ def draw_play_screen(screen):
        draw_branded_background(screen)
        draw_snake_preview(screen)
 
-       center_x = screen.get_width()  // 2
+       center_x = (screen.get_width() - ui_style.Layout.MENU_PLAY_SCREEN_BUTTON_WIDTH) // 2
        buttons= (
            Button(
                "SINGLE PLAYER",
                (
-                   (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 50,
+                   center_x,
                            ui_style.Layout.MENU_PLAY_SCREEN_SINGLE_Y,
                            ui_style.Layout.MENU_PLAY_SCREEN_BUTTON_WIDTH,
                            ui_style.Layout.MENU_BUTTON_HEIGHT,
@@ -575,7 +575,7 @@ def draw_play_screen(screen):
             Button(
                 "EASY",
                 (
-                    (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 60,
+                    center_x,
                             ui_style.Layout.MENU_PLAY_SCREEN_EASY_Y,
                             ui_style.Layout.SMALL_MENU_PLAY_SCREEN_WIDTH,
                             ui_style.Layout.MENU_BUTTON_HEIGHT,
@@ -586,7 +586,7 @@ def draw_play_screen(screen):
             Button(
                 "DIFFICULT",
                 (
-                    (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 185,
+                    center_x + 130,
                             ui_style.Layout.MENU_PLAY_SCREEN_EASY_Y,
                             ui_style.Layout.SMALL_MENU_PLAY_SCREEN_WIDTH,
                             ui_style.Layout.MENU_BUTTON_HEIGHT,
@@ -597,7 +597,7 @@ def draw_play_screen(screen):
             Button(
                 "MULTI PLAYERS",
                 (
-                    (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 50,
+                    center_x,
                             ui_style.Layout.MENU_PLAY_SCREEN_MULTIPLAYERS_Y,
                             ui_style.Layout.MENU_PLAY_SCREEN_BUTTON_WIDTH,
                             ui_style.Layout.MENU_BUTTON_HEIGHT,
@@ -608,7 +608,7 @@ def draw_play_screen(screen):
             Button(
                 "MULTI SETTINGS",
                 (
-                    (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 50,
+                    center_x,
                             ui_style.Layout.MENU_PLAY_SCREEN_MULTISETTINGS_Y,
                             ui_style.Layout.MENU_PLAY_SCREEN_BUTTON_WIDTH,
                             ui_style.Layout.MENU_BUTTON_HEIGHT,
@@ -619,7 +619,7 @@ def draw_play_screen(screen):
             Button(
                 "BACK TO MAIN MENU",
                 (
-                    (screen.get_width() - ui_style.Layout.MENU_BUTTON_WIDTH) // 3 + 50,
+                    center_x,
                     ui_style.Layout.MENU_PLAY_SCREEN_BACK_Y,
                     ui_style.Layout.MENU_PLAY_SCREEN_BUTTON_WIDTH,
                     ui_style.Layout.MENU_BUTTON_HEIGHT,
