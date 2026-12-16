@@ -58,7 +58,7 @@ def main(screen=None, selected_skin = None, key_binding= None):
     free_spot = find_free_spot(draw.get_board(), draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body())
     food = Food(free_spot[0], free_spot[1])
     update.update(update.get_interval())
-
+    #PowerUp logic?
     powers = Powerups(free_spot[0], free_spot[1])
     update.update(update.get_interval())
 
@@ -91,8 +91,9 @@ def main(screen=None, selected_skin = None, key_binding= None):
             draw.players.get_player1().get_snake().snake_update()
             #Food spawining Logic   
             draw.draw_food(food)
+            draw.draw_powers(powers)
             #updated the draw all to have the savedd keybindings too 
-            draw.draw_all_but_food(score, key_binding)                  
+            draw.draw_all_but_food(score, key_binding)                 
             pygame.display.flip()
             
             """all collision calls"""
