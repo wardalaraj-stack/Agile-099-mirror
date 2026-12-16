@@ -45,6 +45,11 @@ def main(screen=None, selected_skin = None, key_binding= None):
 
     score = 0
     softwalls = True
+    multiplayer = True
+    if multiplayer:
+        numberOfPlayer = 2
+    if not multiplayer:
+        numberOfPlayer = 1
 
     pygame.display.set_caption("Snake - Board demo")
     clock = pygame.time.Clock()
