@@ -13,6 +13,7 @@ class Powerups:
         self.minusScore = False
         self.minusLength = False
         self.powerIndex = 0
+        self.gCounter = 0
         self.powerUps= {
             0: [self.goldenApple, Colors.APPLE],
             1: [self.ghostMode, Colors.GHOST],
@@ -41,27 +42,41 @@ class Powerups:
 
     def getColor(self):
         return self.__color
+    
     """Functions for powerUps"""
-
-    def getGoldenApple(self):
-        return self.goldenApple
-
-    def getGhostMode(self):
-        return self.ghostMode
-    
-    def getDoubleLength(self):
-        return self.doubleLength
-
-    def getMinusLength(self):
-        return self.minusLength
-    
-    def getMinusScore(self):
-        return self.minusScore
 
     def consumedGoldenApple(self):
         if not self.goldenApple:
             return False
         self.goldenApple = False
+        return True
+    
+    def consumedGhostMode(self):
+        self.gCounter += 1
+        if not self.ghostMode:
+            self.gCounter = 0
+            return False
+        if self.gCounter == 5:
+            self.ghostMode = False
+            self.gCounter = 0
+        return True
+    
+    def consumedDoubleLen(self):
+        if not self.doubleLength:
+            return False
+        self.doubleLength = False
+        return True
+    
+    def consumedMinusLen(self):
+        if not self.minusLength:
+            return False
+        self.minusLength = False
+        return True
+    
+    def consumedMinusScore(self):
+        if not self.minusScore:
+            return False
+        self.minusScore = False
         return True
     
     def activePower(self, hitpowers):

@@ -123,7 +123,8 @@ def main(screen=None, selected_skin = None, key_binding= None):
                 if not softwalls:
                     game_over = True
                     break
-            if not(powers.getGhostMode()):        
+
+            if not powers.consumedGhostMode():        
                 if snake_hits_itself(draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body()):
                     game_over = True
                     break
@@ -146,6 +147,16 @@ def main(screen=None, selected_skin = None, key_binding= None):
                 powers.newPowerups(-100,-100)
             if powers.consumedGoldenApple():
                 score += 50
+            if powers.consumedMinusScore():
+                score -=10
+            if powers.consumedMinusLen():
+                for i in range(len(draw.players.get_player1().get_snake().get_body()),len(draw.players.get_player1().get_snake().get_body())/2,-1):
+                    draw.players.get_player1().get_snake().removeLastTail()
+            if powers.consumedDoubleLen():
+                for i in range(len(draw.players.get_player1().get_snake().get_body())):
+                    draw.players.get_player1().get_snake().increase_food_eaten()          
+
+                
                 
     if game_over:
         screen = pygame.display.set_mode(( ui_style.Layout.NORMAL_GAME_WINDOW_WIDTH , ui_style.Layout.GAME_WINDOW_HIGHT))
