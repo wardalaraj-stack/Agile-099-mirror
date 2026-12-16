@@ -5,7 +5,7 @@ from src.view.draw_element import DrawElement
 from src.model.update_cycle import UpdateCycle
 from src.controller.key_input import KeyInput
 from src.model.food import Food
-from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_itself, softwall_warp
+from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_itself, softwall_warp, power_collision
 from src.model.scoreboard_file import score_storage
 from src.view.end_screen_input import end_input_screen
 from src.view import ui_style
@@ -123,10 +123,12 @@ def main(screen=None, selected_skin = None, key_binding= None):
                 if not softwalls:
                     game_over = True
                     break
-            if not(powers.get_ghost()):        
+            if not(powers.getGhostMode()):        
                 if snake_hits_itself(draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body()):
                     game_over = True
                     break
+
+
 
             if food_collision(food.getFood(), draw.players.get_player1().get_snake().get_head()):
                 draw.players.get_player1().get_snake().increase_food_eaten()
@@ -135,11 +137,14 @@ def main(screen=None, selected_skin = None, key_binding= None):
                                draw.players.get_player1().get_snake().get_body(), 
                                food.getFood(), 
                                powers.getPowerups())
-
                 # changed score logic here for fetching from food instead
                 score += food.getScore()
                 food.newFood(free_spot[0], free_spot[1])
-
+            if power_collision(powers.getPowerups(), draw.players.get_player1().get_snake().get_head()):
+                powers.newPowerups(-100,-100)
+                powers.activePower(True)
+            if (powers.getGoldenApple()):
+                score += 50
     if game_over:
         screen = pygame.display.set_mode(( ui_style.Layout.NORMAL_GAME_WINDOW_WIDTH , ui_style.Layout.GAME_WINDOW_HIGHT))
         name = end_input_screen(draw.screen, clock, score)

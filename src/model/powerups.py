@@ -1,33 +1,67 @@
+import random
+from src.view.ui_style import Colors
+
 class Powerups:
    
     def __init__(self, x = -100, y = -100):
         self.__color = (255, 0, 0)
         self.__currentPosition = (x, y)
         self.__updateTimer = 0
-        self.__goldenApple = False
-        self.__ghost = False
+        self.goldenApple = False
+        self.ghostMode = False
+        self.doubleLength = False
+        self.minusScore = False
+        self.minusLength = False
+        self.powerIndex = 0
 
     def newPowerups(self, x, y):
        self.__currentPosition = (x, y)
+       self.activePower(False)
 
     def update_possition(self, x, y):
         self.__updateTimer += 1
         if(self.__updateTimer == 20):
-            self.__currentPosition = (x, y)
+            self.activePower(False)
+            self.__currentPosition = (x, y) 
         if(self.__updateTimer == 45):
             self.__currentPosition = (-100, -100)
             self.__updateTimer = 0
         
+  
 
     def getPowerups(self):
         return self.__currentPosition
 
-    def get_ghost(self):
-        return self.__ghost
-
     def getColor(self):
         return self.__color
+    """Functions for powerUps"""
 
-    def powerup1():
-        """double length"""
-        pass
+    def getGoldenApple(self):
+        return self.goldenApple
+
+    def getGhostMode(self):
+        return self.ghostMode
+    
+    def getDoubleLength(self):
+        return self.doubleLength
+
+    def getMinusLength(self):
+        return self.minusLength
+    
+    def getMinusScore(self):
+        return self.minusScore
+
+    def activePower(self, hitpowers):
+        powerUps= {
+            0: [self.goldenApple, Colors.APPLE],
+            1: [self.ghostMode, Colors.GHOST],
+            2: [self.minusScore, Colors.MINSCR],
+            3: [self.minusLength, Colors.MINLEN],
+            4: [self.doubleLength, Colors.DOUBLE]
+        }
+        if hitpowers:
+            powerUps[self.powerIndex][0] = True
+        self.powerIndex = random.randrange(5)
+        self.__color = powerUps[self.powerIndex][1]
+        
+        # return powerUps
