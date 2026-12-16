@@ -19,6 +19,7 @@ class Colors:
     BUTTON = "#8EC5E8"
     BUTTON_BORDER = "#5B9BD5"
     FOOD = "#F5B5CF"
+    POWERS = "#E9F1F8"
     DANGER = "#F28B9B"
     SNAKE_BODY = "#A8E0B5"
     SNAKE_BODY_SHADOW = "#72B889"
@@ -93,6 +94,8 @@ class Layout:
 
     FOOD_INSET = 6
 
+    POWER_BASIC = 6
+
     # Snake layout measurements
     SNAKE_HEAD_INSET = 6
     SNAKE_BODY_INSET = 6
@@ -123,6 +126,8 @@ class Layout:
     MENU_SNAKE_PREVIEW_ROWS = 2
     MENU_PREVIEW_FOOD_X = 8.5
     MENU_PREVIEW_FOOD_Y = 0
+    MENU_PREVIEW_POWERS_X = 8.5
+    MENU_PREVIEW_POWERS_Y = 0
     MENU_HIGH_SCORE_LABEL_X = 36
     MENU_HIGH_SCORE_LABEL_Y = 36
     MENU_HIGH_SCORE_VALUE_Y = 56

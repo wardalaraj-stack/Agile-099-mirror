@@ -86,6 +86,9 @@ class DrawGame:
     def draw_food(self, food):
         self.elements.draw_food(self.board_view, food)
 
+    def draw_powers(self, powers):
+        self.elements.draw_powers(self.board_view, powers)
+
     def draw_score_display(self, score):
         self.elements.draw_score(
             score,
