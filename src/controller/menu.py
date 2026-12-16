@@ -40,6 +40,7 @@ def main():
     waiting = None
     unbound_key_message = ""
 
+    """This is an absoulut nightmear !!!! we need to fis this nested things"""
     while current_screen != "quit":
         if current_screen == "menu":
             high_score = scores[0][1] if scores else 0
