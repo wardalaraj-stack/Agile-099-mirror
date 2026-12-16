@@ -6,6 +6,7 @@ class Food:
     def __init__(self, x, y):
         self.__color = Colors.FOOD
         self.__currentPosition = (x, y)
+        self.__score = 1  # added score as an attribute
 
 
     def newFood(self, x, y):
@@ -21,12 +22,15 @@ class Food:
         # new food color logic
         if selected_food_type == 5:
             self.__color = Colors.SCORE_5_FOOD
+            self.__score = 5
 
         elif selected_food_type == 3:
             self.__color = Colors.SCORE_3_FOOD
+            self.__score = 3
 
         else:
             self.__color = Colors.SCORE_1_FOOD
+            self.__score = 1
 
         self.__currentPosition = (x, y)
 
@@ -37,4 +41,7 @@ class Food:
 
     def getColor(self):
         return self.__color
-
+    
+    # method for getting the score to replace hard code
+    def getScore(self):
+        return self.__score

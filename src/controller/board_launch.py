@@ -114,8 +114,10 @@ def main(screen=None, selected_skin = None, key_binding= None):
             if food_collision(food.getFood(), draw.players.get_player1().get_snake().get_head()):
                 draw.players.get_player1().get_snake().increase_food_eaten()
                 free_spot = find_free_spot(draw.get_board(), draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body())
+
+                # changed score logic here for fetching from food instead
+                score += food.getScore()
                 food.newFood(free_spot[0], free_spot[1])
-                score += 5
 
     if game_over:
         screen = pygame.display.set_mode(( ui_style.Layout.NORMAL_GAME_WINDOW_WIDTH , ui_style.Layout.GAME_WINDOW_HIGHT))
