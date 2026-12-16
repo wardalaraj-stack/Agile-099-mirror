@@ -153,6 +153,11 @@ class DrawElement:
         rect = board_view.cell_rect(food.getFood()).inflate(-inset, -inset)
         pygame.draw.ellipse(self.screen, Colors.FOOD, rect)
 
+    def draw_powers(self, board_view, powers):
+        inset = 2 * Layout.POWER_BASIC
+        rect = board_view.cell_rect(powers.getPowerups()).inflate(-inset, -inset)
+        pygame.draw.ellipse(self.screen, Colors.POWERS, rect)
+
 
     def draw_sidepannal (self, score, key_binding):
         pannal_width = Layout.GAME_SIDEBAR_WIDTH

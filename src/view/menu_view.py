@@ -8,6 +8,7 @@ from src.view.board_view import BoardView
 from src.view.draw_element import DrawElement
 from src.model.food import Food
 from src.model.snake import Snake
+from src.model.powerups import Powerups
 from src.view.ui_widgets import Button, Slider
 
 
@@ -127,6 +128,13 @@ def draw_snake_preview(screen, selected_skin = None):
 
     elements = DrawElement(screen)
     elements.draw_snake(board_view, snake)
+    elements.draw_powers(board_view, 
+        Powerups(
+            ui_style.Layout.MENU_PREVIEW_POWERS_X,
+            ui_style.Layout.MENU_PREVIEW_POWERS_Y
+        )                 
+    )
+
     elements.draw_food(
         board_view,
         Food(
