@@ -13,7 +13,14 @@ class Powerups:
         self.minusScore = False
         self.minusLength = False
         self.powerIndex = 0
-
+        self.powerUps= {
+            0: [self.goldenApple, Colors.APPLE],
+            1: [self.ghostMode, Colors.GHOST],
+            2: [self.minusScore, Colors.MINSCR],
+            3: [self.minusLength, Colors.MINLEN],
+            4: [self.doubleLength, Colors.DOUBLE]
+        }
+        
     def newPowerups(self, x, y):
        self.__currentPosition = (x, y)
        self.activePower(False)
@@ -62,7 +69,7 @@ class Powerups:
         if hitpowers:
             powerUps[self.powerIndex][0] = True
         if not hitpowers:
-            self.powerIndex = random.randrange(5)
+            self.powerIndex = random.randrange()
         self.__color = powerUps[self.powerIndex][1]
 
-        print(hitpowers)
+        return powerUps
