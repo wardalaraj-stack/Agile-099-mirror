@@ -149,10 +149,11 @@ class DrawElement:
             )
     
     # added food_color as a parameter here
-    def draw_food(self, board_view, food, food_color):
-        inset = 2 * Layout.FOOD_INSET
-        rect = board_view.cell_rect(food.getFood()).inflate(-inset, -inset)
-        # added argument for food color here
+    def draw_food(self, board_view, food, food_color, rect=None):          #modified to draw food without the game board
+        if rect is None:
+            inset = 2 * Layout.FOOD_INSET
+            rect = board_view.cell_rect(food.getFood()).inflate(-inset, -inset)
+            # added argument for food color here
         pygame.draw.ellipse(self.screen, food_color, rect)
 
     def draw_powers(self, board_view, powers):
@@ -182,5 +183,14 @@ class DrawElement:
         for index, (text, color) in enumerate(lines):
             self.screen.blit(font.render(text, True, color),
                              (pannal_x + 4, 21 + (index * 16)))
-
-        
+        food_types = (
+            (Colors.SCORE_1_FOOD, 1),
+            (Colors.SCORE_3_FOOD, 3),
+            (Colors.SCORE_5_FOOD, 5)
+        )
+        food_y = 200 + len(lines)*16
+        for index, ( food_color, points ) in enumerate(food_types):
+            y = food_y +  index*18
+            self.draw_food(None,None,food_color, pygame.Rect(pannal_x + 4, y , 12 , 12))
+            self.screen.blit(font.render(f"+{points} POINTS", True, Colors.QUIT_TEXT), 
+                             (pannal_x + 22, y+2))
