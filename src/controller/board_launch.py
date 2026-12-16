@@ -5,7 +5,7 @@ from src.view.draw_element import DrawElement
 from src.model.update_cycle import UpdateCycle
 from src.controller.key_input import KeyInput
 from src.model.food import Food
-from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_itself
+from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_itself, softwall_warp
 from src.model.scoreboard_file import score_storage
 from src.view.end_screen_input import end_input_screen
 from src.view import ui_style
@@ -43,6 +43,7 @@ def main(screen=None, selected_skin = None, key_binding= None):
     # if key_binding is None: key_binding = key_binding()    
 
     score = 0
+    softwalls = True
 
     pygame.display.set_caption("Snake - Board demo")
     clock = pygame.time.Clock()
@@ -92,9 +93,14 @@ def main(screen=None, selected_skin = None, key_binding= None):
             
             """all collision calls"""
             if hits_border(draw.players.get_player1().get_snake().get_head(), draw.get_board()):
-                game_over = True
-                break
-
+                if softwalls:
+                    temp_snakehead = softwall_warp(draw.players.get_player1().get_snake().get_head(),
+                                  draw.players.get_player1().get_snake().get_direction(),
+                                  ui_style.Layout.BOARD_COLUMNS, ui_style.Layout.BOARD_ROWS)
+                    draw.players.get_player1().get_snake().set_head(temp_snakehead[0], temp_snakehead[1])
+                if not softwalls:
+                    game_over = True
+                    break
             if snake_hits_itself(draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body()):
                 game_over = True
                 break
