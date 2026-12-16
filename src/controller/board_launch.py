@@ -10,6 +10,7 @@ from src.model.scoreboard_file import score_storage
 from src.view.end_screen_input import end_input_screen
 from src.view import ui_style
 from src.controller.key_bindings import key_bindings
+from src.model.powerups import Powerups
 
 
 
@@ -57,6 +58,10 @@ def main(screen=None, selected_skin = None, key_binding= None):
     free_spot = find_free_spot(draw.get_board(), draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body())
     food = Food(free_spot[0], free_spot[1])
     update.update(update.get_interval())
+
+    powers = Powerups(free_spot[0], free_spot[1])
+    update.update(update.get_interval())
+
 
     running = True
     game_over = False
