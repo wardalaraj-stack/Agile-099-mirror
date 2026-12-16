@@ -7,7 +7,7 @@ from src.view.draw_element import DrawElement
 from src.model.update_cycle import UpdateCycle
 from src.controller.key_input import KeyInput
 from src.model.food import Food
-from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_itself, softwall_warp, power_collision, snake_hits_other_snake
+from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_body, softwall_warp, power_collision
 from src.model.scoreboard_file import score_storage
 from src.view.end_screen_input import end_input_screen
 from src.view import ui_style
@@ -36,7 +36,7 @@ def draw_body(surface, board_view, position):
     DrawElement(surface).draw_body(board_view, position)
 
 
-def main(screen=None, selected_skin = None, key_binding= None):
+def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding= None):
     if screen is None:
         pygame.init()
     #nned to add the ingame window size here 
@@ -49,15 +49,15 @@ def main(screen=None, selected_skin = None, key_binding= None):
     # loading and assigning dictionary values to sounds (not optimal for ocp)
     audio = AudioManager()
 
-    audio.load_sound("double_lenght_powerup", "assets/sounds/double_lenght_powerup.wav")
-    audio.load_sound("ghost_snake_powerup", "assets/sounds/ghost_snake_powerup.wav")
-    audio.load_sound("golden_apple_powerup", "assets/sounds/golden_apple_powerup.wav")
-    audio.load_sound("minus_length_debuff", "assets/sounds/minus_length_debuff.wav")
-    audio.load_sound("minus_score_debuff", "assets/sounds/minus_score_debuff.wav")    
+    audio.load_sound("double_lenght_powerup", "School/Agile/Snake_GitLab/agile-099/assets/sounds/double_lenght_powerup.wav")
+    audio.load_sound("ghost_snake_powerup", "School/Agile/Snake_GitLab/agile-099/assets/sounds/ghost_snake_powerup.wav")
+    audio.load_sound("golden_apple_powerup", "School/Agile/Snake_GitLab/agile-099/assets/sounds/golden_apple_powerup.wav")
+    audio.load_sound("minus_length_debuff", "School/Agile/Snake_GitLab/agile-099/assets/sounds/minus_length_debuff.wav")
+    audio.load_sound("minus_score_debuff", "School/Agile/Snake_GitLab/agile-099/assets/sounds/minus_score_debuff.wav")    
     # Load food consumption sound.
-    audio.load_sound("food", "assets/sounds/food.wav")
-    audio.load_sound("collision", "assets/sounds/collision.wav")
-    audio.load_sound("end_screen", "assets/sounds/end_screen.wav")
+    audio.load_sound("food", "School/Agile/Snake_GitLab/agile-099/assets/sounds/food.wav")
+    audio.load_sound("collision", "School/Agile/Snake_GitLab/agile-099/assets/sounds/collision.wav")
+    audio.load_sound("end_screen", "School/Agile/Snake_GitLab/agile-099/assets/sounds/end_screen.wav")
     powerup_sounds = {
         0: "golden_apple_powerup",
         1: "ghost_snake_powerup",
@@ -69,7 +69,7 @@ def main(screen=None, selected_skin = None, key_binding= None):
     
     score = 0
     softwalls = True
-    multiplayer = False
+    multiplayer = True
     if multiplayer:
         numberOfPlayers = 2
     if not multiplayer:
@@ -84,9 +84,10 @@ def main(screen=None, selected_skin = None, key_binding= None):
     draw = DrawGame(screen)
     food = Food()
     powers = Powerups()
-    for i in range(numberOfPlayers):
-        if selected_skin is not None:
-            draw.players.get_players()[i].change_colour(selected_skin)
+    if selected_skin1 is not None:
+        draw.players.get_player1().change_colour(selected_skin1)
+    if selected_skin2 is not None:
+        draw.players.get_player2().change_colour(selected_skin2)
     
     #Food Logic
     for i in range(numberOfPlayers):
@@ -119,9 +120,12 @@ def main(screen=None, selected_skin = None, key_binding= None):
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
                     running = False
+                    if not multiplayer:
+                        game_over = True
                     break
 
             key_input1.set_direction(event)
+            key_input2.set_direction(event)
 
         if not running:
             break
@@ -132,8 +136,8 @@ def main(screen=None, selected_skin = None, key_binding= None):
         clock.tick(60)
         
         if update.update(10):
-         
-            draw.players.get_player1().get_snake().snake_update()
+            for i in range(numberOfPlayers):
+                draw.players.get_players()[i].get_snake().snake_update()
             #Food spawining Logic   
             draw.draw_food(food)
             draw.draw_powers(powers)
@@ -145,7 +149,7 @@ def main(screen=None, selected_skin = None, key_binding= None):
                                                powers.getPowerups())
                 powers.update_possition(free_spot[0], free_spot[1])
             #updated the draw all to have the savedd keybindings too 
-            draw.draw_all_but_food(score, key_binding)                 
+            draw.draw_all_but_food(score, key_binding, numberOfPlayers)                 
             pygame.display.flip()
             
             """all collision calls"""
@@ -161,17 +165,16 @@ def main(screen=None, selected_skin = None, key_binding= None):
                         audio.play("collision")
                         break
 
-            if multiplayer:
-                hitOtherSnake = snake_hits_other_snake(draw.players.get_players())
-                if hitOtherSnake != None:
-                    draw.players.get_players()[hitOtherSnake].get_snake().set_is_alive(False)
-                    audio.play("collision")
-
-            if not powers.consumedGhostMode() or not multiplayer:        
-                if snake_hits_itself(draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body()):
-                    game_over = True
-                    audio.play("collision")
-                    break
+            if not powers.consumedGhostMode():  
+                for i in range(numberOfPlayers):  
+                    for j in range(numberOfPlayers):    
+                            if snake_hits_body(draw.players.get_players()[i].get_snake().get_head(), draw.players.get_players()[j].get_snake().get_body()):                        
+                                if draw.players.get_players()[i].get_snake().get_is_alive():
+                                    audio.play("collision")
+                                    draw.players.get_players()[i].get_snake().set_is_alive(False)
+                                if not multiplayer:
+                                    game_over = True
+                                    break
 
 
             for i in range(numberOfPlayers):

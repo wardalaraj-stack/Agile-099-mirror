@@ -30,7 +30,7 @@ def main():
     pygame.display.set_caption(CAPTION)
     clock = pygame.time.Clock()
     audio = AudioManager()
-    audio.load_music("background_music", "assets/sounds/background_music.mp3")
+    audio.load_music("background_music", "School/Agile/Snake_GitLab/agile-099/assets/sounds/background_music.mp3")
     audio.play_music("background_music")
 
     current_screen = "menu"
@@ -148,7 +148,7 @@ def main():
                         current_screen = "multi_settings"
                     elif easy.contains(event.pos):
                         current_screen = "playing"
-                        board_launch.main(screen, selected_skin_p1, key_binding)
+                        board_launch.main(screen, selected_skin_p1, selected_skin_p2, key_binding)
                         scores = scoreboard_file.leader_board()
                         pygame.display.set_caption(CAPTION)
                         current_screen = "play screen"

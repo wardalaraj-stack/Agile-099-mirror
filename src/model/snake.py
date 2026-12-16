@@ -79,9 +79,10 @@ class Snake:
             self.increase_food_eaten()
 
     def snake_update(self):
-        """updates the function that need to be called whenever the snake moves"""          
-        self.snakeBodyMovement()
-        self.snake_move()     
+        """updates the function that need to be called whenever the snake moves""" 
+        if self.get_is_alive():         
+            self.snakeBodyMovement()
+            self.snake_move()     
 
     def snake_move(self):
         if self.get_is_alive():
