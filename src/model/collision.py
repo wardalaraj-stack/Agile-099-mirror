@@ -19,6 +19,12 @@ def food_collision(foodPos, snakeHead):
         return True
     else:
         return False
+    
+def power_collision(powerPos, snakeHead):
+    if(powerPos == snakeHead):
+        return True
+    else:
+        return False
 
 def hits_obstacle(next_head, obstacles):
     #futer collision with obstical 
