@@ -57,7 +57,7 @@ def main(screen=None, selected_skin = None, key_binding= None):
     # Load food consumption sound.
     audio.load_sound("food", "assets/sounds/food.wav")
     audio.load_sound("collision", "assets/sounds/collision.wav")
-
+    audio.load_sound("end_screen", "assets/sounds/end_screen.wav")
     powerup_sounds = {
         0: "golden_apple_powerup",
         1: "ghost_snake_powerup",
@@ -68,7 +68,7 @@ def main(screen=None, selected_skin = None, key_binding= None):
 
     
     score = 0
-    softwalls = True
+    softwalls = True  # Set to True to enable soft walls, False for hard walls.
 
     pygame.display.set_caption("Snake - Board demo")
     clock = pygame.time.Clock()
@@ -187,7 +187,7 @@ def main(screen=None, selected_skin = None, key_binding= None):
                 
     if game_over:
         screen = pygame.display.set_mode(( ui_style.Layout.NORMAL_GAME_WINDOW_WIDTH , ui_style.Layout.GAME_WINDOW_HIGHT))
-        name = end_input_screen(draw.screen, clock, score)
+        name = end_input_screen(draw.screen, clock, score, audio=audio)
         if name is not None:
             score_storage(name, score)
 
