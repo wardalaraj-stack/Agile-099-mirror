@@ -44,7 +44,7 @@ class NameInput:
         return None
     
 
-def end_input_screen(screen, clock, score, message="Game Over"):
+def end_input_screen(screen, clock, score, message="Game Over", audio=None):
     """Show the result and collect a player name, or None when skipped."""
     # Originally end_screen() from end_screen.py
 
@@ -72,7 +72,9 @@ def end_input_screen(screen, clock, score, message="Game Over"):
         ),
     )
     pygame.display.flip()
-
+    if audio is not None:
+        audio.play("end_screen")
+        
     player = NameInput()
     font = Fonts.get(Fonts.END_SCREEN_INPUT_SIZE)
     center_x = screen.get_width() // 2
@@ -142,7 +144,7 @@ def end_input_screen(screen, clock, score, message="Game Over"):
     return name
 
 
-def multiplayer_end_screen(screen, clock, winner):
+def multiplayer_end_screen(screen, clock, winner, audio=None):
 
     # Choose the result message.
     if winner == 1:
@@ -190,6 +192,8 @@ def multiplayer_end_screen(screen, clock, winner):
 
     # Show everything on the screen.
     pygame.display.flip()
+    if audio is not None:
+        audio.play("end_screen")
 
     # Wait for the player.
     while True:
