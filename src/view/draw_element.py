@@ -158,7 +158,7 @@ class DrawElement:
     def draw_powers(self, board_view, powers):
         inset = 2 * Layout.POWER_BASIC
         rect = board_view.cell_rect(powers.getPowerups()).inflate(-inset, -inset)
-        pygame.draw.ellipse(self.screen, Colors.POWERS, rect)
+        pygame.draw.ellipse(self.screen, powers.getColor(), rect)
 
 
     def draw_sidepannal (self, score, key_binding):
