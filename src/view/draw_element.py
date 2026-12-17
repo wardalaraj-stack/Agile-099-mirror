@@ -154,6 +154,11 @@ class DrawElement:
             inset = 2 * Layout.FOOD_INSET
             rect = board_view.cell_rect(food.getFood()).inflate(-inset, -inset)
             # added argument for food color here
+    def draw_food(self, board_view, food, food_color, rect=None):          #modified to draw food without the game board
+        if rect is None:
+            inset = 2 * Layout.FOOD_INSET
+            rect = board_view.cell_rect(food.getFood()).inflate(-inset, -inset)
+            # added argument for food color here
         pygame.draw.ellipse(self.screen, food_color, rect)
 
     def draw_powers(self, board_view, powers, rect=None, power_color=None): #modified to draw food without the game board
