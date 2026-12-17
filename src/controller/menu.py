@@ -4,6 +4,7 @@ from src.view.ui_style import Colors
 from src.model import scoreboard_file
 from src.controller import board_launch
 from src.controller.key_bindings import key_bindings
+from src.view.audio_manager import AudioManager
 from src.view.menu_view import (
     create_settings_sliders,
     draw_menu,
@@ -26,9 +27,11 @@ def main():
     height = 680
 
     screen = pygame.display.set_mode((width, height))
-
     pygame.display.set_caption(CAPTION)
     clock = pygame.time.Clock()
+    audio = AudioManager()
+    audio.load_music("background_music", "assets/sounds/background_music.mp3")
+    audio.play_music("background_music")
 
     current_screen = "menu"
     scores = scoreboard_file.leader_board()
@@ -39,7 +42,7 @@ def main():
     key_binding = key_bindings()
     waiting = None
     unbound_key_message = ""
-
+    
     """This is an absoulut nightmear !!!! we need to fis this nested things"""
     while current_screen != "quit":
         if current_screen == "menu":
