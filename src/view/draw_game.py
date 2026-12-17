@@ -84,7 +84,8 @@ class DrawGame:
         self.elements.draw_body(view, position)
 
     def draw_food(self, food):
-        self.elements.draw_food(self.board_view, food)
+        # added food color as an argument here
+        self.elements.draw_food(self.board_view, food, food.getColor())
 
     def draw_powers(self, powers):
         self.elements.draw_powers(self.board_view, powers)

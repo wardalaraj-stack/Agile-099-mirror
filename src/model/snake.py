@@ -9,7 +9,7 @@ class Snake:
         self.__direction = (1, 0)
         self.__color = colour
         self.__snake_speed = 6
-        self.__startingBodyLenght = 3
+        self.__startingBodyLenght = 2
         self.__foodEaten = 0
         self.spawnBody()
 
@@ -60,8 +60,16 @@ class Snake:
             """removes the last piece of the snake to mimic it moving along"""
             return self.__body.pop(len(self.get_body())-1)
 
+    def cut_snake_in_half(self):
+        self.__body = self.get_body()[0: (len(self.get_body()) + self.get_starting_lenght())//2]
+        self.__foodEaten = (self.__foodEaten//2) -1
+
     def increase_food_eaten(self):
         self.__foodEaten += 1
+
+    def double_lenght(self):
+        for i in range(self.get_starting_lenght() + self.get_food_eaten()):
+            self.increase_food_eaten()
 
     def snake_update(self):
         """updates the function that need to be called whenever the snake moves"""          
@@ -73,7 +81,7 @@ class Snake:
 
     def snakeBodyMovement(self):
         """moves the entire snake"""
-        for i in (range(self.get_food_eaten() + self.get_starting_lenght(), -1, -1)):
+        for i in range(len(self.get_body()), -1, -1):
             if not(i == 0):
                 self.set_body(i, self.get_body()[i-1][0], self.get_body()[i-1][1])
                 continue

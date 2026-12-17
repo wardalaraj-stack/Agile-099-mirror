@@ -5,12 +5,13 @@ from src.view.draw_element import DrawElement
 from src.model.update_cycle import UpdateCycle
 from src.controller.key_input import KeyInput
 from src.model.food import Food
-from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_itself, softwall_warp
+from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_itself, softwall_warp, power_collision
 from src.model.scoreboard_file import score_storage
 from src.view.end_screen_input import end_input_screen
 from src.view import ui_style
 from src.controller.key_bindings import key_bindings
 from src.model.powerups import Powerups
+from src.view.audio_manager import AudioManager
 
 
 
@@ -41,8 +42,26 @@ def main(screen=None, selected_skin = None, key_binding= None):
         screen = pygame.display.set_mode((ui_style.Layout.GAME_WINDOW_WIDTH, ui_style.Layout.GAME_WINDOW_HIGHT))
 
     #do i need to connect the key binidng too ?? will see
-    # if key_binding is None: key_binding = key_binding()    
+    # if key_binding is None: key_binding = key_binding()   
 
+    # loading and assigning dictionary values to sounds (not optimal for ocp)
+    audio = AudioManager()
+
+    audio.load_sound("double_lenght_powerup", "assets/sounds/double_lenght_powerup.wav")
+    audio.load_sound("ghost_snake_powerup", "assets/sounds/ghost_snake_powerup.wav")
+    audio.load_sound("golden_apple_powerup", "assets/sounds/golden_apple_powerup.wav")
+    audio.load_sound("minus_length_debuff", "assets/sounds/minus_length_debuff.wav")
+    audio.load_sound("minus_score_debuff", "assets/sounds/minus_score_debuff.wav")    
+
+    powerup_sounds = {
+        0: "golden_apple_powerup",
+        1: "ghost_snake_powerup",
+        2: "minus_score_debuff",
+        3: "minus_length_debuff",
+        4: "double_lenght_powerup",
+    }
+
+    
     score = 0
     softwalls = True
 
@@ -52,16 +71,26 @@ def main(screen=None, selected_skin = None, key_binding= None):
     key_input = KeyInput(key_binding, "p1")
     update = UpdateCycle()
     draw = DrawGame(screen)
+    food = Food()
+    powers = Powerups()
     if selected_skin is not None:
         draw.players.get_player1().change_colour(selected_skin)
     
     #Food Logic
-    free_spot = find_free_spot(draw.get_board(), draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body())
-    food = Food(free_spot[0], free_spot[1])
+    free_spot = find_free_spot(draw.get_board(), 
+                               draw.players.get_player1().get_snake().get_head(), 
+                               draw.players.get_player1().get_snake().get_body(), 
+                               food.getFood(), 
+                               powers.getPowerups())
+    food.newFood(free_spot[0], free_spot[1])
     update.update(update.get_interval())
     #PowerUp logic?
-    powers = Powerups(free_spot[0], free_spot[1])
-    update.update(update.get_interval())
+    free_spot = find_free_spot(draw.get_board(), 
+                               draw.players.get_player1().get_snake().get_head(), 
+                               draw.players.get_player1().get_snake().get_body(), 
+                               food.getFood(), 
+                               powers.getPowerups())
+    powers.newPowerups(free_spot[0], free_spot[1])
 
 
     running = True
@@ -93,6 +122,12 @@ def main(screen=None, selected_skin = None, key_binding= None):
             #Food spawining Logic   
             draw.draw_food(food)
             draw.draw_powers(powers)
+            free_spot = find_free_spot(draw.get_board(), 
+                                           draw.players.get_player1().get_snake().get_head(), 
+                                           draw.players.get_player1().get_snake().get_body(), 
+                                           food.getFood(), 
+                                           powers.getPowerups())
+            powers.update_possition(free_spot[0], free_spot[1])
             #updated the draw all to have the savedd keybindings too 
             draw.draw_all_but_food(score, key_binding)                 
             pygame.display.flip()
@@ -107,16 +142,40 @@ def main(screen=None, selected_skin = None, key_binding= None):
                 if not softwalls:
                     game_over = True
                     break
-            if snake_hits_itself(draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body()):
-                game_over = True
-                break
+
+            if not powers.consumedGhostMode():        
+                if snake_hits_itself(draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body()):
+                    game_over = True
+                    break
+
+
 
             if food_collision(food.getFood(), draw.players.get_player1().get_snake().get_head()):
                 draw.players.get_player1().get_snake().increase_food_eaten()
-                free_spot = find_free_spot(draw.get_board(), draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body())
+                free_spot = find_free_spot(draw.get_board(), 
+                               draw.players.get_player1().get_snake().get_head(), 
+                               draw.players.get_player1().get_snake().get_body(), 
+                               food.getFood(), 
+                               powers.getPowerups())
+                # changed score logic here for fetching from food instead
+                score += food.getScore()
                 food.newFood(free_spot[0], free_spot[1])
-                score += 5
 
+            if power_collision(powers.getPowerups(), draw.players.get_player1().get_snake().get_head()):
+                audio.play(powerup_sounds[powers.powerIndex])
+                powers.activePower(True)
+                powers.newPowerups(-100,-100)
+            if powers.consumedGoldenApple():
+                score += 50
+            if powers.consumedMinusScore():
+                score -=10
+            if powers.consumedMinusLen():
+                draw.players.get_player1().get_snake().cut_snake_in_half()
+            if powers.consumedDoubleLen():                
+                draw.players.get_player1().get_snake().double_lenght()          
+
+                
+                
     if game_over:
         screen = pygame.display.set_mode(( ui_style.Layout.NORMAL_GAME_WINDOW_WIDTH , ui_style.Layout.GAME_WINDOW_HIGHT))
         name = end_input_screen(draw.screen, clock, score)

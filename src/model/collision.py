@@ -19,6 +19,12 @@ def food_collision(foodPos, snakeHead):
         return True
     else:
         return False
+    
+def power_collision(powerPos, snakeHead):
+    if(powerPos == snakeHead):
+        return True
+    else:
+        return False
 
 def hits_obstacle(next_head, obstacles):
     #futer collision with obstical 
@@ -47,8 +53,10 @@ def random_position(board):
     return (random.randrange(0, board.width), random.randrange(0, board.height))
 
 
-def find_free_spot(board, snake_head, snake_body):
+def find_free_spot(board, snake_head, snake_body, food, powerUp):
     occupied = [snake_head] + snake_body
+    occupied += food
+    occupied += powerUp
     position = random_position(board)
     while position_is_occupied(position, occupied):
         position = random_position(board)
