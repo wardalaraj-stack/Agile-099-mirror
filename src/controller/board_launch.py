@@ -1,3 +1,5 @@
+from email.mime import audio
+
 import pygame
 
 from src.view.draw_game import DrawGame
@@ -52,6 +54,8 @@ def main(screen=None, selected_skin = None, key_binding= None):
     audio.load_sound("golden_apple_powerup", "assets/sounds/golden_apple_powerup.wav")
     audio.load_sound("minus_length_debuff", "assets/sounds/minus_length_debuff.wav")
     audio.load_sound("minus_score_debuff", "assets/sounds/minus_score_debuff.wav")    
+    # Load food consumption sound.
+    audio.load_sound("food", "assets/sounds/food.wav")
 
     powerup_sounds = {
         0: "golden_apple_powerup",
@@ -160,6 +164,8 @@ def main(screen=None, selected_skin = None, key_binding= None):
                 # changed score logic here for fetching from food instead
                 score += food.getScore()
                 food.newFood(free_spot[0], free_spot[1])
+                # Play sound when the snake eats food.
+                audio.play("food")
 
             if power_collision(powers.getPowerups(), draw.players.get_player1().get_snake().get_head()):
                 audio.play(powerup_sounds[powers.powerIndex])
