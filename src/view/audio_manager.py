@@ -7,12 +7,13 @@ class AudioManager:
         """store loaded sounds and manage volume."""
         self.sounds = {}
         self.music = {}
-        self.volume= 0.5
-        
+        self.sound_volume= 0.5
+        self.music_volume= 0.5      #added difreen control for music and sound effects
+                
     def load_sound(self, name, file_path):
         """Load a sound file and store it in the sounds dictionary."""
         sound = pygame.mixer.Sound(file_path)
-        sound.set_volume(self.volume)
+        sound.set_volume(self.sound_volume)
         self.sounds[name] = sound
    
 
@@ -27,9 +28,9 @@ class AudioManager:
     def set_volume(self, value):
         """Set the volume for all sounds."""
         if value >= 0 and value <= 1:
-            self.volume = value
+            self.sound_volume = value
             for sound in self.sounds.values():
-                sound.set_volume(self.volume)
+                sound.set_volume(self.sound_volume)
         else:
             print("Invalid volume")
 
@@ -37,7 +38,7 @@ class AudioManager:
     def play_music(self, name):
         if name in self.music: 
             pygame.mixer.music.load(self.music[name])
-            pygame.mixer.music.set_volume(self.volume)
+            pygame.mixer.music.set_volume(self.music_volume)
             pygame.mixer.music.play(-1) # music is played in a loop
         else:
             print("Music not found")
@@ -47,7 +48,7 @@ class AudioManager:
 
     def set_music_volume(self,value):
         if value >= 0 and value <= 1:
-            self.volume = value
-            pygame.mixer.music.set_volume(self.volume)      
+            self.music_volume = value
+            pygame.mixer.music.set_volume(self.music_volume)      
         else: 
             print("Invalid volume")
