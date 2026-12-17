@@ -11,6 +11,7 @@ from src.view.end_screen_input import end_input_screen
 from src.view import ui_style
 from src.controller.key_bindings import key_bindings
 from src.model.powerups import Powerups
+from src.view.audio_manager import AudioManager
 
 
 
@@ -41,8 +42,26 @@ def main(screen=None, selected_skin = None, key_binding= None):
         screen = pygame.display.set_mode((ui_style.Layout.GAME_WINDOW_WIDTH, ui_style.Layout.GAME_WINDOW_HIGHT))
 
     #do i need to connect the key binidng too ?? will see
-    # if key_binding is None: key_binding = key_binding()    
+    # if key_binding is None: key_binding = key_binding()   
 
+    # loading and assigning dictionary values to sounds (not optimal for ocp)
+    audio = AudioManager()
+
+    audio.load_sound("double_lenght_powerup", "assets/sounds/double_lenght_powerup.wav")
+    audio.load_sound("ghost_snake_powerup", "assets/sounds/ghost_snake_powerup.wav")
+    audio.load_sound("golden_apple_powerup", "assets/sounds/golden_apple_powerup.wav")
+    audio.load_sound("minus_length_debuff", "assets/sounds/minus_length_debuff.wav")
+    audio.load_sound("minus_score_debuff", "assets/sounds/minus_score_debuff.wav")    
+
+    powerup_sounds = {
+        0: "golden_apple_powerup",
+        1: "ghost_snake_powerup",
+        2: "minus_score_debuff",
+        3: "minus_length_debuff",
+        4: "double_lenght_powerup",
+    }
+
+    
     score = 0
     softwalls = True
 
@@ -143,6 +162,7 @@ def main(screen=None, selected_skin = None, key_binding= None):
                 food.newFood(free_spot[0], free_spot[1])
 
             if power_collision(powers.getPowerups(), draw.players.get_player1().get_snake().get_head()):
+                audio.play(powerup_sounds[powers.powerIndex])
                 powers.activePower(True)
                 powers.newPowerups(-100,-100)
             if powers.consumedGoldenApple():
