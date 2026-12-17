@@ -56,6 +56,7 @@ def main(screen=None, selected_skin = None, key_binding= None):
     audio.load_sound("minus_score_debuff", "assets/sounds/minus_score_debuff.wav")    
     # Load food consumption sound.
     audio.load_sound("food", "assets/sounds/food.wav")
+    audio.load_sound("collision", "assets/sounds/collision.wav")
 
     powerup_sounds = {
         0: "golden_apple_powerup",
@@ -145,11 +146,13 @@ def main(screen=None, selected_skin = None, key_binding= None):
                     draw.players.get_player1().get_snake().set_head(temp_snakehead[0], temp_snakehead[1])
                 if not softwalls:
                     game_over = True
+                    audio.play("collision")
                     break
 
             if not powers.consumedGhostMode():        
                 if snake_hits_itself(draw.players.get_player1().get_snake().get_head(), draw.players.get_player1().get_snake().get_body()):
                     game_over = True
+                    audio.play("collision")
                     break
 
 
