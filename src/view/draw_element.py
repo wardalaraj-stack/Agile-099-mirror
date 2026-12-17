@@ -156,10 +156,13 @@ class DrawElement:
             # added argument for food color here
         pygame.draw.ellipse(self.screen, food_color, rect)
 
-    def draw_powers(self, board_view, powers):
-        inset = 2 * Layout.POWER_BASIC
-        rect = board_view.cell_rect(powers.getPowerups()).inflate(-inset, -inset)
-        pygame.draw.ellipse(self.screen, powers.getColor(), rect)
+    def draw_powers(self, board_view, powers, rect=None, power_color=None): #modified to draw food without the game board
+        if rect is None:
+            inset = 2 * Layout.POWER_BASIC
+            rect = board_view.cell_rect(powers.getPowerups()).inflate(-inset, -inset)
+            pygame.draw.ellipse(self.screen, powers.getColor(), rect)
+            return
+        pygame.draw.rect(self.screen, power_color, rect)
 
 
     def draw_sidepannal (self, score, key_binding):
@@ -194,3 +197,23 @@ class DrawElement:
             self.draw_food(None,None,food_color, pygame.Rect(pannal_x + 4, y , 12 , 12))
             self.screen.blit(font.render(f"+{points} POINTS", True, Colors.QUIT_TEXT), 
                              (pannal_x + 22, y+2))
+        power_up_types = (
+            (Colors.APPLE, "+50 SCORE"),
+            (Colors.GHOST, "GHOST"),
+            (Colors.MINSCR, "-10 SCORE"),
+            (Colors.MINLEN, "-HALF LEN"),
+            (Colors.DOUBLE, "2X LENGTH"),
+        )
+        power_up_y = food_y + len(food_types) * 18 + 18
+        for index, (power_color, description) in enumerate(power_up_types):
+            y = power_up_y + index * 18
+            self.draw_powers(
+                None,
+                None,
+                pygame.Rect(pannal_x + 4, y, 12, 12),
+                power_color,
+            )
+            self.screen.blit(
+                font.render(description, True, Colors.QUIT_TEXT),
+                (pannal_x + 22, y + 2),
+            )
