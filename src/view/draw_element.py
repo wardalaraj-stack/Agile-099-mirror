@@ -165,7 +165,7 @@ class DrawElement:
             pygame.draw.rect(self.screen, powers.getColor(), rect)        
 
 
-    def draw_sidepannal (self, score, key_binding):
+    def draw_sidepannal (self, score, key_binding,board_view):
         pannal_width = Layout.GAME_SIDEBAR_WIDTH
         pannal_x = Layout.GRID_SIZE * Layout.BOARD_OFFSET_X + (2 * Layout.GAME_SIDEBAR_PADDING)
         #pygame.draw.rect(self.screen, Colors.GAME_BACKGROUND, 
@@ -205,14 +205,16 @@ class DrawElement:
             (Colors.DOUBLE, "2X LENGTH"),
         )
         power_up_y = food_y + len(food_types) * 18 + 18
+        inset = 2 * Layout.POWER_BASIC
+        
         for index, (power_color, description) in enumerate(power_up_types):
             y = power_up_y + index * 18
-            self.draw_powers(
-                None,
-                None,
-                pygame.Rect(pannal_x + 4, y, 12, 12),
-                power_color,
-            )
+            rect = board_view.cell_rect((pannal_x + 22, y +2 ))
+            if index == 0 :
+                pygame.draw.ellipse(self.screen, power_color,pygame.Rect(pannal_x + 4, y + 2, 12 , 12))
+            else:
+                pygame.draw.rect(self.screen, power_color, pygame.Rect(pannal_x + 4, y + 2, 12 , 12))   
+                
             self.screen.blit(
                 font.render(description, True, Colors.QUIT_TEXT),
                 (pannal_x + 22, y + 2),
