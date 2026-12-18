@@ -29,6 +29,12 @@ class DrawGame:
             pygame.K_LEFT: (-1,0),
             pygame.K_RIGHT: (1,0),
         }, Colors.SKIN_DEFAULT)
+        self.players.add_players(self.random_spot[0], self.random_spot[1],{
+                    pygame.K_w: (0,-1),
+                    pygame.K_s: (0,1),
+                    pygame.K_a: (-1,0),
+                    pygame.K_d: (1,0),
+                }, Colors.SKIN_DEFAULT)
 
         # use existing window instead of creating its own
         if screen is None:

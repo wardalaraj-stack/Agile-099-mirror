@@ -42,6 +42,7 @@ def snake_hits_other_snake(list_of_players):
                 if(i != j):
                     if(list_of_players[i].get_snake().get_head() == list_of_players[j].get_snake().get_head()):
                         return i
+                    return None
 
 def softwall_warp(snakehead_possition, direction, cell_width, cell_hight):
     new_x = snakehead_possition[0] + (-1 * direction[0] * cell_width)
