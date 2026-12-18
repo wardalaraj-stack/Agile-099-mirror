@@ -2,7 +2,7 @@
 import pygame
 
 from src.view.ui_style import Colors, Fonts, Layout
-
+from src.model.powerups import Powerups
 
 class DrawElement:
     """Draws visual elements without owning the game models."""
@@ -156,12 +156,13 @@ class DrawElement:
             # added argument for food color here
         pygame.draw.ellipse(self.screen, food_color, rect)
 
-    def draw_powers(self, board_view, powers, rect=None, power_color=None): #modified to draw food without the game board
-        if rect is None:
-            inset = 2 * Layout.POWER_BASIC
-            rect = board_view.cell_rect(powers.getPowerups()).inflate(-inset, -inset)
-            power_color = powers.getColor()
-        pygame.draw.ellipse(self.screen, power_color, rect)
+    def draw_powers(self, board_view, powers):
+        inset = 2 * Layout.POWER_BASIC
+        rect = board_view.cell_rect(powers.getPowerups()).inflate(-inset, -inset)
+        if powers.getColor() == Colors.APPLE:
+            pygame.draw.ellipse(self.screen, powers.getColor(), rect)
+        else:
+            pygame.draw.rect(self.screen, powers.getColor(), rect)        
 
 
     def draw_sidepannal (self, score, key_binding):
