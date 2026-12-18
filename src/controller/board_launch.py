@@ -36,7 +36,7 @@ def draw_body(surface, board_view, position):
     DrawElement(surface).draw_body(board_view, position)
 
 
-def main(screen=None, selected_skin = None, key_binding= None):
+def main(screen=None, selected_skin = None, key_binding= None, audio=None):
     if screen is None:
         pygame.init()
     #nned to add the ingame window size here 
@@ -47,7 +47,8 @@ def main(screen=None, selected_skin = None, key_binding= None):
     # if key_binding is None: key_binding = key_binding()   
 
     # loading and assigning dictionary values to sounds (not optimal for ocp)
-    audio = AudioManager()
+    if audio is None:           #make sure audio doesnot crash the constructor
+        audio = AudioManager()
 
     audio.load_sound("double_lenght_powerup", "assets/sounds/double_lenght_powerup.wav")
     audio.load_sound("ghost_snake_powerup", "assets/sounds/ghost_snake_powerup.wav")
