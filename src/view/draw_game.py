@@ -97,8 +97,8 @@ class DrawGame:
         )
 
     
-    def draw_all_but_food(self, score, key_binding):
+    def draw_all_but_food(self, score, key_binding ):
         """calls all draw functions that need to be updated when the snake moves"""
         self.draw_snake()
         #added the sidpanal and argumanet for keyinput
-        self.elements.draw_sidepannal(score, key_binding)
+        self.elements.draw_sidepannal(score, key_binding, self.board_view)
