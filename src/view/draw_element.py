@@ -2,7 +2,7 @@
 import pygame
 
 from src.view.ui_style import Colors, Fonts, Layout
-
+from src.model.powerups import Powerups
 
 class DrawElement:
     """Draws visual elements without owning the game models."""
@@ -158,7 +158,10 @@ class DrawElement:
     def draw_powers(self, board_view, powers):
         inset = 2 * Layout.POWER_BASIC
         rect = board_view.cell_rect(powers.getPowerups()).inflate(-inset, -inset)
-        pygame.draw.ellipse(self.screen, powers.getColor(), rect)
+        if powers.getColor() == Colors.APPLE:
+            pygame.draw.ellipse(self.screen, powers.getColor(), rect)
+        else:
+            pygame.draw.rect(self.screen, powers.getColor(), rect)        
 
 
     def draw_sidepannal (self, score, key_binding):
