@@ -5,7 +5,7 @@ def position_is_occupied(position, occupied_positions):
     return position in occupied_positions
 
 
-def snake_hits_itself(head, body):
+def snake_hits_body(head, body):
     collided = False
     for i in range(len(body)-1):
         if i != 0:
@@ -29,19 +29,6 @@ def power_collision(powerPos, snakeHead):
 def hits_obstacle(next_head, obstacles):
     #futer collision with obstical 
     return position_is_occupied(next_head, obstacles)
-
-
-def hits_snake(next_head, other_head, other_body):
-    #future collision with another player
-    return position_is_occupied(next_head, [other_head, *other_body])
-
-def snake_hits_other_snake(list_of_players):
-    if(len(list_of_players)>1):
-        for i in range(len(list_of_players)):
-            for j in range(len(list_of_players)):
-                if(i != j):
-                    if(list_of_players[i].get_snake().get_head() == list_of_players[j].get_snake().get_head()):
-                        return i
 
 def softwall_warp(snakehead_possition, direction, cell_width, cell_hight):
     new_x = snakehead_possition[0] + (-1 * direction[0] * cell_width)

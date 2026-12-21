@@ -29,6 +29,13 @@ class DrawGame:
             pygame.K_LEFT: (-1,0),
             pygame.K_RIGHT: (1,0),
         }, Colors.SKIN_DEFAULT)
+        self.random_spot = random_position(self.board)
+        self.players.add_players(self.random_spot[0], self.random_spot[1],{
+            pygame.K_w: (0,-1),
+            pygame.K_s: (0,1),
+            pygame.K_a: (-1,0),
+            pygame.K_d: (1,0),
+        }, Colors.SKIN_BLUE)
 
         # use existing window instead of creating its own
         if screen is None:
@@ -48,9 +55,10 @@ class DrawGame:
         self.screen.fill(Colors.BACKGROUND)
         self.elements.draw_board(self.board_view)
 
-    def draw_snake(self):
+    def draw_snake(self, numberOfSnakes):
         """Draw the entire snake."""
-        self.elements.draw_snake(self.board_view, self.players.get_player1().get_snake())
+        for i in range(numberOfSnakes):
+            self.elements.draw_snake(self.board_view, self.players.get_players()[i].get_snake())
 
     def draw_snake_head(
         self,
@@ -97,8 +105,8 @@ class DrawGame:
         )
 
     
-    def draw_all_but_food(self, score, key_binding ):
+    def draw_all_but_food(self, score, key_binding, numberOfSnakes):
         """calls all draw functions that need to be updated when the snake moves"""
-        self.draw_snake()
+        self.draw_snake(numberOfSnakes)
         #added the sidpanal and argumanet for keyinput
         self.elements.draw_sidepannal(score, key_binding, self.board_view)

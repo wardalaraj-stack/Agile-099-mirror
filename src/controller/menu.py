@@ -157,7 +157,7 @@ def main():
                         current_screen = "multi_settings"
                     elif easy.contains(event.pos):
                         current_screen = "playing"
-                        board_launch.main(screen, selected_skin_p1, key_binding, audio)     #added audio
+                        board_launch.main(screen, selected_skin_p1, selected_skin_p2, key_binding, audio)
                         scores = scoreboard_file.leader_board()
                         pygame.display.set_caption(CAPTION)
                         current_screen = "play screen"

@@ -9,8 +9,9 @@ class Snake:
         self.__direction = (1, 0)
         self.__color = colour
         self.__snake_speed = 6
-        self.__startingBodyLenght = 2
+        self.__startingBodyLenght = 1
         self.__foodEaten = 0
+        self.__isAlive = True
         self.spawnBody()
 
     def get_starting_lenght(self):
@@ -34,6 +35,9 @@ class Snake:
 
     def get_food_eaten(self):
         return self.__foodEaten
+
+    def get_is_alive(self):
+        return self.__isAlive
     
     def set_direction(self, x, y):
         self.__direction = (x, y)
@@ -43,6 +47,9 @@ class Snake:
 
     def set_colour(self, colour):
         self.__color = colour
+
+    def set_is_alive(self, alive):
+        self.__isAlive = alive
 
     def spawnBody(self):
         """creates the body for the snake"""
@@ -72,12 +79,14 @@ class Snake:
             self.increase_food_eaten()
 
     def snake_update(self):
-        """updates the function that need to be called whenever the snake moves"""          
-        self.snakeBodyMovement()
-        self.snake_move()     
+        """updates the function that need to be called whenever the snake moves""" 
+        if self.get_is_alive():         
+            self.snakeBodyMovement()
+            self.snake_move()     
 
-    def snake_move(self):                
-        self.set_head(self.get_head()[0] + self.get_direction()[0], self.get_head()[1] + self.get_direction()[1])
+    def snake_move(self):
+        if self.get_is_alive():
+            self.set_head(self.get_head()[0] + self.get_direction()[0], self.get_head()[1] + self.get_direction()[1])
 
     def snakeBodyMovement(self):
         """moves the entire snake"""
