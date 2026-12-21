@@ -12,7 +12,12 @@ from src.view.ui_style import Colors, Fonts, Layout
 
 FIGHT_SECONDS = 30
 HEALTH = [100,100]      #FOR BOTH PLAYERS
-
+#TIMER_TEXT_LOCATION =                  comeback for me 
+PLAYER_NAME_SIZE = 12
+PLAYER_NAME_HIGHT = 100
+EMPTY_HEALTH_BAR_COLOR = Colors.MUTED_PANEL
+CURRENT_HEALTH_BAR_COLOR = Colors.GOLD
+HEALTH_BAR_Y = 110
 
 class KnockOutView:
     """Show the screen for two played to fight each other."""
@@ -43,15 +48,54 @@ class KnockOutView:
         self.screen.blit(value, value.get_rect(location))
 
 
-    def _snake(self, color ):       # can i make the nake bounce in size if i change it here ? 
+    def _snake(self, location,  color ):       # can i make the nake bounce in size if i change it here ? 
         #snake rendering helpper
         self.board.cell_size = Layout.GRID_SIZE
         snake = Snake(3,1, color)
-        self.element.draw_snake = DrawElement.draw_snake(self.board, snake)
+        self.element.draw_snake = DrawElement.draw_snake(BoardView(self.board, offset=(location)), snake)
         
 
-    def _draw():
-        pass
+    def _draw(self, remaining_time, text_font_color, p1_color , p2_color,  ):
+        # draw screen
+        self.screen.fill(Colors.BACKGROUND)
+        
+        # get windw size 
+        width = Layout.GAME_WINDOW_WIDTH
+        hight = Layout.GAME_WINDOW_HIGHT
+        
+        # draw grid 
+        draw_menu_grid(self.screen)
+        
+        # draw timer 
+        timer_text_location = (width//2, 50) 
+        self._text(f"TIME: {remaining_time:02}", Fonts.SCOREBOARD_TITLE_FONT_SIZE , text_font_color , timer_text_location )
+        
+        # draw helth bar for each player 
+        bar_width = min(260, width //3) 
+        bar_hight = 20
+        for health, color, location_X , label in (
+            (self.health[0], p1_color, width - bar_width -50 , "PLAYER 1")
+            (self.health[1], p2_color , 50 , "PLAYER 2" )
+        ):      
+                # draw player name      
+                self._text(label, PLAYER_NAME_SIZE , ((location_X + bar_width) //2, PLAYER_NAME_HIGHT))
+                #EMPYU HELTH BAR
+                pygame.draw.rect(self.screen, EMPTY_HEALTH_BAR_COLOR , (location_X, HEALTH_BAR_Y, bar_width, bar_hight))
+                #draw cutrent health
+                pygame.draw.rect(self.screen, CURRENT_HEALTH_BAR_COLOR, (location_X, HEALTH_BAR_Y, bar_width*health//100 ,bar_hight))
+
+        
+        # draw players snake 
+        self._snake((width - 80, hight // 2),p1_color)
+        self._snake((80, hight // 2), p2_color)
+
+        # draw instructions 
+        # show bonded key
+        instuctions_location = (width //2 , hight - 50)
+        fight_key = f"P1: {self.p1_key.upper()} | P2: {self.p2_key.upper()} " 
+        self._text(f"PRESS {fight_key} AS FAST AS YOU CAN", Fonts.MENU_CREDIT_SIZE, text_font_color, instuctions_location)     #FIGHT_KEY1 ??
+
+
 
     def fight():
         pass
