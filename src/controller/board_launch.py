@@ -36,7 +36,7 @@ def draw_body(surface, board_view, position):
     DrawElement(surface).draw_body(board_view, position)
 
 
-def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding= None):
+def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding= None, audio=None):
     if screen is None:
         pygame.init()
     #nned to add the ingame window size here 
@@ -47,17 +47,18 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
     # if key_binding is None: key_binding = key_binding()   
 
     # loading and assigning dictionary values to sounds (not optimal for ocp)
-    audio = AudioManager()
+    if audio is None:           #make sure audio doesnot crash the constructor
+        audio = AudioManager()
 
-    audio.load_sound("double_lenght_powerup", "School/Agile/Snake_GitLab/agile-099/assets/sounds/double_lenght_powerup.wav")
-    audio.load_sound("ghost_snake_powerup", "School/Agile/Snake_GitLab/agile-099/assets/sounds/ghost_snake_powerup.wav")
-    audio.load_sound("golden_apple_powerup", "School/Agile/Snake_GitLab/agile-099/assets/sounds/golden_apple_powerup.wav")
-    audio.load_sound("minus_length_debuff", "School/Agile/Snake_GitLab/agile-099/assets/sounds/minus_length_debuff.wav")
-    audio.load_sound("minus_score_debuff", "School/Agile/Snake_GitLab/agile-099/assets/sounds/minus_score_debuff.wav")    
+    audio.load_sound("double_lenght_powerup", "assets/sounds/double_lenght_powerup.wav")
+    audio.load_sound("ghost_snake_powerup", "assets/sounds/ghost_snake_powerup.wav")
+    audio.load_sound("golden_apple_powerup", "assets/sounds/golden_apple_powerup.wav")
+    audio.load_sound("minus_length_debuff", "assets/sounds/minus_length_debuff.wav")
+    audio.load_sound("minus_score_debuff", "assets/sounds/minus_score_debuff.wav")    
     # Load food consumption sound.
-    audio.load_sound("food", "School/Agile/Snake_GitLab/agile-099/assets/sounds/food.wav")
-    audio.load_sound("collision", "School/Agile/Snake_GitLab/agile-099/assets/sounds/collision.wav")
-    audio.load_sound("end_screen", "School/Agile/Snake_GitLab/agile-099/assets/sounds/end_screen.wav")
+    audio.load_sound("food", "assets/sounds/food.wav")
+    audio.load_sound("collision", "assets/sounds/collision.wav")
+    audio.load_sound("end_screen", "assets/sounds/end_screen.wav")
     powerup_sounds = {
         0: "golden_apple_powerup",
         1: "ghost_snake_powerup",

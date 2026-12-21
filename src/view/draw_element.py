@@ -2,7 +2,7 @@
 import pygame
 
 from src.view.ui_style import Colors, Fonts, Layout
-
+from src.model.powerups import Powerups
 
 class DrawElement:
     """Draws visual elements without owning the game models."""
@@ -149,19 +149,23 @@ class DrawElement:
             )
     
     # added food_color as a parameter here
-    def draw_food(self, board_view, food, food_color):
-        inset = 2 * Layout.FOOD_INSET
-        rect = board_view.cell_rect(food.getFood()).inflate(-inset, -inset)
-        # added argument for food color here
+    def draw_food(self, board_view, food, food_color, rect=None):          #modified to draw food without the game board
+        if rect is None:
+            inset = 2 * Layout.FOOD_INSET
+            rect = board_view.cell_rect(food.getFood()).inflate(-inset, -inset)
+            # added argument for food color here
         pygame.draw.ellipse(self.screen, food_color, rect)
 
     def draw_powers(self, board_view, powers):
         inset = 2 * Layout.POWER_BASIC
         rect = board_view.cell_rect(powers.getPowerups()).inflate(-inset, -inset)
-        pygame.draw.ellipse(self.screen, powers.getColor(), rect)
+        if powers.getColor() == Colors.APPLE:
+            pygame.draw.ellipse(self.screen, powers.getColor(), rect)
+        else:
+            pygame.draw.rect(self.screen, powers.getColor(), rect)        
 
 
-    def draw_sidepannal (self, score, key_binding):
+    def draw_sidepannal (self, score, key_binding,board_view):
         pannal_width = Layout.GAME_SIDEBAR_WIDTH
         pannal_x = Layout.GRID_SIZE * Layout.BOARD_OFFSET_X + (2 * Layout.GAME_SIDEBAR_PADDING)
         #pygame.draw.rect(self.screen, Colors.GAME_BACKGROUND, 
@@ -182,5 +186,36 @@ class DrawElement:
         for index, (text, color) in enumerate(lines):
             self.screen.blit(font.render(text, True, color),
                              (pannal_x + 4, 21 + (index * 16)))
-
+        food_types = (
+            (Colors.SCORE_1_FOOD, 1),
+            (Colors.SCORE_3_FOOD, 3),
+            (Colors.SCORE_5_FOOD, 5)
+        )
+        food_y = 200 + len(lines)*16
+        for index, ( food_color, points ) in enumerate(food_types):
+            y = food_y +  index*18
+            self.draw_food(None,None,food_color, pygame.Rect(pannal_x + 4, y , 12 , 12))
+            self.screen.blit(font.render(f"+{points} POINTS", True, Colors.QUIT_TEXT), 
+                             (pannal_x + 22, y+2))
+        power_up_types = (
+            (Colors.APPLE, "+50 SCORE"),
+            (Colors.GHOST, "GHOST"),
+            (Colors.MINSCR, "-10 SCORE"),
+            (Colors.MINLEN, "-HALF LEN"),
+            (Colors.DOUBLE, "2X LENGTH"),
+        )
+        power_up_y = food_y + len(food_types) * 18 + 18
+        inset = 2 * Layout.POWER_BASIC
         
+        for index, (power_color, description) in enumerate(power_up_types):
+            y = power_up_y + index * 18
+            rect = board_view.cell_rect((pannal_x + 22, y +2 ))
+            if index == 0 :
+                pygame.draw.ellipse(self.screen, power_color,pygame.Rect(pannal_x + 4, y + 2, 12 , 12))
+            else:
+                pygame.draw.rect(self.screen, power_color, pygame.Rect(pannal_x + 4, y + 2, 12 , 12))   
+                
+            self.screen.blit(
+                font.render(description, True, Colors.QUIT_TEXT),
+                (pannal_x + 22, y + 2),
+            )

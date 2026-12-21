@@ -128,13 +128,7 @@ def draw_snake_preview(screen, selected_skin = None):
 
     elements = DrawElement(screen)
     elements.draw_snake(board_view, snake)
-    elements.draw_powers(board_view, 
-        Powerups(
-            ui_style.Layout.MENU_PREVIEW_POWERS_X,
-            ui_style.Layout.MENU_PREVIEW_POWERS_Y
-        )                 
-    )
-
+    
     elements.draw_food(
         board_view,
         Food(

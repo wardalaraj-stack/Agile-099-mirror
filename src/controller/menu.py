@@ -30,12 +30,19 @@ def main():
     pygame.display.set_caption(CAPTION)
     clock = pygame.time.Clock()
     audio = AudioManager()
-    audio.load_music("background_music", "School/Agile/Snake_GitLab/agile-099/assets/sounds/background_music.mp3")
+    
+    #connecting sliders to sfx volum
+    settings_sliders = create_settings_sliders(screen)
+    music_slider, sound_slider = settings_sliders
+    audio.set_music_volume(music_slider.value)
+    audio.set_volume(sound_slider.value)
+    
+    audio.load_music("background_music", "assets/sounds/background_music.mp3")
     audio.play_music("background_music")
 
     current_screen = "menu"
     scores = scoreboard_file.leader_board()
-    settings_sliders = create_settings_sliders(screen)
+
     # Set different default colors for both players.
     selected_skin_p1 = Colors.SKIN_DEFAULT
     selected_skin_p2 = Colors.SKIN_BLUE
@@ -76,8 +83,10 @@ def main():
                 button.handle_event(event)
 
             if current_screen == "settings":
-                for slider in settings_sliders:
-                    slider.handle_event(event)
+                if music_slider.handle_event(event):
+                    audio.set_music_volume(music_slider.value)
+                if sound_slider.handle_event(event):
+                    audio.set_volume(sound_slider.value)
 
             if event.type == pygame.QUIT:
                 current_screen = "quit"
@@ -148,7 +157,7 @@ def main():
                         current_screen = "multi_settings"
                     elif easy.contains(event.pos):
                         current_screen = "playing"
-                        board_launch.main(screen, selected_skin_p1, selected_skin_p2, key_binding)
+                        board_launch.main(screen, selected_skin_p1, selected_skin_p2, key_binding, audio)
                         scores = scoreboard_file.leader_board()
                         pygame.display.set_caption(CAPTION)
                         current_screen = "play screen"

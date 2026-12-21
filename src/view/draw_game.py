@@ -109,4 +109,4 @@ class DrawGame:
         """calls all draw functions that need to be updated when the snake moves"""
         self.draw_snake(numberOfSnakes)
         #added the sidpanal and argumanet for keyinput
-        self.elements.draw_sidepannal(score, key_binding)
+        self.elements.draw_sidepannal(score, key_binding, self.board_view)
