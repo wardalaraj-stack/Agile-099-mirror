@@ -37,7 +37,7 @@ def draw_body(surface, board_view, position):
     DrawElement(surface).draw_body(board_view, position)
 
 
-def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding= None, audio=None):
+def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding= None, audio=None, hard_on=False):
     if screen is None:
         pygame.init()
     #nned to add the ingame window size here 
@@ -71,6 +71,11 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
     
     score = 0
     softwalls = True
+    
+    # put hard mode stuff here. obstacles is further down
+    if hard_on:
+        softwalls = False
+
     multiplayer = False
     if multiplayer:
         numberOfPlayers = 2
@@ -86,7 +91,9 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
     draw = DrawGame(screen)
     food = Food()
     powers = Powerups()
+
     obstacle = Obstacle_creation()
+
     if selected_skin1 is not None:
         draw.players.get_player1().change_colour(selected_skin1)
     if selected_skin2 is not None:
@@ -118,7 +125,10 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
                                    food.getFood(), 
                                    powers.getPowerups(),
                                    obstacle.get_obstacles())
-        obstacle.new_obstacles(free_spot[0], free_spot[1])    
+
+        # spawn obstacles during hardest difficulty
+        if hard_on:
+            obstacle.new_obstacles(free_spot[0], free_spot[1])    
 
 
     running = True
@@ -172,7 +182,10 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
                                                powers.getPowerups(),
                                                obstacle.get_obstacles()
                                                )
-                obstacle.update_position(free_spot[0], free_spot[1])
+
+                # only update obstacles if hard is on
+                if hard_on:
+                    obstacle.update_position(free_spot[0], free_spot[1])
 
             #updated the draw all to have the savedd keybindings too 
             draw.draw_all_but_food(score, key_binding, numberOfPlayers)                 

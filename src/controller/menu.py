@@ -75,7 +75,8 @@ def main():
         #play screen
         elif current_screen == "play screen":
             buttons = draw_play_screen(screen)
-            single, easy, diff, p2, multisetting,back = buttons[0:]
+            # changed diff to difficult
+            single, easy, difficult, p2, multisetting,back = buttons[0:]
             active_buttons = buttons
 
         for event in pygame.event.get():
@@ -155,9 +156,20 @@ def main():
                         current_screen = "menu"
                     elif multisetting.contains(event.pos):
                         current_screen = "multi_settings"
+
+                    # difficulty: normal
                     elif easy.contains(event.pos):
                         current_screen = "playing"
                         board_launch.main(screen, selected_skin_p1, selected_skin_p2, key_binding, audio)
+                        scores = scoreboard_file.leader_board()
+                        pygame.display.set_caption(CAPTION)
+                        current_screen = "play screen"
+
+                    # difficulty: hard
+                    elif difficult.contains(event.pos):
+                        hard_on = True
+                        current_screen = "playing"
+                        board_launch.main(screen, selected_skin_p1, selected_skin_p2, key_binding, audio, hard_on)
                         scores = scoreboard_file.leader_board()
                         pygame.display.set_caption(CAPTION)
                         current_screen = "play screen"
