@@ -52,6 +52,13 @@ class Colors:
     #obstacle color
     OBSTACLE = "#000000"
 
+    #knouckout colors
+    EMPTY_HEALTH_BAR_COLOR = MUTED_PANEL
+    TIMER_COLOR = GOLD
+    INSTUCTIONS_FONT_COLOR = FOOD
+
+
+
 class Fonts:
     """Creates and reuses the exact Google font used by the reference."""
 
@@ -72,6 +79,11 @@ class Fonts:
     END_SCREEN_INPUT_SIZE = 20
     GAME_HUD_SIZE = 28
     _cached_fonts = {}
+
+    #knowckout fots sizes
+    PLAYER_NAME_TEXT_SIZE = 16
+    FIGHT_TEXT_SIZE = 42
+    INSTUCTIONS_FONT_SIZE = 16
 
     @classmethod
     def get(cls, size):
@@ -227,4 +239,10 @@ class Layout:
     SMALL_MENU_PLAY_SCREEN_WIDTH = 120
     MENU_PLAY_SCREEN_BUTTON_WIDTH = MENU_BUTTON_WIDTH + 50
 
+    #knockout layout
+    PLAYER_TEXT_NAME_HIGHT = 100
+    HEALTH_BAR_Y = 110
+    SIDE_MARGIN = 50
+
+    FIGHT_SNAKE_SIZE_MULTIPLIER = 2.2
 

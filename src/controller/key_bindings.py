@@ -2,7 +2,7 @@ import pygame
 import copy
 import src.model.save_keybinds
 
-class key_bindings:
+class KeyBindings:
     Error = "You have an unbound key"
     def __init__(self):
         self.__playersdirection = {
