@@ -7,13 +7,14 @@ from src.view.draw_element import DrawElement
 from src.model.update_cycle import UpdateCycle
 from src.controller.key_input import KeyInput
 from src.model.food import Food
-from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_body, softwall_warp, power_collision
+from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_body, softwall_warp, power_collision, hits_obstacle
 from src.model.scoreboard_file import score_storage
 from src.view.end_screen_input import end_input_screen
 from src.view import ui_style
 from src.controller.key_bindings import key_bindings
 from src.model.powerups import Powerups
 from src.view.audio_manager import AudioManager
+from src.model.random_obstacles import Obstacle_creation
 
 
 
@@ -70,7 +71,7 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
     
     score = 0
     softwalls = True
-    multiplayer = True
+    multiplayer = False
     if multiplayer:
         numberOfPlayers = 2
     if not multiplayer:
@@ -85,6 +86,7 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
     draw = DrawGame(screen)
     food = Food()
     powers = Powerups()
+    obstacle = Obstacle_creation()
     if selected_skin1 is not None:
         draw.players.get_player1().change_colour(selected_skin1)
     if selected_skin2 is not None:
@@ -96,7 +98,8 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
                                    draw.players.get_players()[i].get_snake().get_head(), 
                                    draw.players.get_players()[i].get_snake().get_body(), 
                                    food.getFood(), 
-                                   powers.getPowerups())
+                                   powers.getPowerups(),
+                                   obstacle.get_obstacles())
     food.newFood(free_spot[0], free_spot[1])
     update.update(update.get_interval())
     #PowerUp logic?
@@ -105,13 +108,22 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
                                    draw.players.get_player1().get_snake().get_head(), 
                                    draw.players.get_player1().get_snake().get_body(), 
                                    food.getFood(), 
-                                   powers.getPowerups())
+                                   powers.getPowerups(),
+                                   obstacle.get_obstacles())
         powers.newPowerups(free_spot[0], free_spot[1])
+    if not multiplayer:
+        free_spot = find_free_spot(draw.get_board(), 
+                                   draw.players.get_player1().get_snake().get_head(), 
+                                   draw.players.get_player1().get_snake().get_body(), 
+                                   food.getFood(), 
+                                   powers.getPowerups(),
+                                   obstacle.get_obstacles())
+        obstacle.new_obstacles(free_spot[0], free_spot[1])    
 
 
     running = True
     game_over = False
-    while running:
+    while running and not game_over:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 if screen is not None:
@@ -142,13 +154,26 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
             #Food spawining Logic   
             draw.draw_food(food)
             draw.draw_powers(powers)
+            draw.draw_obstacle(obstacle)
             if not multiplayer:
                 free_spot = find_free_spot(draw.get_board(), 
                                                draw.players.get_player1().get_snake().get_head(), 
                                                draw.players.get_player1().get_snake().get_body(), 
                                                food.getFood(), 
-                                               powers.getPowerups())
+                                               powers.getPowerups(),
+                                               obstacle.get_obstacles()
+                                               )
                 powers.update_possition(free_spot[0], free_spot[1])
+            if not multiplayer:
+                free_spot = find_free_spot(draw.get_board(), 
+                                               draw.players.get_player1().get_snake().get_head(), 
+                                               draw.players.get_player1().get_snake().get_body(), 
+                                               food.getFood(), 
+                                               powers.getPowerups(),
+                                               obstacle.get_obstacles()
+                                               )
+                obstacle.update_position(free_spot[0], free_spot[1])
+
             #updated the draw all to have the savedd keybindings too 
             draw.draw_all_but_food(score, key_binding, numberOfPlayers)                 
             pygame.display.flip()
@@ -177,6 +202,14 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
                                     game_over = True
                                     break
 
+            for i in range(numberOfPlayers):
+                head = draw.players.get_players()[i].get_snake().get_head()
+                if hits_obstacle(head, obstacle.get_obstacles()):
+                        game_over = True
+                        audio.play("collision")
+                        break 
+            if game_over:
+                break                   
 
             for i in range(numberOfPlayers):
                 if food_collision(food.getFood(), draw.players.get_players()[i].get_snake().get_head()):
@@ -185,7 +218,8 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
                                    draw.players.get_players()[i].get_snake().get_head(), 
                                    draw.players.get_players()[i].get_snake().get_body(), 
                                    food.getFood(), 
-                                   powers.getPowerups())
+                                   powers.getPowerups(),
+                                   obstacle.get_obstacles())
                     # changed score logic here for fetching from food instead
                     if not multiplayer:
                         score += food.getScore()

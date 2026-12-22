@@ -3,6 +3,7 @@ import pygame
 
 from src.view.ui_style import Colors, Fonts, Layout
 from src.model.powerups import Powerups
+from src.model.random_obstacles import Obstacle_creation
 
 class DrawElement:
     """Draws visual elements without owning the game models."""
@@ -162,7 +163,12 @@ class DrawElement:
         if powers.getColor() == Colors.APPLE:
             pygame.draw.ellipse(self.screen, powers.getColor(), rect)
         else:
-            pygame.draw.rect(self.screen, powers.getColor(), rect)        
+            pygame.draw.rect(self.screen, powers.getColor(), rect) 
+
+    def draw_obstacle(self, board_view, obstacle, obstacle_color):
+        inset = 2 * Layout.OBSTACLE_INSET
+        rect = board_view.cell_rect(obstacle.get_obstacles()).inflate(-inset, -inset)
+        pygame.draw.rect(self.screen, obstacle_color, rect)               
 
 
     def draw_sidepannal (self, score, key_binding,board_view):

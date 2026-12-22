@@ -49,6 +49,9 @@ class Colors:
     CREDIT_COLOR = GOLD
     SCOREBOARD_HEADER = GOLD_ACCENT
 
+    #obstacle color
+    OBSTACLE = "#000000"
+
 class Fonts:
     """Creates and reuses the exact Google font used by the reference."""
 
@@ -108,6 +111,8 @@ class Layout:
     FOOD_INSET = 6
 
     POWER_BASIC = 6
+
+    OBSTACLE_INSET = 8
 
     # Snake layout measurements
     SNAKE_HEAD_INSET = 6
