@@ -11,7 +11,7 @@ from src.model.collision import find_free_spot, food_collision, hits_border, sna
 from src.model.scoreboard_file import score_storage
 from src.view.end_screen_input import end_input_screen
 from src.view import ui_style
-from src.controller.key_bindings import key_bindings
+from src.controller.key_bindings import KeyBindings
 from src.model.powerups import Powerups
 from src.view.audio_manager import AudioManager
 from src.model.random_obstacles import Obstacle_creation

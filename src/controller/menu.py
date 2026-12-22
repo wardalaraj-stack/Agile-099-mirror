@@ -3,7 +3,7 @@ import pygame
 from src.view.ui_style import Colors
 from src.model import scoreboard_file
 from src.controller import board_launch
-from src.controller.key_bindings import key_bindings
+from src.controller.key_bindings import KeyBindings
 from src.view.audio_manager import AudioManager
 from src.view.menu_view import (
     create_settings_sliders,
@@ -46,7 +46,7 @@ def main():
     # Set different default colors for both players.
     selected_skin_p1 = Colors.SKIN_DEFAULT
     selected_skin_p2 = Colors.SKIN_BLUE
-    key_binding = key_bindings()
+    key_binding = KeyBindings()
     waiting = None
     unbound_key_message = ""
     
