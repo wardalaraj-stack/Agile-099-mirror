@@ -71,7 +71,7 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
     
     score = 0
     softwalls = True
-    multiplayer = True
+    multiplayer = False
     if multiplayer:
         numberOfPlayers = 2
     if not multiplayer:
@@ -108,13 +108,22 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
                                    draw.players.get_player1().get_snake().get_head(), 
                                    draw.players.get_player1().get_snake().get_body(), 
                                    food.getFood(), 
-                                   powers.getPowerups())
+                                   powers.getPowerups(),
+                                   obstacle.get_obstacles())
         powers.newPowerups(free_spot[0], free_spot[1])
+    if not multiplayer:
+        free_spot = find_free_spot(draw.get_board(), 
+                                   draw.players.get_player1().get_snake().get_head(), 
+                                   draw.players.get_player1().get_snake().get_body(), 
+                                   food.getFood(), 
+                                   powers.getPowerups(),
+                                   obstacle.get_obstacles())
+        obstacle.new_obstacles(free_spot[0], free_spot[1])    
 
 
     running = True
     game_over = False
-    while running:
+    while running and not game_over:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 if screen is not None:
@@ -152,8 +161,19 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
                                                draw.players.get_player1().get_snake().get_body(), 
                                                food.getFood(), 
                                                powers.getPowerups(),
+                                               obstacle.get_obstacles()
                                                )
                 powers.update_possition(free_spot[0], free_spot[1])
+            if not multiplayer:
+                free_spot = find_free_spot(draw.get_board(), 
+                                               draw.players.get_player1().get_snake().get_head(), 
+                                               draw.players.get_player1().get_snake().get_body(), 
+                                               food.getFood(), 
+                                               powers.getPowerups(),
+                                               obstacle.get_obstacles()
+                                               )
+                obstacle.update_position(free_spot[0], free_spot[1])
+
             #updated the draw all to have the savedd keybindings too 
             draw.draw_all_but_food(score, key_binding, numberOfPlayers)                 
             pygame.display.flip()
@@ -184,10 +204,12 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
 
             for i in range(numberOfPlayers):
                 head = draw.players.get_players()[i].get_snake().get_head()
-                if hits_obstacle(obstacle.get_obstacles(), head):
+                if hits_obstacle(head, obstacle.get_obstacles()):
                         game_over = True
                         audio.play("collision")
-                        break                    
+                        break 
+            if game_over:
+                break                   
 
             for i in range(numberOfPlayers):
                 if food_collision(food.getFood(), draw.players.get_players()[i].get_snake().get_head()):

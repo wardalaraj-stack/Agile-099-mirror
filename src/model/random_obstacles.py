@@ -1,7 +1,5 @@
 import random
-import pygame
 from src.view.ui_style import Layout
-from src.model.collision import hits_obstacle
 
 class Obstacle_creation:
    
@@ -13,10 +11,9 @@ class Obstacle_creation:
     def new_obstacles(self, x, y):
        self.__currentPosition = (x, y)
 
-    def update_possition(self, x, y):
+    def update_position(self, x, y):
         self.__updateTimer += 1
         if(self.__updateTimer == 20):
-            self.activePower(False)
             self.__currentPosition = (x, y) 
         if(self.__updateTimer == 45):
             self.__currentPosition = (-100, -100)
