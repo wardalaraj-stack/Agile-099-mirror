@@ -174,6 +174,16 @@ def main():
                         pygame.display.set_caption(CAPTION)
                         current_screen = "play screen"
 
+                    # multiplayer
+                    elif p2.contains(event.pos):
+                        hard_on = False
+                        multiplayer = True
+                        current_screen = "playing"
+                        board_launch.main(screen, selected_skin_p1, selected_skin_p2, key_binding, audio, hard_on , multiplayer)
+                        scores = scoreboard_file.leader_board()
+                        pygame.display.set_caption(CAPTION)
+                        current_screen = "play screen"
+
             elif event.type == pygame.KEYDOWN and waiting != None:
                 player, direction = waiting
                 free_key = key_binding.set_key(player, direction, event.key)
