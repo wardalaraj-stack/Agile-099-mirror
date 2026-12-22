@@ -5,6 +5,7 @@ from src.view.draw_element import DrawElement
 from src.model.collision import random_position
 from src.view.ui_style import Colors, Layout
 from src.controller.player_house import PlayerHouse
+from src.model.random_obstacles import Obstacle_creation
 
 class DrawGame:
 
@@ -97,6 +98,9 @@ class DrawGame:
 
     def draw_powers(self, powers):
         self.elements.draw_powers(self.board_view, powers)
+    
+    def draw_obstacle(self, obstacle):
+        self.elements.draw_obstacle(self.board_view, obstacle, obstacle.get_color())
 
     def draw_score_display(self, score):
         self.elements.draw_score(

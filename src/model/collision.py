@@ -26,9 +26,16 @@ def power_collision(powerPos, snakeHead):
     else:
         return False
 
-def hits_obstacle(next_head, obstacles):
-    #futer collision with obstical 
-    return position_is_occupied(next_head, obstacles)
+def hits_obstacle(next_head, obstacle):
+    collided = False
+    if(next_head == obstacle):
+        collided = True
+        return collided
+    else:
+        return False
+
+    
+   
 
 def softwall_warp(snakehead_possition, direction, cell_width, cell_hight):
     new_x = snakehead_possition[0] + (-1 * direction[0] * cell_width)
@@ -40,10 +47,11 @@ def random_position(board):
     return (random.randrange(0, board.width), random.randrange(0, board.height))
 
 
-def find_free_spot(board, snake_head, snake_body, food, powerUp):
+def find_free_spot(board, snake_head, snake_body, food, powerUp, obstacle):
     occupied = [snake_head] + snake_body
     occupied += food
     occupied += powerUp
+    occupied = obstacle
     position = random_position(board)
     while position_is_occupied(position, occupied):
         position = random_position(board)
