@@ -26,9 +26,9 @@ def power_collision(powerPos, snakeHead):
     else:
         return False
 
-def hits_obstacle(next_head, obstacle):
+def hits_obstacle(snakeHead, obstacle):
     collided = False
-    if(next_head == obstacle):
+    if(snakeHead == obstacle):
         collided = True
         return collided
     else:

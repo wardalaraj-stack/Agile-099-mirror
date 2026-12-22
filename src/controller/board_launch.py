@@ -7,7 +7,7 @@ from src.view.draw_element import DrawElement
 from src.model.update_cycle import UpdateCycle
 from src.controller.key_input import KeyInput
 from src.model.food import Food
-from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_body, softwall_warp, power_collision
+from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_body, softwall_warp, power_collision, hits_obstacle
 from src.model.scoreboard_file import score_storage
 from src.view.end_screen_input import end_input_screen
 from src.view import ui_style
@@ -182,6 +182,12 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
                                     game_over = True
                                     break
 
+            for i in range(numberOfPlayers):
+                head = draw.players.get_players()[i].get_snake().get_head()
+                if hits_obstacle(obstacle.get_obstacles(), head):
+                        game_over = True
+                        audio.play("collision")
+                        break                    
 
             for i in range(numberOfPlayers):
                 if food_collision(food.getFood(), draw.players.get_players()[i].get_snake().get_head()):
