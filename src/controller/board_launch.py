@@ -7,7 +7,7 @@ from src.view.draw_element import DrawElement
 from src.model.update_cycle import UpdateCycle
 from src.controller.key_input import KeyInput
 from src.model.food import Food
-from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_body, softwall_warp, power_collision, hits_obstacle
+from src.model.collision import find_free_spot, food_collision, hits_border, snake_hits_body, softwall_warp, power_collision, hits_obstacle, head_to_head_collision
 from src.model.scoreboard_file import score_storage
 from src.view.end_screen_input import end_input_screen
 from src.view import ui_style
@@ -37,7 +37,7 @@ def draw_body(surface, board_view, position):
     DrawElement(surface).draw_body(board_view, position)
 
 
-def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding= None, audio=None, hard_on=False):
+def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding= None, audio=None, hard_on=False, multiplayer_meny = False):
     if screen is None:
         pygame.init()
     #nned to add the ingame window size here 
@@ -76,7 +76,7 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
     if hard_on:
         softwalls = False
 
-    multiplayer = False
+    multiplayer = multiplayer_meny
     if multiplayer:
         numberOfPlayers = 2
     if not multiplayer:
@@ -216,11 +216,16 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
                                     break
 
             for i in range(numberOfPlayers):
-                head = draw.players.get_players()[i].get_snake().get_head()
-                if hits_obstacle(head, obstacle.get_obstacles()):
+                if hits_obstacle(draw.players.get_players()[i].get_snake().get_head(), obstacle.get_obstacles()):
                         game_over = True
                         audio.play("collision")
                         break 
+
+            if multiplayer:
+                if head_to_head_collision(draw.players.get_players()):
+                    for i in range(numberOfPlayers):
+                        draw.players.get_players()[i].get_snake().set_is_alive(False)
+                
             if game_over:
                 break                   
 
