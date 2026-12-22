@@ -577,7 +577,7 @@ def draw_play_screen(screen):
 
                   ),
             Button(
-                "EASY",
+                "NORMAL",
                 (
                     center_x,
                             ui_style.Layout.MENU_PLAY_SCREEN_EASY_Y,
@@ -588,7 +588,7 @@ def draw_play_screen(screen):
                 
                 ),
             Button(
-                "DIFFICULT",
+                "HARD",
                 (
                     center_x + 130,
                             ui_style.Layout.MENU_PLAY_SCREEN_EASY_Y,
@@ -599,7 +599,7 @@ def draw_play_screen(screen):
                 
                 ),
             Button(
-                "MULTI PLAYERS",
+                "MULTIPLAYER",
                 (
                     center_x,
                             ui_style.Layout.MENU_PLAY_SCREEN_MULTIPLAYERS_Y,
