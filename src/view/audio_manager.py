@@ -1,6 +1,17 @@
 # Mado's template for loading audio and volume setting
-
+from pathlib import Path
 import pygame
+
+
+project_root = Path(__file__).resolve().parents[2]
+
+
+def resolve_path(file_path):
+ path = Path(file_path)
+ if not path.is_absolute():
+     path = project_root / path
+ return str(path)
+
 
 class AudioManager:
     def __init__(self):
@@ -12,7 +23,7 @@ class AudioManager:
                 
     def load_sound(self, name, file_path):
         """Load a sound file and store it in the sounds dictionary."""
-        sound = pygame.mixer.Sound(file_path)
+        sound = pygame.mixer.Sound(resolve_path(file_path))
         sound.set_volume(self.sound_volume)
         self.sounds[name] = sound
    
@@ -44,7 +55,7 @@ class AudioManager:
             print("Music not found")
 
     def load_music(self, name, file_path):
-       self.music[name] = file_path
+       self.music[name] = resolve_path(file_path)
 
     def set_music_volume(self,value):
         if value >= 0 and value <= 1:
