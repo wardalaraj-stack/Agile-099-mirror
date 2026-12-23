@@ -232,6 +232,9 @@ def main(screen=None, selected_skin1 = None, selected_skin2 = None, key_binding=
             for i in range(numberOfPlayers):
                 if food_collision(food.getFood(), draw.players.get_players()[i].get_snake().get_head()):
                     draw.players.get_players()[i].get_snake().increase_food_eaten()
+                    if hard_on:
+                        # Increase speed by 0.1, up to a maximum of 2.0
+                        update.increase_speed(0.1, 2.0)
                     free_spot = find_free_spot(draw.get_board(), 
                                    draw.players.get_players()[i].get_snake().get_head(), 
                                    draw.players.get_players()[i].get_snake().get_body(), 
