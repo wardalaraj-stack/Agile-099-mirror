@@ -5,7 +5,6 @@ from src.view.draw_element import DrawElement
 from src.model.collision import random_position
 from src.view.ui_style import Colors, Layout
 from src.controller.player_house import PlayerHouse
-from src.model.random_obstacles import Obstacle_creation
 
 class DrawGame:
 
