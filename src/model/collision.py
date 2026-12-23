@@ -33,7 +33,9 @@ def head_to_head_collision(players):
     for i in range(len(players)):
         for j in range(len(players)):
             if not i == j:
-                if players[i].get_snake().get_head() == players[j].get_snake().get_head() or (players[i].get_snake().get_head()[0] + players[i].get_snake().get_direction()[0] and players[i].get_snake().get_head()[1] + players[i].get_snake().get_direction()[0]) == players[j].get_snake().get_head():
+                if (players[i].get_snake().get_head() == players[j].get_snake().get_head() 
+                    or (players[i].get_snake().get_head()[0] + players[i].get_snake().get_direction()[0] 
+                    and players[i].get_snake().get_head()[1] + players[i].get_snake().get_direction()[0]) == players[j].get_snake().get_head()):
                     return True
                 else:
                     return False

@@ -8,6 +8,7 @@ class Snake:
         self.__body = [(x, y)]
         self.__direction = (1, 0)
         self.__color = colour
+        self.__health = 100
         self.__snake_speed = 6
         self.__startingBodyLenght = 1
         self.__foodEaten = 0
@@ -38,6 +39,9 @@ class Snake:
 
     def get_is_alive(self):
         return self.__isAlive
+
+    def get_health(self):
+        return self.__health
     
     def set_direction(self, x, y):
         self.__direction = (x, y)
@@ -50,6 +54,9 @@ class Snake:
 
     def set_is_alive(self, alive):
         self.__isAlive = alive
+
+    def reduce_health(self):
+        self.__health -= 1
 
     def spawnBody(self):
         """creates the body for the snake"""
