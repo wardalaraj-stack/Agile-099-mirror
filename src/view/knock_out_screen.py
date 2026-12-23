@@ -134,7 +134,7 @@ class KnockOutView:
         for message in countdown:
             self._draw(remaining_time, p1_color , p2_color, p1_health, p2_health) #PASS STHIS AS ARGUMENT
             self._text(message, Fonts.FIGHT_TEXT_SIZE, Colors.SCORE_5_FOOD,
-                (self.screen.get_width() // 2, self.screen.get_height() // 2,))
+                (self.screen.get_width() // 2, (self.screen.get_height() // 3),))
             pygame.display.flip()
             start_contdown = pygame.time.get_ticks()
             #keep message avalibe for 1 second
@@ -146,15 +146,7 @@ class KnockOutView:
 
 
     def fight(self,remaining_time=30, p1_color=Colors.SCORE_3_FOOD , p2_color=Colors.SCORE_5_FOOD, p1_health= 100, p2_health= 100):
-        self._draw_countdown(remaining_time, p1_color , p2_color, p1_health, p2_health)
-        #gameknouck out loop
-        while True:
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    pygame.event.post(event)
-                    return None
-
-            self._draw(remaining_time, p1_color , p2_color, p1_health, p2_health)
+        self._draw(remaining_time, p1_color , p2_color, p1_health, p2_health)
             #self.clock.tick(60)        bring back if issues with time
 
 

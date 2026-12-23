@@ -2,8 +2,6 @@
 import pygame
 
 from src.view.ui_style import Colors, Fonts, Layout
-from src.model.powerups import Powerups
-from src.model.random_obstacles import Obstacle_creation
 
 class DrawElement:
     """Draws visual elements without owning the game models."""
